@@ -1,5 +1,5 @@
 /* 집사용 앱: 화면·모델 파일을 저장해 두고 최신을 먼저 받음 (녹음은 다루지 않음) */
-const C='agatalk-1';
+const C='agatalk-2';
 self.addEventListener('install',()=>self.skipWaiting());
 self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
 self.addEventListener('fetch',e=>{const q=e.request,u=new URL(q.url);if(q.method!=='GET'||u.origin!==location.origin)return;

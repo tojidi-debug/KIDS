@@ -188,6 +188,19 @@ body:not(.hasres) #ring{width:min(38vw,150px)!important;padding:10px}
 body:not(.hasres) #listenRow{margin-top:10px}
 #main .foot{margin-top:0!important;padding-top:6px!important}
 @media (max-height:720px){.top button{min-height:42px!important;padding:8px 12px!important;font-size:14px!important}#brand img{width:46px!important;height:46px!important}#petRow{margin:14px 0 2px!important}#hello{margin:12px 0 2px!important;font-size:15px!important}#today{margin:10px 0 0!important;padding:8px 12px!important}body:not(.hasres) #ring{width:min(32vw,24vh)!important}}
+/* v0.8 첫 화면 가운데·제목 잘림 방지 */
+#pick:not([hidden]){min-height:calc(100dvh - 90px);display:flex;flex-direction:column;justify-content:center;padding-bottom:4vh}
+#pick .mainlogo{width:clamp(110px,18vh,150px)!important}
+#pick .picks{margin-top:clamp(12px,3vh,28px)}
+#pick .pick .chr{max-width:clamp(96px,16vh,140px)}
+.top button{padding:10px 12px!important;font-size:15px!important;white-space:nowrap}
+#brand{min-width:0;gap:6px!important}
+#brand img{width:54px!important;height:54px!important}
+#brand b{font-size:clamp(15px,4.4vw,19px)!important;overflow:visible}
+#looks[hidden]{display:none!important}
+#brand b{white-space:normal!important;line-height:1.15;word-break:keep-all;text-align:left}
+.top{justify-content:space-between}#brand{flex:1 1 auto;overflow:hidden}
+@media (max-width:400px){.top button{padding:9px 9px!important;font-size:14px!important}.bic{width:22px!important;height:22px!important;margin-right:3px!important}#brand img{width:46px!important;height:46px!important}#brand b{font-size:15px!important}}
 </style></head><body>
 <div class="app">
  <section class="scr" id="pick" hidden>
