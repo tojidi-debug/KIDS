@@ -202,6 +202,19 @@ body:not(.hasres) #listenRow{margin-top:10px}
 #brand b{white-space:normal!important;line-height:1.15;word-break:keep-all;text-align:left}
 .top{justify-content:space-between}#brand{flex:1 1 auto;overflow:hidden}
 @media (max-width:400px){.top button{padding:9px 9px!important;font-size:14px!important}.bic{width:22px!important;height:22px!important;margin-right:3px!important}#brand img{width:46px!important;height:46px!important}#brand b{font-size:15px!important}}
+/* v0.9 팁 ⭐🔔 · 메모 · 알림 */
+.tipact{display:inline-flex;gap:2px;margin-left:auto;flex:none;align-items:center}
+.tipact [role=button]{display:inline-flex;align-items:center;justify-content:center;min-width:28px;height:28px;border-radius:9px;font-size:15px;cursor:pointer;color:#e0a100;background:#fff8e0}
+.tipact .ta-b{background:var(--t1);font-size:13px}
+#tips li,#advList li{display:flex;align-items:center;gap:6px}#tips li>span:first-child,#advList li span{flex:1;min-width:0}
+#today{display:flex!important;align-items:center}
+#notiBtn{display:none!important}
+#remDue:not([hidden]){margin:8px 0 0;display:flex;flex-direction:column;gap:4px}#remDue div{display:flex;align-items:center;gap:8px;background:#fff7e0;border:1.5px solid #f3d98b;border-radius:14px;padding:6px 10px;font-size:13px;font-weight:700;color:#7a5a00}#remDue div span{flex:1}#remDue button{border:0;background:#f6c48f;color:#fff;border-radius:10px;font-weight:800;padding:4px 10px}
+#memoList{list-style:none;margin:0;padding:0}#memoList li{display:flex;align-items:center;gap:6px;padding:5px 0;border-bottom:1px dashed #f1e2d6;font-size:13px}#memoList li span{flex:1}#memoList small{color:#a08b7d}#memoList button{border:0;background:#f7f1ec;border-radius:8px;padding:3px 8px}#memoEmpty{font-size:12px;color:#b3a296;margin:2px 0}
+#remSheet{position:fixed;inset:0;background:#0006;display:flex;align-items:flex-end;justify-content:center;z-index:31}#remSheet[hidden]{display:none}#remSheet .sheet{background:#fff;border-radius:24px 24px 0 0;padding:16px;width:100%;max-width:440px}
+#remSheet h3{margin:0 0 4px;color:var(--t3)}#remTip{font-size:13px;color:#6b5a52;margin:0 0 10px}
+.remq{display:grid;grid-template-columns:1fr 1fr;gap:6px}.remq button,.remc button{border:2px solid var(--tl);background:var(--tb);border-radius:14px;padding:9px;font-weight:800;color:var(--t3);font-size:14px}
+.remc{display:flex;gap:6px;margin:8px 0}.remc input{flex:1;min-width:0;border:1.5px solid var(--tl);border-radius:10px;padding:6px}.remh{display:flex;align-items:center;gap:8px;font-size:13px;color:#6b5a52;margin:0 0 10px}.remh select{flex:1;border:1.5px solid var(--tl);border-radius:10px;padding:6px}
 </style></head><body>
 <div class="app">
  <section class="scr" id="pick" hidden>
@@ -215,7 +228,7 @@ body:not(.hasres) #listenRow{margin-top:10px}
  <section class="scr" id="main" hidden>
   <div class="top"><button id="back" type="button">🏠 처음</button><div id="brand"><img id="petLogo" alt=""><b id="petTitle"></b></div><button id="profBtn" type="button">✏️ 정보입력</button></div>
   <div id="petRow"></div>
-  <div id="hello"></div><div id="careDue" hidden></div>
+  <div id="hello"></div><div id="careDue" hidden></div><div id="remDue" hidden></div>
  <div class="tab" id="t_listen">
   <button id="today" type="button"><b>오늘의 팁</b><span id="todayTxt"></span></button>
   <div class="stage card" id="listenCard"><button id="ring" type="button" aria-label="눌러서 소리 들려주기"><span id="bigChar"></span></button><div id="timer"></div><div id="listenRow"><p id="hint"></p><button id="fileBtn" type="button" title="녹음 파일로 듣기">📁 파일</button></div><p id="mstat"></p></div>
@@ -247,13 +260,18 @@ body:not(.hasres) #listenRow{margin-top:10px}
  </div>
  <div class="tab" id="t_log" hidden>
   <div class="tools"><button id="txt" type="button">📝 기록 저장</button><button id="bak" type="button">💾 백업</button><button id="rst" type="button">📂 불러오기</button><button id="instBtn2" type="button" hidden>📲 앱 설치</button><input id="rstFile" type="file" accept=".json,application/json" hidden><input id="file" type="file" accept="audio/*,video/*" hidden></div>
-  <p id="bakMsg"></p><div id="brief" class="card"><h3 id="briefTitle">📋 이번주 브리핑</h3><ul id="briefList"></ul></div><h2>🐾 마음 기록</h2><ul id="log"></ul><p id="logEmpty">아직 기록이 없어요. 듣기 탭에서 소리를 들려주세요.</p>
+  <p id="bakMsg"></p><div id="brief" class="card"><h3 id="briefTitle">📋 이번주 브리핑</h3><ul id="briefList"></ul></div><div id="memoCard" class="card"><h3>⭐ 저장한 팁 · 🔔 알림</h3><ul id="memoList"></ul><p id="memoEmpty">팁 끝의 ☆·🔔를 눌러 저장하거나 알림을 정해 보세요.</p></div><h2>🐾 마음 기록</h2><ul id="log"></ul><p id="logEmpty">아직 기록이 없어요. 듣기 탭에서 소리를 들려주세요.</p>
  </div>
   <p class="foot">참고용 추정 · 열나면 소아청소년과 · 소리는 저장 안 해요</p>
    <nav id="tabs"><button data-t="listen" class="on" type="button"><i>🎤</i>듣기</button><button data-t="talk" type="button"><i>🎵</i>달래기</button><button data-t="care" type="button"><i>📒</i>기록</button><button data-t="log" type="button"><i>🐾</i>마음일기</button></nav>
  </section>
 </div>
 <div id="instSheet" hidden><div class="sheet"><h3 style="margin:0 0 6px">📲 앱으로 설치하기</h3><div id="instTxt"></div><div class="resbtn"><button id="instX" type="button">닫기</button></div></div></div>
+<div id="remSheet" hidden><div class="sheet"><h3>🔔 언제 알려줄까요?</h3><p id="remTip"></p>
+ <label class="remh">어떻게 <select id="remHow"><option value="app">앱에서 알려주기</option><option value="cal">📅 휴대폰 달력에 넣기</option></select></label>
+ <div class="remq"><button type="button" data-k="30m">30분 뒤</button><button type="button" data-k="1h">1시간 뒤</button><button type="button" data-k="eve">저녁 8시</button><button type="button" data-k="mor">내일 아침 9시</button></div>
+ <div class="remc"><input id="remDate" type="date"><input id="remTime" type="time"><button type="button" data-k="custom">이때</button></div>
+ <div class="resbtn"><button id="remX" type="button">닫기</button></div></div></div>
 <div id="bodySheet" hidden><div class="sheet"><h3>👀 지금 우리 아이는?</h3><div id="bodyRows"></div><div class="resbtn"><button id="bodyOk" type="button">마음 보기 ✨</button><button id="bodyX" type="button">닫기</button></div></div></div>
 <div id="profSheet" hidden><div class="sheet">
  <h3 id="profTitle"></h3>
@@ -266,7 +284,7 @@ body:not(.hasres) #listenRow{margin-top:10px}
  <small>적은 정보는 이 기기에만 저장돼요. 팁을 아이에게 맞추는 데만 써요.</small>
 </div></div>
 <script src="../lib/tf-core.min.js"></script><script src="../lib/tf-backend-cpu.min.js"></script><script src="../lib/tf-tflite.min.js"></script>
-<script src="pets.js"></script><script src="catalog.js"></script><script src="app.js"></script><script src="baby.js"></script><script src="talk.js"></script><script src="care.js"></script><script src="install.js"></script><script>window.TABIC={talk:'44',care:'rec:c21',log:'11',prof:'11'}</script><script src="tabicons.js"></script><script src="today.js"></script>
+<script src="pets.js"></script><script src="catalog.js"></script><script src="app.js"></script><script src="baby.js"></script><script src="talk.js"></script><script src="care.js"></script><script src="install.js"></script><script>window.TABIC={talk:'44',care:'rec:c21',log:'11',prof:'11'}</script><script src="tabicons.js"></script><script src="today.js"></script><script src="tipact.js"></script>
 <script>/* 그림 복사·저장·소스 보기 막기 (완전한 차단은 아님) */
 addEventListener('contextmenu',e=>{if(!/INPUT|TEXTAREA/.test(e.target.tagName))e.preventDefault()});addEventListener('dragstart',e=>e.preventDefault());
 addEventListener('keydown',e=>{const k=e.key.toLowerCase();if(e.key==='F12'||((e.ctrlKey||e.metaKey)&&(['u','s','p'].includes(k)||(e.shiftKey&&['i','j','c','k'].includes(k)))))e.preventDefault()});</script>
