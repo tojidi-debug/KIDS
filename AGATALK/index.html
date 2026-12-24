@@ -161,6 +161,14 @@ body[data-pet=bird]{--t1:#ecfaf3;--t2:#9fdcbf;--t3:#2f9a6a;--tb:#f1fbf6;--tl:#b5
 #today{margin:12px 0 2px!important;padding:9px 14px!important;border-radius:999px!important;background:var(--tb)!important;border:1.5px solid var(--tl)!important;box-shadow:none!important;gap:8px!important}
 #today b{background:var(--t2);color:#fff!important;border-radius:999px;padding:2px 9px;font-size:11px}
 #listenCard{margin-top:12px}
+
+/* v0.6 듣기 첫 화면: 남는 높이에 가운데 배치(스크롤 없이) */
+#main:not([hidden]){display:flex;flex-direction:column;min-height:calc(100dvh - 90px);box-sizing:border-box}
+#petRow{margin:20px 0 4px!important}#hello{margin:16px 0 4px!important;flex:0 0 auto!important}
+body:not(.hasres) #t_listen:not([hidden]){flex:1;display:flex;flex-direction:column;justify-content:flex-start}body:not(.hasres) #listenCard{margin-top:auto!important;margin-bottom:auto!important}
+body:not(.hasres) #listenCard{padding:22px 10px 16px;margin:12px 0}
+body:not(.hasres) #ring{width:min(58vw,32vh,240px)!important;padding:14px}
+@media (max-height:720px){body:not(.hasres) #ring{width:min(50vw,24vh)!important;padding:10px}body:not(.hasres) #listenCard{padding:12px 8px 10px;margin:8px 0}#petRow{margin:12px 0 2px!important}#hello{margin:10px 0 2px!important}#today{margin:8px 0 0!important}.foot{padding-top:6px}}
 </style></head><body>
 <div class="app">
  <section class="scr" id="pick" hidden>
