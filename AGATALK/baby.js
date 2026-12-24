@@ -1,0 +1,21 @@
+/* 아가톡 전용: 우리 아기 비서·기록 칩·정보 칸 (app.js 위에 덮어씀) */
+adviceList=function(){const D=diary(),now=Date.now(),h=new Date().getHours(),out=[],m=months();
+ const since=k=>{const t=lastOf(k);return t?(now-t)/3600000:null},cnt=(k,hrs)=>D.filter(x=>x.k===k&&now-x.t<hrs*36e5).length;
+ const gap=m==null?3:m<1?2.5:m<3?3:m<6?3.5:4,sm=since('meal');
+ if(sm==null)out.push('🍼 수유 시간을 기록하면 배고픈 울음을 더 잘 맞혀요.');else if(sm>gap)out.push(`🍼 마지막 수유가 ${Math.round(sm*10)/10}시간 전이에요. 배고픈 신호를 살펴봐 주세요.`);
+ const sd=since('diaper');if(sd==null||sd>3)out.push('🩲 기저귀 기록이 '+(sd==null?'없어요':Math.round(sd)+'시간 전이에요')+'. 확인해 볼까요?');
+ const ss=since('sleep');if(ss!=null&&ss>(m!=null&&m<3?1.5:3))out.push('😴 깨어 있은 지 꽤 됐어요. 졸린 신호(눈 비비기·하품)를 살펴봐 주세요.');
+ const tp=D.find(x=>x.k==='temp'&&now-x.t<24*36e5);if(tp&&parseFloat(tp.n)>=38)out.push('🌡️ 최근 체온이 '+parseFloat(tp.n)+'℃예요. 소아청소년과에 꼭 물어봐 주세요.');
+ if(!cnt('play',24)&&h>=10&&h<19)out.push('🧸 오늘 놀이 기록이 없어요. 눈 맞추고 노래 불러 주기만 해도 좋아요.');
+ if(m!=null&&m>=6&&!cnt('snack',24)&&h>=12)out.push('🥣 이유식 시기예요. 오늘 이유식을 기록해 보세요.');
+ const lg=LS.get('log',[]).filter(x=>(x.pid||x.pet)===PID()&&now-x.when<2*864e5),mc={};for(const x of lg)mc[x.st]=(mc[x.st]||0)+1;
+ if((mc.uncomf||0)>=2)out.push('😣 요즘 불편해하는 울음이 자주 나왔어요. 트림·옷·온도를 확인하고, 계속되면 소아청소년과에 물어보세요.');
+ if((mc.hold||0)>=2)out.push('🤗 안아 달라는 마음이 자주 나왔어요. 안고 눈 맞추는 시간을 늘려 주세요.');
+ const R=Object.values(rates()).filter(r=>r.n&&r.s/r.n>=4);if(R.length)out.push('⭐ 잘 통한 방법: '+R.sort((a,b)=>b.s/b.n-a.s/a.n)[0].t);
+ return out.slice(0,4)};
+const BADV={'🍼':'c21','🩲':'c31','😴':'c14','🌡️':'c33','🧸':'c10','🥣':'c22','😣':'c13','🤗':'c12'};
+advLi=function(x){const em=Object.keys(BADV).find(k=>x.startsWith(k));if(!em)return `<li>${esc(x)}</li>`;return `<li class="ai"><img src="img/rec/${BADV[em]}.webp" alt=""><span>${esc(x.slice(em.length).trim())}</span></li>`};
+renderChips=function(k){const C={meal:['모유','60ml','90ml','120ml','160ml'],snack:['조금','보통','많이'],diaper:['소변','대변','둘 다'],sleep:['30분','1시간','2시간'],play:['10분','20분','30분'],walk:['20분','30분','1시간'],temp:['36.5','37.0','37.5','38.0']}[k]||[];
+ const box=$('dchips');box.textContent='';for(const c of C){const b=document.createElement('button');b.type='button';b.textContent=c;b.onclick=()=>{dChip=dChip===c?'':c;[...box.children].forEach(x=>x.classList.toggle('on',x.textContent===dChip));if(k==='temp')$('dnoteIn').value=dChip};box.append(b)}box.hidden=!C.length};
+mins=function(n){const h=/(\d+)\s*시간/.exec(n||''),m=/(\d+)\s*분/.exec(n||'');return (h?+h[1]*60:0)+(m?+m[1]:0)};
+(()=>{const _o=openProf;openProf=function(){_o();$('fFood').placeholder='예: 분유, 쌀미음';$('fToy').placeholder='예: 딸랑이, 자장가';if(months()==null)$('fUnit').value='m'}})();
