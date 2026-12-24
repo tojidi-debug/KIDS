@@ -171,6 +171,12 @@ body:not(.hasres) #ring{width:min(58vw,32vh,240px)!important;padding:14px}
 #tabs i{width:34px;height:34px;display:flex;align-items:center;justify-content:center;border-radius:12px;transition:transform .2s,background .2s}#tabs i img{width:32px;height:32px;object-fit:contain;filter:grayscale(.3) opacity(.85)}
 #tabs button.on i{background:var(--t1)}#tabs button.on i img{filter:none;transform:scale(1.12)}
 .bic{width:22px;height:22px;object-fit:contain;vertical-align:-6px;margin-right:4px;border-radius:7px}
+/* v0.7 듣기 화면: 카드가 남는 높이를 채우고 그림은 가운데 — 빈 틈 없이 고르게 */
+body:not(.hasres) #listenCard{flex:1 1 auto;display:flex!important;flex-direction:column;justify-content:center;align-items:center;margin:14px 0 4px!important;padding:16px 10px!important;max-height:560px}
+body:not(.hasres) #ring{width:min(66vw,38vh,290px)!important}
+body:not(.hasres) #listenRow{margin-top:14px}
+#main .foot{margin-top:10px!important;padding-top:4px!important}
+@media (max-height:720px){body:not(.hasres) #ring{width:min(54vw,28vh)!important}body:not(.hasres) #listenCard{margin:10px 0 2px!important;padding:10px 8px!important}}
 </style></head><body>
 <div class="app">
  <section class="scr" id="pick" hidden>
