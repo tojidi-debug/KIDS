@@ -1,5 +1,5 @@
 /* 아가톡 이모티콘 도감 (남아·여아 → 상황) */
-const _L=g=>[{key:'',name:g==='boy'?'남아':'여아',greet:'11',listen:'12',st:BST}];
+const _L=g=>[{key:'',name:g==='boy'?'남아':'여아',greet:'11',listen:'24',st:BST}];
 const LOOKS={boy:_L('boy'),girl:_L('girl')};
 const _R=p=>({hungry:[['c20','엄마 품 (모유 수유)'],['c21','따뜻한 (분유)'],['c22','냠냠 (이유식)']],
  sleepy:[['c14','자장가 (수면 유도)'],[p+'41','백색소음 (꿀잠)'],[p+'40','속싸개 (포근)']],
