@@ -19,3 +19,26 @@ renderChips=function(k){const C={meal:['모유','60ml','90ml','120ml','160ml'],s
  const box=$('dchips');box.textContent='';for(const c of C){const b=document.createElement('button');b.type='button';b.textContent=c;b.onclick=()=>{dChip=dChip===c?'':c;[...box.children].forEach(x=>x.classList.toggle('on',x.textContent===dChip));if(k==='temp')$('dnoteIn').value=dChip};box.append(b)}box.hidden=!C.length};
 mins=function(n){const h=/(\d+)\s*시간/.exec(n||''),m=/(\d+)\s*분/.exec(n||'');return (h?+h[1]*60:0)+(m?+m[1]:0)};
 (()=>{const _o=openProf;openProf=function(){_o();$('fFood').placeholder='예: 분유, 쌀미음';$('fToy').placeholder='예: 딸랑이, 자장가';if(months()==null)$('fUnit').value='m'}})();
+/* 월령별 팁 (예방접종은 질병관리청 표준일정 기준 · 정확한 날짜는 예방접종도우미·소아과 확인) */
+const BMON=[
+ [0,1,['💉 B형간염 1차(출생 직후)·BCG(4주 이내)','🍼 2~3시간마다 조금씩 자주','🛁 배꼽 떨어질 때까지 통목욕은 짧게']],
+ [1,2,['💉 B형간염 2차(1개월)','😴 밤낮 구분: 낮엔 밝게, 밤엔 어둡게','👀 눈 맞추고 말 걸어 주기']],
+ [2,3,['💉 2개월 접종: DTaP·폴리오·Hib·폐렴구균·로타 1차','🙂 방긋 웃기 시작해요','🧸 깨어 있을 때 짧게 터미타임']],
+ [3,4,['😊 옹알이에 대답해 주기','✋ 손 빨기는 자연스러운 행동이에요','📅 다음 달 4개월 접종 예약']],
+ [4,6,['💉 4개월 접종: DTaP·폴리오·Hib·폐렴구균·로타 2차','🦷 침이 늘고 잇몸이 가려울 수 있어요 → 치발기 준비','🔄 뒤집기 시작! 침대 가장자리 조심']],
+ [6,7,['💉 6개월 접종: B형간염 3차·DTaP 3차 등','🥣 이유식 시작 시기(소아과 상담)','🦷 첫 이가 나는 시기 → 치발기·잇몸 마사지','🤧 독감 접종 대상(6개월~)']],
+ [7,10,['🦷 이앓이로 밤에 자주 깰 수 있어요 → 차가운 치발기','🧸 혼자 앉기·기기 연습','🧹 바닥 작은 물건 치우기']],
+ [10,12,['🚶 잡고 서기 시작! 모서리 보호대','👋 짝짜꿍·까꿍 놀이','📅 돌 접종(MMR·수두·A형간염) 미리 확인']],
+ [12,16,['💉 12~15개월: MMR·수두·Hib·폐렴구균 추가, A형간염·일본뇌염 시작','🚶 걸음마 시기, 계단 안전문','🪥 첫 이 닦기 시작']],
+ [16,24,['💉 15~18개월: DTaP 4차','📖 그림책 함께 읽기','🩺 영유아 건강검진 시기 확인']],
+ [24,37,['💉 일본뇌염 추가 접종 확인','🗣️ 말이 늘어요, 많이 대답해 주기','🦷 구강검진 시기 확인']]];
+const BSEX={boy:['🩲 기저귀 갈 때 잠깐 덮어 두면 쉬 튀는 걸 막아요'],girl:['🩲 기저귀는 앞에서 뒤로 닦아 주세요']};
+const monTips=()=>{const m=months();if(m==null)return [];const R=BMON.find(([a,b])=>m>=a&&m<b);return R?R[2]:[]};
+todayList=function(){const out=[...monTips()],mo=new Date().getMonth()+1,h=new Date().getHours();
+ const se=mo>=3&&mo<=5?'spring':mo>=6&&mo<=8?'summer':mo>=9&&mo<=11?'autumn':'winter';out.push(...(SEASON[se].all||[]).map(t=>({spring:'🌸',summer:'☀️',autumn:'🍂',winter:'❄️'})[se]+' '+t));
+ const tb=h>=5&&h<10?'morning':h>=10&&h<17?'day':h>=17&&h<22?'evening':'night';out.push(({morning:'🌅',day:'🌤️',evening:'🌇',night:'🌙'})[tb]+' '+TIMEOF[tb][pet]);
+ out.push(...(BSEX[pet]||[]));if(months()==null)out.unshift('✏️ 개월 수를 적으면 맞춤 팁!');return out};
+(()=>{const _t=showTips;showTips=function(st){_t(st);const m=months();if(m==null)return;const add=[];
+ if(m>=4&&m<12&&['uncomf','bored','hold','sleepy'].includes(st))add.push('🦷 이가 나는 시기라 잇몸이 가려워 울 수 있어요. 치발기를 추천해요.');
+ const v=monTips().find(t=>t.startsWith('💉'));if(v&&['uncomf','hold'].includes(st))add.push(v+' — 접종 뒤 1~2일은 보챌 수 있어요.');
+ const ul=$('tips');for(const t of add.slice(0,1)){const li=document.createElement('li');li.innerHTML='<span>'+esc(t)+'</span>';ul.prepend(li)}}})();

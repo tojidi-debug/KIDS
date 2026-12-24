@@ -20,7 +20,7 @@ const ro=s=>{const c=String(s).trim().slice(-1).charCodeAt(0);if(c<0xac00||c>0xd
 const nick=()=>prof().name||PETS[pet].name;
 const SET=()=>(LOOKS[pet]||[]).find(l=>l.key===(prof().look||''))||PETS[pet];
 const stList=s=>{const v=SET().st[s];return v&&v.length?v:PETS[pet].st[s]};
-const months=()=>{const m=parseFloat(prof().months);return isNaN(m)?null:m};
+const months=()=>{const p=prof(),m=parseFloat(p.months);if(isNaN(m))return null;return p.at?m+(Date.now()-p.at)/(30.44*864e5):m}; // 저장한 날부터 자라는 개월 수
 function ageText(){const m=months();if(m==null)return '';return m<12?Math.round(m)+'개월':(Math.round(m/12*10)/10)+'살'}
 function ageGroup(){const m=months();if(m==null)return '';if(m<3)return 'newborn';if(m<12)return 'infant';return 'toddler'}
 function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
@@ -42,7 +42,7 @@ function openProf(){const p=prof(),m=months();$('fName').value=p.name||'';
  $('fFood').value=p.food||'';$('fToy').value=p.toy||'';lookSel=p.look||'';renderLooks();
  $('fFood').placeholder=pet==='bird'?'예: 해바라기씨, 딸기':pet==='dog'?'예: 닭가슴살, 껌':'예: 츄르, 참치';$('fToy').placeholder=pet==='bird'?'예: 그네, 종':pet==='dog'?'예: 공, 터그':'예: 낚싯대, 상자';
  $('profTitle').textContent='우리 아기 정보';$('profSheet').hidden=false}
-function saveProf(){const v=parseFloat($('fAge').value);LS.set('prof_'+PID(),{name:$('fName').value.trim(),months:isNaN(v)?'':($('fUnit').value==='m'?v:v*12),food:$('fFood').value.trim(),toy:$('fToy').value.trim(),look:lookSel});renderLog();$('bigChar').innerHTML=PIC(pet,SET().listen);
+function saveProf(){const v=parseFloat($('fAge').value);LS.set('prof_'+PID(),{name:$('fName').value.trim(),months:isNaN(v)?'':($('fUnit').value==='m'?v:v*12),food:$('fFood').value.trim(),toy:$('fToy').value.trim(),look:lookSel,at:Date.now()});renderLog();$('bigChar').innerHTML=PIC(pet,SET().listen);
  $('profSheet').hidden=true;hello();renderToday();if(last)showTips(last.st)}
 
 /* ---------- 오늘의 팁 (나이·계절·시간) ---------- */
@@ -114,7 +114,14 @@ function decide(frames){
  const st=STATES.reduce((a,k)=>p[k]>p[a]?k:a,STATES[0]);
  if(sounds.length)why.unshift(sounds.slice(0,3).join('·')+(events>1?' '+events+'번':''));if(hz)why.push(hz>700?'높은 소리':hz<400?'낮은 소리':'보통 높이');
  const sos=((Math.max(S.bcry,S.cry)>.5&&hz>600&&loud>.08&&dur>4)||S.scream>.5||S.cough>.5)?1:0; // 높고 크고 오래 우는 소리(아플 때 특징)·기침
- return {st,p,sounds,why,conf:p[st],feat,sos}}
+ const hint=[];
+ if(st==='uncomf'){if(S.hiccup>.25)hint.push('딸꾹');const tp=diary().find(x=>x.k==='temp'&&Date.now()-x.t<6*36e5);if(tp&&parseFloat(tp.n)>=37.5)hint.push('더워');if(since!=null&&since<1.2)hint.push('더부룩','불편');if(evLen>2.5&&cr>.4)hint.push('배앓이');if([12,1,2].includes(new Date().getMonth()+1)&&h<6)hint.push('추워');if(mo>=4&&mo<12&&!hint.length&&Math.random()<.5)hint.push('이가')}
+ if(st==='hungry'&&since!=null&&since>gap*1.3)hint.push('늦어요','잉잉');
+ if(st==='diaper'){if(sd!=null&&sd>4)hint.push('축축');if(S.child<.1&&cr<.3)hint.push('응가','끙')}
+ if(st==='sleepy'&&awake!=null&&awake>wake*1.3)hint.push('잠투정');
+ if(st==='hold'){if(events===1&&loud>.08)hint.push('깜짝');if(awake!=null&&awake<.4)hint.push('깼')}
+ const L=stList(st),hit=hint.length?L.find(([,t])=>hint.some(k=>t.includes(k))):null;
+ return {st,p,sounds,why,conf:p[st],feat,sos,...(hit?{pic:hit[0],line:hit[1]}:{})}}
 function countEvents(a){let n=0,on=false;for(const v of a){if(!on&&v>.3){n++;on=true}else if(on&&v<.15)on=false}return n}
 function featOf(S,hz,loud,ev,dur){return [S.bcry,S.cry,S.whimper,S.wail,S.babble,S.blaugh,S.giggle,S.scream,S.cough,S.hiccup,S.child,Math.min(1,hz/1500),Math.min(1,loud*10),Math.min(1,ev/5),Math.min(1,dur/10)]}
 function knn(f,ex){ex=ex.filter(e=>e.f.length===f.length);if(ex.length<3)return null;const d=ex.map(e=>({st:e.st,d:Math.hypot(...f.map((v,i)=>v-e.f[i]))})).sort((a,b)=>a.d-b.d).slice(0,5);
