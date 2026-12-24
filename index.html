@@ -141,10 +141,13 @@ body[data-pet=bird]{--t1:#ecfaf3;--t2:#9fdcbf;--t3:#2f9a6a;--tb:#f1fbf6;--tl:#b5
 #careList button{border:0;background:#f7f1ec;border-radius:8px;font-size:12px;padding:3px 7px}#careEmpty{font-size:12px;color:#b3a296;margin:2px 0}
 #briefList{list-style:none;margin:0;padding:0}#briefList li{font-size:12.5px;padding:3px 0;line-height:1.45}
 #petDel{flex:0 0 auto!important;width:auto!important;padding:0 12px!important;background:#f7f1ec!important}
+.inst{display:block;margin:8px auto 0;border:0;border-radius:999px;background:#f5b5bf;color:#fff;font-weight:800;font-size:13px;padding:7px 16px;box-shadow:0 3px 0 #0000001a}
+#instSheet{position:fixed;inset:0;background:#0006;display:flex;align-items:flex-end;justify-content:center;z-index:30}#instSheet[hidden]{display:none}#instSheet .sheet{background:#fff;border-radius:24px 24px 0 0;padding:16px;width:100%;max-width:440px;font-size:13px;line-height:1.6}#instSheet b{color:#d0607a}
 </style></head><body>
 <div class="app">
  <section class="scr" id="pick" hidden>
   <img class="mainlogo" src="img/logo_main.webp" alt="집사용"><h1>🐾 <b>집사</b>용</h1><p class="sub">우리 아이 소리를 듣고 마음을 알려줘용~</p>
+  <button id="instBtn" class="inst" type="button" hidden>📲 휴대폰에 앱으로 설치</button>
   <div class="picks">
    <button class="pick" type="button"><span id="pick_cat"></span>고양이</button>
    <button class="pick" type="button"><span id="pick_dog"></span>강아지</button>
@@ -185,13 +188,14 @@ body[data-pet=bird]{--t1:#ecfaf3;--t2:#9fdcbf;--t3:#2f9a6a;--tb:#f1fbf6;--tl:#b5
   <div id="advice" class="card"><h3 id="advTitle"></h3><ul id="advList"></ul><button id="aiBtn" type="button" hidden>✨ 기기 안의 AI에게 더 물어보기</button><p id="aiOut" hidden></p></div>
  </div>
  <div class="tab" id="t_log" hidden>
-  <div class="tools"><button id="txt" type="button">📝 기록 저장</button><button id="bak" type="button">💾 백업</button><button id="rst" type="button">📂 불러오기</button><input id="rstFile" type="file" accept=".json,application/json" hidden><input id="file" type="file" accept="audio/*,video/*" hidden></div>
+  <div class="tools"><button id="txt" type="button">📝 기록 저장</button><button id="bak" type="button">💾 백업</button><button id="rst" type="button">📂 불러오기</button><button id="instBtn2" type="button" hidden>📲 앱 설치</button><input id="rstFile" type="file" accept=".json,application/json" hidden><input id="file" type="file" accept="audio/*,video/*" hidden></div>
   <p id="bakMsg"></p><div id="brief" class="card"><h3 id="briefTitle">📋 이번주 브리핑</h3><ul id="briefList"></ul></div><h2>🐾 마음 기록</h2><ul id="log"></ul><p id="logEmpty">아직 기록이 없어용. 위 친구를 눌러 소리를 들려줘용!</p>
  </div>
   <p class="foot">재미로 보는 추정이에요. 아파 보이면 꼭 동물병원에 물어봐 주세요.<br>소리는 이 기기 안에서만 듣고, 저장하거나 밖으로 보내지 않아요.</p>
    <nav id="tabs"><button data-t="listen" class="on" type="button"><i>🎤</i>듣기</button><button data-t="talk" type="button"><i>💬</i>말걸기</button><button data-t="care" type="button"><i>📒</i>기록</button><button data-t="log" type="button"><i>🐾</i>마음일기</button></nav>
  </section>
 </div>
+<div id="instSheet" hidden><div class="sheet"><h3 style="margin:0 0 6px">📲 앱으로 설치하기</h3><div id="instTxt"></div><div class="resbtn"><button id="instX" type="button">닫기</button></div></div></div>
 <div id="bodySheet" hidden><div class="sheet"><h3>👀 지금 우리 아이는?</h3><div id="bodyRows"></div><div class="resbtn"><button id="bodyOk" type="button">마음 보기 ✨</button><button id="bodyX" type="button">닫기</button></div></div></div>
 <div id="profSheet" hidden><div class="sheet">
  <h3 id="profTitle"></h3>
@@ -204,7 +208,7 @@ body[data-pet=bird]{--t1:#ecfaf3;--t2:#9fdcbf;--t3:#2f9a6a;--tb:#f1fbf6;--tl:#b5
  <small>적은 정보는 이 기기에만 저장돼요. 팁을 아이에게 맞추는 데만 써요.</small>
 </div></div>
 <script src="lib/tf-core.min.js"></script><script src="lib/tf-backend-cpu.min.js"></script><script src="lib/tf-tflite.min.js"></script>
-<script src="pets.js"></script><script src="catalog.js"></script><script src="app.js"></script><script src="talk.js"></script><script src="care.js"></script>
+<script src="pets.js"></script><script src="catalog.js"></script><script src="app.js"></script><script src="talk.js"></script><script src="care.js"></script><script src="install.js"></script>
 <script>/* 그림 복사·저장·소스 보기 막기 (완전한 차단은 아님) */
 addEventListener('contextmenu',e=>{if(!/INPUT|TEXTAREA/.test(e.target.tagName))e.preventDefault()});addEventListener('dragstart',e=>e.preventDefault());
 addEventListener('keydown',e=>{const k=e.key.toLowerCase();if(e.key==='F12'||((e.ctrlKey||e.metaKey)&&(['u','s','p'].includes(k)||(e.shiftKey&&['i','j','c','k'].includes(k)))))e.preventDefault()});</script>

@@ -1,2 +1,37 @@
-{"name":"집사용 · 우리 아이 마음 통역","short_name":"집사용","id":"./","start_url":"./","scope":"./","display":"standalone","orientation":"portrait","background_color":"#fbf7f3","theme_color":"#f6c48f","lang":"ko",
- "icons":[{"src":"icon192.png","sizes":"192x192","type":"image/png"},{"src":"icon512.png","sizes":"512x512","type":"image/png"}]}
+{
+ "name": "집사용 · 우리 아이 마음 통역",
+ "short_name": "집사용",
+ "description": "고양이·강아지·앵무새 소리를 듣고 지금 마음을 귀여운 이모티콘으로 알려줘요",
+ "id": "/KIDS/",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "portrait",
+ "background_color": "#ffffff",
+ "theme_color": "#f5b5bf",
+ "lang": "ko",
+ "categories": [
+  "lifestyle",
+  "entertainment"
+ ],
+ "icons": [
+  {
+   "src": "icon192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-maskable.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
