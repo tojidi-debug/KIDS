@@ -51,7 +51,7 @@ function todayList(){const out=[],m=months(),mo=new Date().getMonth()+1,h=new Da
  const se=mo>=3&&mo<=5?'spring':mo>=6&&mo<=8?'summer':mo>=9&&mo<=11?'autumn':'winter',S=SEASON[se];
  out.push(...[...(S.all||[]),...(S[pet]||[])].map(t=>({spring:'🌸',summer:'☀️',autumn:'🍂',winter:'❄️'})[se]+' '+t));
  const tb=h>=5&&h<10?'morning':h>=10&&h<17?'day':h>=17&&h<22?'evening':'night';out.push(({morning:'🌅',day:'🌤️',evening:'🌇',night:'🌙'})[tb]+' '+TIMEOF[tb][pet]);
- if(m==null)out.push('✏️ 「정보」에 나이를 적으면 나이에 맞는 팁도 알려줘요.');return out}
+ if(m==null)out.push('✏️ 「정보입력」에 나이를 적으면 나이에 맞는 팁도 알려줘요.');return out}
 function renderToday(){const L=todayList();todayI=Math.floor(Math.random()*L.length);$('todayTxt').textContent=L[todayI];$('today').onclick=()=>{todayI=(todayI+1)%L.length;$('todayTxt').textContent=L[todayI]}}
 
 /* ---------- 모델 (기기 안에서만) ---------- */
@@ -229,7 +229,7 @@ function adviceList(){const p=prof(),n=nick(),D=diary(),now=Date.now(),h=new Dat
  if((mc.annoyed||0)>=2)out.push(`😾 요즘 예민한 마음이 자주 나왔어요. 조용히 쉴 곳을 만들어 주세요.`);
  if((mc.hungry||0)>=3&&sm!=null&&sm<3)out.push('🍚 밥을 먹었는데도 배고프다는 마음이 자주 나왔어요. 놀이로 관심을 돌려 보거나, 계속되면 동물병원에 물어보세요.');
  const foods=D.filter(x=>(x.k==='snack'||x.k==='meal')&&x.n).map(x=>x.n);if(foods.length){const f={};for(const x of foods)f[x]=(f[x]||0)+1;const top=Object.entries(f).sort((a,b)=>b[1]-a[1])[0][0];
-  if(!p.food)out.push(`💛 ${top}${hasB(top)?'을':'를'} 자주 먹네요. 「정보」의 좋아하는 간식에 적어 두면 맞춤 팁에 써요.`)}
+  if(!p.food)out.push(`💛 ${top}${hasB(top)?'을':'를'} 자주 먹네요. 「정보입력」의 좋아하는 간식에 적어 두면 맞춤 팁에 써요.`)}
  const R=Object.values(rates()).filter(r=>r.n&&r.s/r.n>=4);if(R.length)out.push('⭐ 잘 통한 방법: '+R.sort((a,b)=>b.s/b.n-a.s/a.n)[0].t);
  const sv=since('vet'),m=months();if(m!=null&&(sv==null||sv>24*365))out.push(`🩺 ${ageGroup()==='senior'?'나이가 있는 친구라 6개월~1년마다':'1년에 한 번'} 건강검진을 챙겨 주세요.`);
  return out.slice(0,4)}
