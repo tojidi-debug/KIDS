@@ -4,11 +4,11 @@ const pad2=n=>String(n).padStart(2,'0');
 const petIds=()=>{const ids=LS.get('ids_'+pet,null);return Array.isArray(ids)&&ids.length?ids:[pet]};
 const petName=id=>LS.get('prof_'+id,{}).name||'';
 function renderPets(){const row=$('petRow');row.textContent='';const ids=petIds(),cur=PID();
- ids.forEach((id,i)=>{const b=document.createElement('button');b.type='button';b.className='pchip'+(id===cur?' on':'');b.textContent=petName(id)||(PETS[pet].name+(i+1));
+ ids.forEach((id,i)=>{const b=document.createElement('button');b.type='button';b.className='pchip'+(id===cur?' on':'');b.textContent=petName(id)||('아이'+(i+1));
   b.onclick=()=>{if(id===cur)return;LS.set('cur_'+pet,id);enter(pet)};row.append(b)});
- const add=document.createElement('button');add.type='button';add.className='pchip add';add.textContent='＋ 한 명 더';add.title=PETS[pet].name+' 추가';
+ const add=document.createElement('button');add.type='button';add.className='pchip add';add.textContent='＋ 아이 추가';add.title='아이 추가';
  add.onclick=()=>{const ids=petIds();let n=ids.length+1,id;do{id=pet+'_'+n++}while(ids.includes(id));LS.set('ids_'+pet,[...ids,id]);LS.set('cur_'+pet,id);enter(pet);setTimeout(openProf,250)};row.append(add)}
-function delPet(){const ids=petIds(),cur=PID();if(ids.length<2)return alert('한 명만 있을 때는 지울 수 없어요.');
+function delPet(){const ids=petIds(),cur=PID();if(ids.length<2)return alert('한 아이만 있을 때는 지울 수 없어요.');
  if(!confirm((petName(cur)||'이 아이')+'의 정보·기록·일정을 이 기기에서 지울까요?'))return;
  for(const k of ['prof','profskip','meal','diary','learn','rate','care'])localStorage.removeItem('agatalk_'+k+'_'+cur);
  LS.set('log',LS.get('log',[]).filter(x=>(x.pid||x.pet)!==cur));const rest=ids.filter(x=>x!==cur);LS.set('ids_'+pet,rest);LS.set('cur_'+pet,rest[0]);$('profSheet').hidden=true;enter(pet)}

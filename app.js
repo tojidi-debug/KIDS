@@ -47,11 +47,11 @@ function saveProf(){const v=parseFloat($('fAge').value);LS.set('prof_'+PID(),{na
 
 /* ---------- 오늘의 팁 (나이·계절·시간) ---------- */
 function todayList(){const out=[],m=months(),mo=new Date().getMonth()+1,h=new Date().getHours();
- if(m!=null){const L=LIFE[pet].find(([a,b])=>m>=a&&m<b);if(L)out.push(...L[2].map(t=>'🎂 '+ageText()+' · '+t))}
+ if(m!=null){const L=LIFE[pet].find(([a,b])=>m>=a&&m<b);if(L)out.push(...L[2].map(t=>'🎂 '+t))}
  const se=mo>=3&&mo<=5?'spring':mo>=6&&mo<=8?'summer':mo>=9&&mo<=11?'autumn':'winter',S=SEASON[se];
  out.push(...[...(S.all||[]),...(S[pet]||[])].map(t=>({spring:'🌸',summer:'☀️',autumn:'🍂',winter:'❄️'})[se]+' '+t));
  const tb=h>=5&&h<10?'morning':h>=10&&h<17?'day':h>=17&&h<22?'evening':'night';out.push(({morning:'🌅',day:'🌤️',evening:'🌇',night:'🌙'})[tb]+' '+TIMEOF[tb][pet]);
- if(m==null)out.push('✏️ 「정보입력」에 나이를 적으면 나이에 맞는 팁도 알려줘요.');return out}
+ if(m==null)out.push('✏️ 나이를 적으면 맞춤 팁!');return out}
 function renderToday(){const L=todayList();todayI=Math.floor(Math.random()*L.length);$('todayTxt').textContent=L[todayI];$('today').onclick=()=>{todayI=(todayI+1)%L.length;$('todayTxt').textContent=L[todayI]}}
 
 /* ---------- 모델 (기기 안에서만) ---------- */

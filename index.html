@@ -168,6 +168,9 @@ body:not(.hasres) #t_listen:not([hidden]){flex:1;display:flex;flex-direction:col
 body:not(.hasres) #listenCard{padding:22px 10px 16px;margin:12px 0}
 body:not(.hasres) #ring{width:min(58vw,32vh,240px)!important;padding:14px}
 @media (max-height:720px){body:not(.hasres) #ring{width:min(50vw,24vh)!important;padding:10px}body:not(.hasres) #listenCard{padding:12px 8px 10px;margin:8px 0}#petRow{margin:12px 0 2px!important}#hello{margin:10px 0 2px!important}#today{margin:8px 0 0!important}.foot{padding-top:6px}}
+#tabs i{width:34px;height:34px;display:flex;align-items:center;justify-content:center;border-radius:12px;transition:transform .2s,background .2s}#tabs i img{width:32px;height:32px;object-fit:contain;filter:grayscale(.3) opacity(.85)}
+#tabs button.on i{background:var(--t1)}#tabs button.on i img{filter:none;transform:scale(1.12)}
+.bic{width:22px;height:22px;object-fit:contain;vertical-align:-6px;margin-right:4px;border-radius:7px}
 </style></head><body>
 <div class="app">
  <section class="scr" id="pick" hidden>
@@ -216,7 +219,7 @@ body:not(.hasres) #ring{width:min(58vw,32vh,240px)!important;padding:14px}
   <div class="tools"><button id="txt" type="button">📝 기록 저장</button><button id="bak" type="button">💾 백업</button><button id="rst" type="button">📂 불러오기</button><button id="instBtn2" type="button" hidden>📲 앱 설치</button><input id="rstFile" type="file" accept=".json,application/json" hidden><input id="file" type="file" accept="audio/*,video/*" hidden></div>
   <p id="bakMsg"></p><div id="brief" class="card"><h3 id="briefTitle">📋 이번주 브리핑</h3><ul id="briefList"></ul></div><h2>🐾 마음 기록</h2><ul id="log"></ul><p id="logEmpty">아직 기록이 없어용. 위 친구를 눌러 소리를 들려줘용!</p>
  </div>
-  <p class="foot">재미로 보는 추정이에요. 아파 보이면 꼭 동물병원에 물어봐 주세요.<br>소리는 이 기기 안에서만 듣고, 저장하거나 밖으로 보내지 않아요.</p>
+  <p class="foot">재미로 보는 추정 · 아프면 동물병원 · 소리는 저장 안 해요</p>
    <nav id="tabs"><button data-t="listen" class="on" type="button"><i>🎤</i>듣기</button><button data-t="talk" type="button"><i>💬</i>말걸기</button><button data-t="care" type="button"><i>📒</i>기록</button><button data-t="log" type="button"><i>🐾</i>마음일기</button></nav>
  </section>
 </div>
@@ -233,7 +236,7 @@ body:not(.hasres) #ring{width:min(58vw,32vh,240px)!important;padding:14px}
  <small>적은 정보는 이 기기에만 저장돼요. 팁을 아이에게 맞추는 데만 써요.</small>
 </div></div>
 <script src="lib/tf-core.min.js"></script><script src="lib/tf-backend-cpu.min.js"></script><script src="lib/tf-tflite.min.js"></script>
-<script src="pets.js"></script><script src="catalog.js"></script><script src="app.js"></script><script src="talk.js"></script><script src="care.js"></script><script src="install.js"></script>
+<script src="pets.js"></script><script src="catalog.js"></script><script src="app.js"></script><script src="talk.js"></script><script src="care.js"></script><script src="install.js"></script><script src="tabicons.js"></script>
 <script>/* 그림 복사·저장·소스 보기 막기 (완전한 차단은 아님) */
 addEventListener('contextmenu',e=>{if(!/INPUT|TEXTAREA/.test(e.target.tagName))e.preventDefault()});addEventListener('dragstart',e=>e.preventDefault());
 addEventListener('keydown',e=>{const k=e.key.toLowerCase();if(e.key==='F12'||((e.ctrlKey||e.metaKey)&&(['u','s','p'].includes(k)||(e.shiftKey&&['i','j','c','k'].includes(k)))))e.preventDefault()});</script>
