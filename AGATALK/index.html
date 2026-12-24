@@ -172,12 +172,23 @@ body:not(.hasres) #ring{width:min(58vw,32vh,240px)!important;padding:14px}
 #tabs i{width:34px;height:34px;display:flex;align-items:center;justify-content:center;border-radius:12px;transition:transform .2s,background .2s}#tabs i img{width:32px;height:32px;object-fit:contain;filter:grayscale(.3) opacity(.85)}
 #tabs button.on i{background:var(--t1)}#tabs button.on i img{filter:none;transform:scale(1.12)}
 .bic{width:22px;height:22px;object-fit:contain;vertical-align:-6px;margin-right:4px;border-radius:7px}
-/* v0.7 듣기 화면: 카드가 남는 높이를 채우고 그림은 가운데 — 빈 틈 없이 고르게 */
-body:not(.hasres) #listenCard{flex:1 1 auto;display:flex!important;flex-direction:column;justify-content:center;align-items:center;margin:14px 0 4px!important;padding:16px 10px!important;max-height:560px}
-body:not(.hasres) #ring{width:min(66vw,38vh,290px)!important}
-body:not(.hasres) #listenRow{margin-top:14px}
-#main .foot{margin-top:10px!important;padding-top:4px!important}
-@media (max-height:720px){body:not(.hasres) #ring{width:min(54vw,28vh)!important}body:not(.hasres) #listenCard{margin:10px 0 2px!important;padding:10px 8px!important}}
+/* v0.7 위쪽은 크고 넉넉하게 · 가운데 그림은 작게 */
+.top{padding:clamp(6px,2vh,20px) 0 0}
+.top button{padding:11px 16px!important;font-size:16px!important;min-height:50px!important;border-radius:18px!important}
+.bic{width:26px!important;height:26px!important;vertical-align:-7px!important;margin-right:5px!important}
+#brand img{width:60px!important;height:60px!important;border-radius:18px!important}
+#brand b{font-size:19px!important}
+#petRow{margin:clamp(22px,4vh,40px) 0 6px!important;gap:10px!important}
+.pchip{padding:7px 18px!important;font-size:14px!important}
+#hello{margin:clamp(18px,3.6vh,36px) 0 6px!important;font-size:17px!important}
+body:not(.hasres) #t_listen:not([hidden]){justify-content:flex-start!important}
+#today{margin:clamp(16px,3.6vh,36px) 0 0!important;padding:12px 16px!important;font-size:14px!important}
+#today b{font-size:12px!important;padding:3px 10px!important}
+body:not(.hasres) #listenCard{flex:none!important;margin:auto 0!important;padding:16px 10px 12px!important}
+body:not(.hasres) #ring{width:min(38vw,150px)!important;padding:10px}
+body:not(.hasres) #listenRow{margin-top:10px}
+#main .foot{margin-top:0!important;padding-top:6px!important}
+@media (max-height:720px){.top button{min-height:42px!important;padding:8px 12px!important;font-size:14px!important}#brand img{width:46px!important;height:46px!important}#petRow{margin:14px 0 2px!important}#hello{margin:12px 0 2px!important;font-size:15px!important}#today{margin:10px 0 0!important;padding:8px 12px!important}body:not(.hasres) #ring{width:min(32vw,24vh)!important}}
 </style></head><body>
 <div class="app">
  <section class="scr" id="pick" hidden>
