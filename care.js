@@ -22,25 +22,26 @@ const ddTxt=n=>n===0?'오늘':n===1?'내일':n>0?'D-'+n:(-n)+'일 지남';
 function renderCare(){const ul=$('careList');ul.textContent='';const L=care().filter(x=>!x.done||dday(x.d)>=-1);
  $('careEmpty').hidden=L.length>0;
  for(const x of L.slice(0,8)){const K=CK.find(k=>k[0]===x.k)||CK[4],n=dday(x.d),li=document.createElement('li');li.className=(n<=1&&!x.done?'soon':'')+(x.done?' done':'');
-  li.innerHTML=`<b>${K[1]}</b><span class="ct">${esc(x.t||K[2])}<small>${x.d.slice(5).replace('-','.')}${x.h?' '+x.h:''} · ${ddTxt(n)}</small></span>`;
+  li.innerHTML=`<b>${K[1]}</b><span class="ct">${esc(x.t||K[2])}<small>${esc(x.d.slice(5).replace('-','.'))}${x.h?' '+esc(x.h):''} · ${ddTxt(n)}</small></span>`;
   const ok=document.createElement('button');ok.type='button';ok.textContent=x.done?'↩':'✓';ok.title=x.done?'다시 할 일로':'다녀왔어요';ok.onclick=()=>{const v=LS.get('care_'+PID(),[]);const y=v.find(z=>z.id===x.id);y.done=!y.done;setCare(v);
-   if(y.done&&(x.k==='vac'||x.k==='vet'))addDiary(x.k==='vac'?'vet':'vet',(K[2]+' '+(x.t||'')).trim());renderCare();renderBrief()};
+   if(y.done&&['vac','vet','check'].includes(x.k))addDiary(x.k==='vac'?'vet':'vet',(K[2]+' '+(x.t||'')).trim());renderCare();renderBrief()};
   const cal=document.createElement('button');cal.type='button';cal.textContent='📅';cal.title='휴대폰 달력에 넣기(알림 포함)';cal.onclick=()=>ics(x);
   const del=document.createElement('button');del.type='button';del.textContent='×';del.title='지우기';del.onclick=()=>{setCare(LS.get('care_'+PID(),[]).filter(z=>z.id!==x.id));renderCare();renderBrief()};
   li.append(ok,cal,del);ul.append(li)}
- const nb=$('notiBtn');nb.hidden=!('Notification' in window)||Notification.permission==='granted';hello2()}
+ const nb=$('notiBtn');nb.hidden=!('Notification' in window)||Notification.permission!=='default';hello2()}
 function addCare(){const d=$('cDate').value;if(!d)return $('cDate').focus();const v=LS.get('care_'+PID(),[]);
  v.push({id:Date.now(),k:$('cKind').value,d,h:$('cTime').value||'',t:$('cMemo').value.trim(),done:false});setCare(v);$('cMemo').value='';$('careForm').hidden=true;renderCare();renderBrief();
  if('Notification' in window&&Notification.permission==='default')Notification.requestPermission().then(renderCare)}
 function ics(x){const K=CK.find(k=>k[0]===x.k)||CK[4],dt=x.d.replace(/-/g,''),hm=(x.h||'09:00').replace(':','')+'00',nm=petName(PID())||PETS[pet].name;
- const txt=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//jipsa//KO','BEGIN:VEVENT','UID:jipsa-'+x.id,'DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z','DTSTART:'+dt+'T'+hm,'DURATION:PT1H',
-  'SUMMARY:'+nm+' '+K[2]+(x.t?' - '+x.t:''),'BEGIN:VALARM','TRIGGER:-P1D','ACTION:DISPLAY','DESCRIPTION:내일 '+nm+' '+K[2],'END:VALARM','BEGIN:VALARM','TRIGGER:-PT1H','ACTION:DISPLAY','DESCRIPTION:1시간 뒤 '+K[2],'END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
+ const ie=v=>String(v).replace(/[\\,;]/g,'\\$&').replace(/\n/g,'\\n');const txt=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//jipsa//KO','BEGIN:VEVENT','UID:jipsa-'+x.id,'DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z','DTSTART:'+dt+'T'+hm,'DURATION:PT1H',
+  'SUMMARY:'+ie(nm+' '+K[2]+(x.t?' - '+x.t:'')),'BEGIN:VALARM','TRIGGER:-P1D','ACTION:DISPLAY','DESCRIPTION:'+ie('내일 '+nm+' '+K[2]),'END:VALARM','BEGIN:VALARM','TRIGGER:-PT1H','ACTION:DISPLAY','DESCRIPTION:1시간 뒤 '+K[2],'END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
  saveFile('집사용_'+K[2]+'_'+x.d+'.ics',txt,'text/calendar')}
 /* 앱을 열면: 오늘·내일 일정을 인사말 아래에 띄우고, 허용했으면 알림도 (모든 아이 대상) */
 function dueAll(){const out=[];for(const p of ['cat','dog','bird']){const ids=LS.get('ids_'+p,null)||[p];for(const id of ids)for(const x of LS.get('care_'+id,[]))if(!x.done){const n=dday(x.d);if(n>=0&&n<=1)out.push({...x,n,who:LS.get('prof_'+id,{}).name||PETS[p].name})}}return out}
 function hello2(){const el=$('careDue');const L=dueAll();el.hidden=!L.length;el.textContent=L.slice(0,2).map(x=>{const K=CK.find(k=>k[0]===x.k)||CK[4];return K[1]+' '+(x.n?'내일':'오늘')+' '+x.who+' '+K[2]+(x.h?' '+x.h:'')}).join(' · ')}
-function notifyDue(){if(!('Notification' in window)||Notification.permission!=='granted')return;const key='notied_'+new Date().toDateString(),seen=LS.get(key,[]);
- for(const x of dueAll()){if(seen.includes(x.id))continue;const K=CK.find(k=>k[0]===x.k)||CK[4];try{new Notification('집사용 '+K[1]+' '+(x.n?'내일':'오늘')+' '+K[2],{body:x.who+(x.t?' · '+x.t:'')+(x.h?' · '+x.h:''),icon:'icon192.png'})}catch(e){}seen.push(x.id)}LS.set(key,seen)}
+const showNoti=(t,o)=>(navigator.serviceWorker?navigator.serviceWorker.getRegistration().then(r=>r?r.showNotification(t,o):Promise.reject()):Promise.reject()).catch(()=>{try{new Notification(t,o)}catch(e){}});
+function notifyDue(){try{for(let i=localStorage.length-1;i>=0;i--){const k=localStorage.key(i);if(/_notied_/.test(k)&&!k.endsWith(new Date().toDateString()))localStorage.removeItem(k)}}catch(e){}if(!('Notification' in window)||Notification.permission!=='granted')return;const key='notied_'+new Date().toDateString(),seen=LS.get(key,[]);
+ for(const x of dueAll()){if(seen.includes(x.id))continue;const K=CK.find(k=>k[0]===x.k)||CK[4];try{showNoti('집사용 '+K[1]+' '+(x.n?'내일':'오늘')+' '+K[2],{body:x.who+(x.t?' · '+x.t:'')+(x.h?' · '+x.h:''),icon:'icon192.png'})}catch(e){}seen.push(x.id)}LS.set(key,seen)}
 
 /* ---------- 이번주 브리핑 ---------- */
 const MOODE={hungry:'🍚',play:'🧶',annoyed:'😾',sleepy:'😴',happy:'😊',lonely:'🥺'};

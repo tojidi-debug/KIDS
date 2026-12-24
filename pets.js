@@ -46,7 +46,8 @@ const PETS={
       lonely:['앵무새는 친구가 필요해요. 자주 말을 걸어 주세요.','혼자 있을 땐 라디오나 잔잔한 소리를 틀어 주는 것도 도움이 돼요.','계속 크게 울거나 평소와 다르면 동물병원(조류 진료)에 물어보세요.'],
       unknown:['조금 더 가까이에서 다시 들려주세요.']}}
 };
-const PIC=(pet,i)=>`<img class="chr" src="img/${pet}/${typeof i==='number'?String(i).padStart(2,'0'):i}.webp" alt="" draggable="false">`;
+const PIC=(pet,i)=>{i=typeof i==='number'?i:String(i??'');if(typeof i==='string'&&!/^[\w-]+$/.test(i))i=0;return _PIC(pet,i)};
+const _PIC=(pet,i)=>`<img class="chr" src="img/${pet}/${typeof i==='number'?String(i).padStart(2,'0'):i}.webp" alt="" draggable="false">`;
 
 /* 오늘의 팁: 나이(개월)·계절·시간대 — 일반적인 돌봄 안내 (진료·약·영양제는 동물병원과 상담) */
 const LIFE={

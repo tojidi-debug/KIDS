@@ -52,11 +52,11 @@ function openBody(){bodySel={};const B=BODY[pet],box=$('bodyRows');box.textConte
 function bodyResult(){const v=Object.values(bodySel);if(!v.length)return;const c={};for(const s of v)c[s]=(c[s]||0)+1;const st=Object.entries(c).sort((a,b)=>b[1]-a[1])[0][0];
  $('bodySheet').hidden=true;const r={st,p:{},sounds:[],why:['몸짓으로 본 마음 ('+v.length+'가지)'],conf:c[st]/v.length,when:Date.now(),pet};last=r;showResult(r);addLog(r);$('teach').hidden=true}
 /* 결과 카드 이미지로 저장 */
-async function saveCard(){if(!last)return;const cv=document.createElement('canvas');cv.width=720;cv.height=420;const g=cv.getContext('2d');
+async function saveCard(){if(!last)return;const cv=document.createElement('canvas');if(!CanvasRenderingContext2D.prototype.roundRect)CanvasRenderingContext2D.prototype.roundRect=function(x,y,w,h){this.rect(x,y,w,h)};cv.width=720;cv.height=420;const g=cv.getContext('2d');
  const col=getComputedStyle(document.body);g.fillStyle='#fbf7f3';g.fillRect(0,0,720,420);g.fillStyle='#fff';g.beginPath();g.roundRect(20,20,680,380,36);g.fill();
  const img=document.querySelector('#resChar img');if(img){await img.decode().catch(()=>{});g.drawImage(img,40,60,300,300)}
  g.fillStyle=col.getPropertyValue('--t1')||'#fff4e8';g.strokeStyle=col.getPropertyValue('--t2')||'#f6c48f';g.lineWidth=6;g.beginPath();g.roundRect(360,130,320,120,40);g.fill();g.stroke();
- g.fillStyle=col.getPropertyValue('--t3')||'#c25a2a';g.font='900 36px "Noto Sans KR",sans-serif';g.textAlign='center';g.fillText(last.line||'',520,203);
+ g.fillStyle=col.getPropertyValue('--t3')||'#c25a2a';g.textAlign='center';let fs=36;do{g.font='900 '+fs+'px \"Noto Sans KR\",sans-serif'}while(g.measureText(last.line||'').width>290&&--fs>16);g.fillText(last.line||'',520,203);
  g.fillStyle='#8a6e60';g.font='500 22px "Noto Sans KR",sans-serif';g.fillText(nick()+'의 마음 · 집사용',520,300);g.font='400 16px "Noto Sans KR",sans-serif';g.fillStyle='#b3a296';g.fillText('재미로 보는 추정이에요',520,330);
  const blob=await new Promise(r=>cv.toBlob(r,'image/png'));
  try{if(navigator.canShare?.({files:[new File([blob],'card.png',{type:'image/png'})]})){await navigator.share({files:[new File([blob],'집사용_마음카드.png',{type:'image/png'})]});return}}catch(e){}

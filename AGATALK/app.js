@@ -1,6 +1,6 @@
 /* 아가톡 — 아기 소리를 듣고 지금 마음을 이모티콘으로 + 우리 아이 맞춤 팁 (재미용 추정, 처리는 이 기기 안에서만, 소리는 저장하지 않음) */
 const $=id=>document.getElementById(id);
-const LS={get:(k,d)=>{try{const v=localStorage.getItem('agatalk_'+k);return v==null?d:JSON.parse(v)}catch{return d}},set:(k,v)=>{try{localStorage.setItem('agatalk_'+k,JSON.stringify(v))}catch{}}};
+const LS={get:(k,d)=>{try{const v=localStorage.getItem('agatalk_'+k);return v==null?d:JSON.parse(v)}catch{return d}},set:(k,v)=>{try{localStorage.setItem('agatalk_'+k,JSON.stringify(v))}catch(e){if(!window.__q){window.__q=1;alert('저장 공간이 부족해요. 백업 후 오래된 기록을 지워 주세요.')}}}};
 const STATES=['hungry','sleepy','diaper','uncomf','hold','happy','bored'];
 const NAME={hungry:'배고픔',sleepy:'졸림',diaper:'기저귀',uncomf:'불편함',hold:'안아줘',happy:'기분 좋음',bored:'심심함',unknown:'잘 모름'};
 const MOOD={hungry:['보챔','배고픔'],sleepy:['칭얼','졸림'],diaper:['찝찝','불편'],uncomf:['불편','예민'],hold:['불안','안기고 싶음'],happy:['좋음','편안'],bored:['칭얼','심심'],unknown:['?','?']};
@@ -21,7 +21,7 @@ const nick=()=>prof().name||PETS[pet].name;
 const SET=()=>(LOOKS[pet]||[]).find(l=>l.key===(prof().look||''))||PETS[pet];
 const stList=s=>{const v=SET().st[s];return v&&v.length?v:PETS[pet].st[s]};
 const months=()=>{const p=prof(),m=parseFloat(p.months);if(isNaN(m))return null;return p.at?m+(Date.now()-p.at)/(30.44*864e5):m}; // 저장한 날부터 자라는 개월 수
-function ageText(){const m=months();if(m==null)return '';return m<12?Math.round(m)+'개월':(Math.round(m/12*10)/10)+'살'}
+function ageText(){const m=months();if(m==null)return '';return m<36?Math.floor(m)+'개월':Math.floor(m/12)+'살'}
 function ageGroup(){const m=months();if(m==null)return '';if(m<3)return 'newborn';if(m<12)return 'infant';return 'toddler'}
 function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
 const pick=a=>a[Math.floor(Math.random()*a.length)];
@@ -41,8 +41,8 @@ function openProf(){const p=prof(),m=months();$('fName').value=p.name||'';
  if(m==null){$('fAge').value='';$('fUnit').value='y'}else if(m<24&&m%12){$('fAge').value=Math.round(m);$('fUnit').value='m'}else{$('fAge').value=Math.round(m/12*10)/10;$('fUnit').value='y'}
  $('fFood').value=p.food||'';$('fToy').value=p.toy||'';lookSel=p.look||'';renderLooks();
  $('fFood').placeholder=pet==='bird'?'예: 해바라기씨, 딸기':pet==='dog'?'예: 닭가슴살, 껌':'예: 츄르, 참치';$('fToy').placeholder=pet==='bird'?'예: 그네, 종':pet==='dog'?'예: 공, 터그':'예: 낚싯대, 상자';
- $('profTitle').textContent='우리 아기 정보';$('profSheet').hidden=false}
-function saveProf(){const v=parseFloat($('fAge').value);LS.set('prof_'+PID(),{name:$('fName').value.trim(),months:isNaN(v)?'':($('fUnit').value==='m'?v:v*12),food:$('fFood').value.trim(),toy:$('fToy').value.trim(),look:lookSel,at:Date.now()});renderLog();$('bigChar').innerHTML=PIC(pet,SET().listen);
+ $('profTitle').textContent='우리 아기 정보';$('fAge').dataset.shown=$('fAge').value+'|'+$('fUnit').value;$('profSheet').hidden=false}
+function saveProf(){const v=parseFloat($('fAge').value),p0=prof(),same=p0.at&&$('fAge').dataset.shown===$('fAge').value+'|'+$('fUnit').value;LS.set('prof_'+PID(),{name:$('fName').value.trim(),months:same?p0.months:isNaN(v)?'':($('fUnit').value==='m'?v:v*12),food:$('fFood').value.trim(),toy:$('fToy').value.trim(),look:lookSel,at:same?p0.at:Date.now()});renderLog();$('bigChar').innerHTML=PIC(pet,SET().listen);
  $('profSheet').hidden=true;hello();renderToday();if(last)showTips(last.st)}
 
 /* ---------- 오늘의 팁 (나이·계절·시간) ---------- */
@@ -60,12 +60,13 @@ function loadModel(){if(loading)return loading;$('mstat').textContent='듣는 �
   .catch(e=>{$('mstat').textContent='듣는 귀를 준비하지 못했어요';loading=null;throw e});return loading}
 
 /* ---------- 듣기 (최대 10초, 분석 뒤 소리는 버림) ---------- */
-async function toggleRec(){if(rec&&rec.state==='recording')return rec.stop();
+let recBusy=false;
+async function toggleRec(){if(rec&&rec.state==='recording')return rec.stop();if(recBusy)return;recBusy=true;setTimeout(()=>{if(!(rec&&rec.state==='recording'))recBusy=false},15000);
  try{stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:true}})}catch(e){return say(e&&e.name==='NotFoundError'?'마이크를 찾지 못했어요. 「파일로 듣기」를 써 주세요.':'마이크가 허용되지 않았어요. 허용 창에서 「허용」을 누르고, 화면이 다시 열리면 한 번 더 눌러 주세요. 안 되면 「파일로 듣기」를 써 주세요.')}
  chunks=[];const mt=['audio/webm;codecs=opus','audio/mp4','audio/webm'].find(t=>MediaRecorder.isTypeSupported?.(t))||'';
  rec=new MediaRecorder(stream,mt?{mimeType:mt}:undefined);rec.ondataavailable=e=>e.data.size&&chunks.push(e.data);
  rec.onstop=async()=>{cancelAnimationFrame(raf);clearTimeout(recT);stream.getTracks().forEach(t=>t.stop());document.body.classList.remove('rec');say('무슨 말인지 생각 중…');
-  const blob=new Blob(chunks,{type:rec.mimeType||'audio/webm'});chunks=[];await analyzeBlob(blob)};
+  const blob=new Blob(chunks,{type:rec.mimeType||'audio/webm'});chunks=[];try{await analyzeBlob(blob)}finally{recBusy=false}};
  actx=actx||new AudioContext();if(actx.state==='suspended')await actx.resume();
  const src=actx.createMediaStreamSource(stream);an=actx.createAnalyser();an.fftSize=1024;src.connect(an);
  rec.start();document.body.classList.add('rec');document.body.classList.remove('hasres');say('듣고 있어요… (다시 누르면 끝)');$('result').hidden=true;$('tipbox').hidden=true;
@@ -75,7 +76,7 @@ async function toggleRec(){if(rec&&rec.state==='recording')return rec.stop();
  recT=setTimeout(()=>rec?.state==='recording'&&rec.stop(),10000)}
 
 /* ---------- 분석 ---------- */
-async function decode(blob){const ab=await blob.arrayBuffer();const a=await (actx||new AudioContext()).decodeAudioData(ab.slice(0));const len=Math.ceil(a.duration*16000);
+async function decode(blob){const ab=await blob.arrayBuffer();actx=actx||new AudioContext();const a=await actx.decodeAudioData(ab.slice(0));const len=Math.ceil(a.duration*16000);
  const off=new OfflineAudioContext(1,Math.max(len,15600),16000);const s=off.createBufferSource();s.buffer=a;s.connect(off.destination);s.start();return (await off.startRendering()).getChannelData(0)}
 async function analyzeBlob(blob){
  try{await loadModel()}catch{return say('듣는 귀가 준비되지 않았어요. 새로고침 후 다시 해 주세요.')}
@@ -85,7 +86,7 @@ async function analyzeBlob(blob){
   const t=tf.tensor1d(seg),o=model.predict(t),p=await o.data();t.dispose();o.dispose();frames.push({p:Array.from(p),rms:Math.sqrt(e/(seg.length/4)),seg})}
  const r=decide(frames);r.when=Date.now();r.pet=pet;last=r;showResult(r);addLog(r)}
 function pitch(seg){const N=2048,o=Math.floor((seg.length-N)/2);let best=0,bl=0;for(let l=8;l<=80;l++){let c=0;for(let i=0;i<N;i+=2)c+=seg[o+i]*seg[o+i+l];if(c>best){best=c;bl=l}}return bl?16000/bl:0}
-const PK={boy:['bcry','cry','whimper','wail','babble','blaugh','giggle','child','scream'],girl:['bcry','cry','whimper','wail','babble','blaugh','giggle','child','scream']};
+const PKB=['bcry','cry','whimper','wail','babble','blaugh','giggle','child','scream','cough','sneeze','hiccup'];const PK={boy:PKB,girl:PKB};
 function decide(frames){
  const mx=a=>a.length?Math.max(...a):0,avg=a=>a.length?a.reduce((s,v)=>s+v,0)/a.length:0,of=keys=>frames.map(f=>Math.max(...keys.map(k=>f.p[C[k]])));
  const petS=of(PK[pet]),S={};for(const k of Object.keys(KR))S[k]=mx(frames.map(f=>f.p[C[k]]));
@@ -93,7 +94,7 @@ function decide(frames){
  const sounds=Object.entries(S).filter(([k,v])=>v>.15&&MINE[pet].includes(k)).sort((a,b)=>b[1]-a[1]).map(([k])=>KR[k]).filter((v,i,a)=>a.indexOf(v)===i);
  const why=[];
  const ani=mx(frames.map(f=>Math.max(f.p[69],f.p[70],f.p[76],f.p[78],f.p[106],f.p[107])));
- if(mx(petS)<.15||ani>mx(petS)*1.1)return {st:'unknown',p:{},sounds:[],why:[ani>.3?'동물 소리 같아요 — 반려동물은 집사용을 써 주세요':'아기 소리가 잘 안 들렸어요. 가까이에서 다시 들려주세요'],conf:0};
+ if(mx(petS)<.15||(ani>.35&&ani>mx(petS)*1.25))return {st:'unknown',p:{},sounds:[],why:[ani>.3?'동물 소리 같아요 — 반려동물은 집사용을 써 주세요':'아기 소리가 잘 안 들렸어요. 가까이에서 다시 들려주세요'],conf:0};
  const h=new Date().getHours(),lm=lastOf('meal'),since=lm?(Date.now()-lm)/3600000:null,m=months(),mo=m==null?4:m;
  const gap=mo<1?2.5:mo<3?3:mo<6?3.5:4; // 개월별 대략의 수유 간격(시간) — 일반적인 범위
  const mealF=since==null?.35:Math.min(1,since/gap);if(since!=null)why.push('마지막 수유 '+(since<1?Math.round(since*60)+'분':Math.round(since*10)/10+'시간')+' 전');
@@ -115,7 +116,7 @@ function decide(frames){
  if(sounds.length)why.unshift(sounds.slice(0,3).join('·')+(events>1?' '+events+'번':''));if(hz)why.push(hz>700?'높은 소리':hz<400?'낮은 소리':'보통 높이');
  const sos=((Math.max(S.bcry,S.cry)>.5&&hz>600&&loud>.08&&dur>4)||S.scream>.5||S.cough>.5)?1:0; // 높고 크고 오래 우는 소리(아플 때 특징)·기침
  const hint=[];
- if(st==='uncomf'){if(S.hiccup>.25)hint.push('딸꾹');const tp=diary().find(x=>x.k==='temp'&&Date.now()-x.t<6*36e5);if(tp&&parseFloat(tp.n)>=37.5)hint.push('더워');if(since!=null&&since<1.2)hint.push('더부룩','불편');if(evLen>2.5&&cr>.4)hint.push('배앓이');if([12,1,2].includes(new Date().getMonth()+1)&&h<6)hint.push('추워');if(mo>=4&&mo<12&&!hint.length&&Math.random()<.5)hint.push('이가')}
+ if(st==='uncomf'){if(S.hiccup>.25)hint.push('딸꾹');const tp=diary().find(x=>x.k==='temp'&&Date.now()-x.t<6*36e5);if(tp&&parseFloat((String(tp.n).match(/\d+(\.\d+)?/g)||[]).pop())>=37.5)hint.push('더워');if(since!=null&&since<1.2)hint.push('더부룩','불편');if(evLen>2.5&&cr>.4)hint.push('배앓이');if([12,1,2].includes(new Date().getMonth()+1)&&h<6)hint.push('추워');if(mo>=4&&mo<12&&!hint.length&&Math.random()<.5)hint.push('이가')}
  if(st==='hungry'&&since!=null&&since>gap*1.3)hint.push('늦어요','잉잉');
  if(st==='diaper'){if(sd!=null&&sd>4)hint.push('축축');if(S.child<.1&&cr<.3)hint.push('응가','끙')}
  if(st==='sleepy'&&awake!=null&&awake>wake*1.3)hint.push('잠투정');
@@ -154,8 +155,8 @@ function showTips(st){const p=prof(),n=nick(),out=[];
  $('recs').innerHTML=rc.map(([f,t])=>{const m=/\(([^)]+)\)/.exec(t);return `<span><img src="img/rec/${f}.webp" alt="">${esc(m?m[1]:t)}</span>`}).join('');$('recs').hidden=!rc.length;
  const ul=$('tips');ul.textContent='';
  for(const t of out){const id=tid(t),li=document.createElement('li'),a=avgR(id);li.innerHTML=`<span>${esc(t)}</span><span class="stars" title="해봤더니 어땠나요?"></span>`;
-  const sb=li.querySelector('.stars');for(let i=1;i<=5;i++){const b=document.createElement('button');b.type='button';b.textContent='★';b.className=a&&i<=Math.round(a)?'on':'';
-   b.onclick=()=>{const R=rates();R[id]=R[id]||{s:0,n:0,t,st};R[id].s+=i;R[id].n++;LS.set('rate_'+PID(),R);[...sb.children].forEach((x,j)=>x.className=j<i?'on':'');sb.classList.add('done');renderTrait()};sb.append(b)}
+  const sb=li.querySelector('.stars');for(let i=1;i<=5;i++){const b=document.createElement('button');b.type='button';b.textContent='★';b.setAttribute('aria-label',i+'점');b.className=a&&i<=Math.round(a)?'on':'';
+   b.onclick=()=>{const R=rates();R[id]=R[id]||{s:0,n:0,t,st};if(sb.dataset.v){R[id].s-=+sb.dataset.v}else R[id].n++;R[id].s+=i;sb.dataset.v=i;LS.set('rate_'+PID(),R);[...sb.children].forEach((x,j)=>x.className=j<i?'on':'');sb.classList.add('done');renderTrait()};sb.append(b)}
   ul.append(li)}
  $('tipbox').hidden=!out.length&&!$('recs').innerHTML;$('tipbox').classList.remove('pop');void $('tipbox').offsetWidth;$('tipbox').classList.add('pop')}
 function teach(st){if(!last?.feat)return;const ex=LS.get('learn_'+PID(),[]);ex.push({f:last.feat,st,t:Date.now()});while(ex.length>120)ex.shift();LS.set('learn_'+PID(),ex);
@@ -183,7 +184,7 @@ function renderLooks(){const box=$('looks');box.textContent='';
   b.onclick=()=>{lookSel=k;renderLooks()};box.append(b)}}
 
 /* ---------- 하루 기록 (먹은 것·한 것) ---------- */
-const DKIND=()=>[...DIARY_COMMON.slice(0,4),...DIARY_PET[pet],...DIARY_COMMON.slice(4)];
+const DKIND=()=>{const m=months();return [...DIARY_COMMON.slice(0,4),...DIARY_PET[pet],...DIARY_COMMON.slice(4)].filter(x=>!(x[0]==='water'&&m!=null&&m<6))};
 const diary=()=>LS.get('diary_'+PID(),[]);
 const lastOf=k=>{const d=diary().find(x=>x.k===k);if(d)return d.t;return k==='meal'?LS.get('meal_'+PID(),0):0};
 const isToday=t=>new Date(t).toDateString()===new Date().toDateString();
@@ -210,7 +211,7 @@ function adviceList(){const p=prof(),n=nick(),D=diary(),now=Date.now(),h=new Dat
  const moods=LS.get('log',[]).filter(x=>(x.pid||x.pet)===PID()&&now-x.when<3*864e5),mc={};for(const m of moods)mc[m.st]=(mc[m.st]||0)+1;
  const sm=since('meal');if(sm==null)out.push(`🍚 밥 준 시간을 기록하면 ${J(n,'이가','가')} 배고픈지 더 잘 맞혀요.`);else if(sm>8)out.push(`🍚 마지막 밥이 ${Math.round(sm)}시간 전이에요. 밥 시간을 확인해 주세요.`);
  if(!cnt('water',1)&&h>=12)out.push('💧 오늘 물 기록이 없어요. 물그릇을 갈아 주고 기록해 보세요.');
- if(!cnt('play',1)&&h>=15)out.push(`🧶 오늘 아직 놀이 기록이 없어요. ${p.toy?p.toy+'(으)로 ':''}10분만 같이 놀아볼까요?`);
+ if(!cnt('play',1)&&h>=15)out.push(`🧶 오늘 아직 놀이 기록이 없어요. ${p.toy?p.toy+ro(p.toy)+' ':''}10분만 같이 놀아볼까요?`);
  if(pet==='dog'&&!cnt('walk',1)&&h>=16)out.push('🚶 오늘 산책을 아직 안 했어요. 짧게라도 나가 볼까요?');
  if(pet==='bird'&&!cnt('out',1)&&h>=14&&h<21)out.push('🕊️ 오늘 새장 밖 놀이 시간을 가져 보세요(창문·문 닫기!).');
  if(pet==='cat'&&!cnt('litter',2))out.push('🧻 화장실 청소 기록이 이틀째 없어요. 깨끗한 화장실을 좋아해요.');
@@ -246,7 +247,7 @@ async function saveFile(name,text,type){try{const d=await window.claude?.use?.('
  try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click();return true}catch(e){return false}}
 async function backup(){const o={app:'agatalk',v:1,at:new Date().toISOString(),data:{}};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k.startsWith('agatalk_'))o.data[k]=localStorage.getItem(k)}
  const ok=await saveFile('아가톡_백업_'+new Date().toISOString().slice(0,10)+'.json',JSON.stringify(o),'application/json');$('bakMsg').textContent=ok?'백업 파일을 저장했어요.':'이 화면에서는 저장할 수 없어요.'}
-function restore(f){const r=new FileReader();r.onload=()=>{try{const o=JSON.parse(r.result);if(o.app!=='agatalk'||!o.data)throw 0;for(const [k,v] of Object.entries(o.data))if(k.startsWith('agatalk_'))localStorage.setItem(k,v);$('bakMsg').textContent='불러왔어요! 다시 여는 중…';setTimeout(()=>location.reload(),600)}catch(e){$('bakMsg').textContent='집사용 백업 파일이 아니에요.'}};r.readAsText(f)}
+function restore(f){const r=new FileReader();r.onload=()=>{try{const o=JSON.parse(r.result);if(o.app!=='agatalk'||!o.data)throw 0;for(const [k,v] of Object.entries(o.data))if(k.startsWith('agatalk_')&&typeof v==='string'){try{JSON.parse(v);localStorage.setItem(k,v)}catch(e){}};$('bakMsg').textContent='불러왔어요! 다시 여는 중…';setTimeout(()=>location.reload(),600)}catch(e){$('bakMsg').textContent='아가톡 백업 파일이 아니에요.'}};r.readAsText(f)}
 function saveTxt(){const lg=LS.get('log',[]).filter(x=>(x.pid||x.pet)===PID());if(!lg.length)return;
  const t=lg.map(x=>`${new Date(x.when).toLocaleString('ko-KR')}  ${x.line}  (${(x.sounds||[]).join('·')||'-'} / ${NAME[x.st]})`).join('\n');
  saveFile('아가톡_마음기록.txt',`아가톡 마음 기록 — ${nick()}\n(재미로 보는 추정이에요)\n\n${t}`,'text/plain')}

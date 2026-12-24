@@ -5,7 +5,7 @@ adviceList=function(){const D=diary(),now=Date.now(),h=new Date().getHours(),out
  if(sm==null)out.push('🍼 수유 시간을 기록하면 배고픈 울음을 더 잘 맞혀요.');else if(sm>gap)out.push(`🍼 마지막 수유가 ${Math.round(sm*10)/10}시간 전이에요. 배고픈 신호를 살펴봐 주세요.`);
  const sd=since('diaper');if(sd==null||sd>3)out.push('🩲 기저귀 기록이 '+(sd==null?'없어요':Math.round(sd)+'시간 전이에요')+'. 확인해 볼까요?');
  const ss=since('sleep');if(ss!=null&&ss>(m!=null&&m<3?1.5:3))out.push('😴 깨어 있은 지 꽤 됐어요. 졸린 신호(눈 비비기·하품)를 살펴봐 주세요.');
- const tp=D.find(x=>x.k==='temp'&&now-x.t<24*36e5);if(tp&&parseFloat(tp.n)>=38)out.push('🌡️ 최근 체온이 '+parseFloat(tp.n)+'℃예요. 소아청소년과에 꼭 물어봐 주세요.');
+ const tp=D.find(x=>x.k==='temp'&&now-x.t<24*36e5),tv=tp?parseFloat((String(tp.n).match(/\d+(\.\d+)?/g)||[]).pop()):NaN;if(tv>=38)out.push('🌡️ 최근 체온이 '+tv+'℃예요. 소아청소년과에 꼭 물어봐 주세요.');
  if(!cnt('play',24)&&h>=10&&h<19)out.push('🧸 오늘 놀이 기록이 없어요. 눈 맞추고 노래 불러 주기만 해도 좋아요.');
  if(m!=null&&m>=6&&!cnt('snack',24)&&h>=12)out.push('🥣 이유식 시기예요. 오늘 이유식을 기록해 보세요.');
  const lg=LS.get('log',[]).filter(x=>(x.pid||x.pet)===PID()&&now-x.when<2*864e5),mc={};for(const x of lg)mc[x.st]=(mc[x.st]||0)+1;
@@ -42,3 +42,5 @@ todayList=function(){const out=[...monTips()],mo=new Date().getMonth()+1,h=new D
  if(m>=4&&m<12&&['uncomf','bored','hold','sleepy'].includes(st))add.push('🦷 이가 나는 시기라 잇몸이 가려워 울 수 있어요. 치발기를 추천해요.');
  const v=monTips().find(t=>t.startsWith('💉'));if(v&&['uncomf','hold'].includes(st))add.push(v+' — 접종 뒤 1~2일은 보챌 수 있어요.');
  const ul=$('tips');for(const t of add.slice(0,1)){const li=document.createElement('li');li.innerHTML='<span>'+esc(t)+'</span>';ul.prepend(li)}}})();
+
+addEventListener('DOMContentLoaded',()=>{const o=$('dnoteOk').onclick;$('dnoteOk').onclick=()=>{if(dPend==='temp')dChip='';o()}}); /* 체온은 입력칸 값 하나만 저장 */

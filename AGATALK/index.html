@@ -4,9 +4,9 @@
 <title>아가톡 · 우리 아기 마음 통역</title>
 <meta name="description" content="아기 울음·옹알이를 들려주면 배고픔·졸림·기저귀 등 지금 마음을 귀여운 이모티콘으로 알려줘요."><meta property="og:type" content="website"><meta property="og:site_name" content="아가톡"><meta property="og:title" content="아가톡 · 우리 아기 마음 통역"><meta property="og:description" content="아기 울음·옹알이를 들려주면 배고픔·졸림·기저귀 등 지금 마음을 귀여운 이모티콘으로 알려줘요."><meta property="og:url" content="https://tojidi-debug.github.io/KIDS/AGATALK/"><meta property="og:image" content="https://tojidi-debug.github.io/KIDS/AGATALK/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://tojidi-debug.github.io/KIDS/AGATALK/og.png"><meta name="theme-color" content="#ffffff">
 <meta name="claude:search" content="아기 울음·옹알이를 들려주면 배고픔·졸림·기저귀·안아줘 등 지금 마음을 귀여운 이모티콘과 말풍선으로 알려주고, 수유·기저귀·잠 기록과 예방접종 일정, 이번주 브리핑을 돕는 아가톡 시험판.">
-<meta name="theme-color" content="#f6c48f"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon192.png"><link rel="apple-touch-icon" href="icon192.png">
-<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="집사용">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="아가톡">
 <style>
 *{box-sizing:border-box}html,body{margin:0}body{font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',system-ui,sans-serif;background:#fff;color:#4a2d24;-webkit-tap-highlight-color:transparent}
 button,input,select{font-family:inherit}button{font:inherit;cursor:pointer}
@@ -222,7 +222,7 @@ body:not(.hasres) #listenRow{margin-top:10px}
   <div id="result" hidden>
    <p id="who"></p>
    <div class="resrow"><div id="resChar"></div><div id="bubble"></div></div>
-   <div id="chips"></div><p id="why"></p><p id="sos" hidden>🚑 아프거나 무서울 때 내는 소리일 수 있어요. 평소와 다르면 동물병원에 꼭 물어봐 주세요.</p>
+   <div id="chips"></div><p id="why"></p><p id="sos" hidden>🚑 아프거나 놀랐을 때 우는 소리일 수 있어요. 열이 나거나 평소와 다르면 소아청소년과에 꼭 물어봐 주세요.</p>
    <div id="teach">맞았나요? <button id="yes" type="button">맞아요 👍</button><button id="no" type="button">아니에요</button></div>
    <div id="teachPick" hidden></div>
    <div class="resbtn"><button id="cardBtn" type="button">📸 마음카드 저장</button><button id="replyBtn" type="button">🔊 대답해주기</button></div>
@@ -237,7 +237,7 @@ body:not(.hasres) #listenRow{margin-top:10px}
  </div>
  <div class="tab" id="t_care" hidden>
   <div id="careCard" class="card"><h3>🏥 접종·병원 일정 <button id="careAdd" class="mini" type="button">＋ 추가</button><button id="notiBtn" class="mini" type="button" hidden>🔔 알림 켜기</button></h3>
-   <div id="careForm" hidden><select id="cKind"></select><input id="cDate" type="date"><input id="cTime" type="time"><input id="cMemo" maxlength="20" placeholder="예: 종합백신 2차" autocomplete="off"><button id="cOk" type="button">저장</button></div>
+   <div id="careForm" hidden><select id="cKind"></select><input id="cDate" type="date"><input id="cTime" type="time"><input id="cMemo" maxlength="20" placeholder="예: DTaP 2차" autocomplete="off"><button id="cOk" type="button">저장</button></div>
    <ul id="careList"></ul><p id="careEmpty">예정된 일정이 없어요.</p></div>
   <div id="trait" class="card" hidden><h3 id="traitTitle"></h3><ul id="traitList"></ul></div>
   <div id="diary" class="card"><h3>📒 오늘 기록 <small>수유·기저귀·잠</small></h3><div id="dbar"></div>
@@ -247,7 +247,7 @@ body:not(.hasres) #listenRow{margin-top:10px}
  </div>
  <div class="tab" id="t_log" hidden>
   <div class="tools"><button id="txt" type="button">📝 기록 저장</button><button id="bak" type="button">💾 백업</button><button id="rst" type="button">📂 불러오기</button><button id="instBtn2" type="button" hidden>📲 앱 설치</button><input id="rstFile" type="file" accept=".json,application/json" hidden><input id="file" type="file" accept="audio/*,video/*" hidden></div>
-  <p id="bakMsg"></p><div id="brief" class="card"><h3 id="briefTitle">📋 이번주 브리핑</h3><ul id="briefList"></ul></div><h2>🐾 마음 기록</h2><ul id="log"></ul><p id="logEmpty">아직 기록이 없어요. 위 친구를 눌러 소리를 들려줘용!</p>
+  <p id="bakMsg"></p><div id="brief" class="card"><h3 id="briefTitle">📋 이번주 브리핑</h3><ul id="briefList"></ul></div><h2>🐾 마음 기록</h2><ul id="log"></ul><p id="logEmpty">아직 기록이 없어요. 듣기 탭에서 소리를 들려주세요.</p>
  </div>
   <p class="foot">참고용 추정 · 열나면 소아청소년과 · 소리는 저장 안 해요</p>
    <nav id="tabs"><button data-t="listen" class="on" type="button"><i>🎤</i>듣기</button><button data-t="talk" type="button"><i>🎵</i>달래기</button><button data-t="care" type="button"><i>📒</i>기록</button><button data-t="log" type="button"><i>🐾</i>마음일기</button></nav>

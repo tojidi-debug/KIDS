@@ -18,7 +18,8 @@ const BTIP={
  bored:['딸랑이·모빌·그림책으로 놀아 주세요.','장소를 바꿔 창밖 구경을 시켜 주세요.','같은 놀이를 오래 하면 지루해해요. 짧게 바꿔 가며 놀아 주세요.'],
  unknown:['잠깐 기다렸다가 다시 들려주세요.','배고픔·기저귀·졸림·안아주기 순서로 하나씩 확인해 보세요.']};
 const PETS={boy:{name:'아기',greet:'11',listen:'n40',look:'남아',st:BST,tip:BTIP},girl:{name:'아기',greet:'11',listen:'n40',look:'여아',st:BST,tip:BTIP}};
-const PIC=(pet,i)=>`<img class="chr" src="img/${pet}/${i}.webp" alt="" draggable="false">`;
+const PIC=(pet,i)=>{i=typeof i==='number'?i:String(i??'');if(typeof i==='string'&&!/^[\w-]+$/.test(i))i='11';return _PIC(pet,i)};
+const _PIC=(pet,i)=>`<img class="chr" src="img/${pet}/${i}.webp" alt="" draggable="false">`;
 /* 개월별·계절별·시간대 팁 (일반 안내 · 예방접종·검진 일정은 소아청소년과·보건소에서 확인) */
 const BLIFE=[[0,3,['2~3시간마다 수유','배꼽은 깨끗하고 마르게','접종 일정 확인!']],[3,6,['깨어 있을 때 터미타임','잠드는 순서 매일 같게']],[6,12,['이유식 시기, 소아과 상담','이 나면 치발기','바닥 작은 물건 치우기']],[12,36,['모서리·계단 안전장치','그림책 함께 읽기','영유아검진 확인']]];
 const LIFE={boy:BLIFE,girl:BLIFE};

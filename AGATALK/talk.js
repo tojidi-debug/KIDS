@@ -16,7 +16,7 @@ function stopSound(){if(!cur)return;clearTimeout(cur.hb);clearTimeout(cur.ll);cl
 function playSound(k){const was=cur?.k;stopSound();if(was===k)return;const c=AC(),g=c.createGain();g.gain.value=0;g.connect(c.destination);g.gain.setTargetAtTime(+$('vol').value,c.currentTime,.6);
  cur={k,g,nodes:[]};cur.nodes=SOUNDS[k].mk(c,g);const m=+$('stimer').value;if(m)stopT=setTimeout(stopSound,m*60000);paintSound()}
 function paintSound(){[...$('talkGrid').children].forEach(b=>b.classList.toggle('on',b.dataset.k===cur?.k));$('vtpMsg').textContent=cur?SOUNDS[cur.k].t+' 재생 중'+(+$('stimer').value?' · '+$('stimer').value+'분 뒤 꺼짐':''):'눌러서 켜고, 한 번 더 누르면 꺼져요'}
-function renderTalk(){const g=$('talkGrid');if(g.children.length)return paintSound();
+function renderTalk(){const g=$('talkGrid');if(g.children.length&&g.dataset.p===pet)return paintSound();g.textContent='';g.dataset.p=pet;
  for(const [k,s] of Object.entries(SOUNDS)){const b=document.createElement('button');b.type='button';b.dataset.k=k;b.innerHTML=PIC(pet,s.ic)+'<span>'+s.t+'</span>';b.onclick=()=>{playSound(k);b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop')};g.append(b)}paintSound()}
 /* 아기 신호 읽기 */
 const BCUE={tail:[['입 오물오물·고개 돌려 찾기','hungry'],['눈 비비기·하품','sleepy'],['다리를 배로 끌어올림','uncomf'],['팔다리 버둥·방긋','happy']],
@@ -33,11 +33,11 @@ function bodyResult(){const v=Object.values(bodySel).filter(Boolean);if(!v.lengt
  $('bodySheet').hidden=true;const r={st,p:{},sounds:[],why:['아기 신호로 본 마음 ('+v.length+'가지)'],conf:c[st]/v.length,when:Date.now(),pet};last=r;showResult(r);addLog(r);$('teach').hidden=true;
  document.querySelector('#tabs button[data-t=listen]')?.click()}
 /* 결과 카드 이미지로 저장 */
-async function saveCard(){if(!last)return;const cv=document.createElement('canvas');cv.width=720;cv.height=420;const g=cv.getContext('2d');
+async function saveCard(){if(!last)return;const cv=document.createElement('canvas');if(!CanvasRenderingContext2D.prototype.roundRect)CanvasRenderingContext2D.prototype.roundRect=function(x,y,w,h){this.rect(x,y,w,h)};cv.width=720;cv.height=420;const g=cv.getContext('2d');
  const col=getComputedStyle(document.body);g.fillStyle='#ffffff';g.fillRect(0,0,720,420);g.fillStyle=col.getPropertyValue('--tb')||'#fff';g.beginPath();g.roundRect(20,20,680,380,36);g.fill();
  const img=document.querySelector('#resChar img');if(img){await img.decode().catch(()=>{});g.drawImage(img,40,60,300,300)}
  g.fillStyle='#fff';g.strokeStyle=col.getPropertyValue('--t2')||'#ccc';g.lineWidth=6;g.beginPath();g.roundRect(360,130,320,120,40);g.fill();g.stroke();
- g.fillStyle=col.getPropertyValue('--t3')||'#555';g.font='900 34px "Noto Sans KR",sans-serif';g.textAlign='center';g.fillText(last.line||'',520,203);
+ g.fillStyle=col.getPropertyValue('--t3')||'#555';g.textAlign='center';let fs=34;do{g.font='900 '+fs+'px \"Noto Sans KR\",sans-serif'}while(g.measureText(last.line||'').width>290&&--fs>16);g.fillText(last.line||'',520,203);
  g.fillStyle='#8a7d78';g.font='500 22px "Noto Sans KR",sans-serif';g.fillText(nick()+'의 마음 · 아가톡',520,300);g.font='400 16px "Noto Sans KR",sans-serif';g.fillStyle='#b3a8a2';g.fillText('참고용 추정이에요',520,330);
  const blob=await new Promise(r=>cv.toBlob(r,'image/png'));
  try{const f=new File([blob],'아가톡_마음카드.png',{type:'image/png'});if(navigator.canShare?.({files:[f]})){await navigator.share({files:[f]});return}}catch(e){}
