@@ -28,7 +28,7 @@ const pick=a=>a[Math.floor(Math.random()*a.length)];
 
 /* ---------- 화면 ---------- */
 function show(id){for(const s of document.querySelectorAll('.scr'))s.hidden=s.id!==id;scrollTo(0,0)}
-function start(){for(const p of ['cat','dog','bird'])$('pick_'+p).innerHTML=PIC(p,PETS[p].greet);if(pet&&PETS[pet])enter(pet);else show('pick')}
+function start(){if(pet==='bird'){pet=null;LS.set('pet',null)}for(const p of ['cat','dog'])$('pick_'+p).innerHTML=PIC(p,PETS[p].greet);if(pet&&PETS[pet])enter(pet);else show('pick')}
 function enter(p){pet=p;LS.set('pet',p);document.body.dataset.pet=p;
  $('bigChar').innerHTML=PIC(p,SET().listen);hello();$('result').hidden=true;$('tipbox').hidden=true;renderDiary();renderToday();renderLog();renderTrait();show('main');loadModel();
  if(!prof().name&&!LS.get('profskip_'+PID(),0))setTimeout(openProf,300)}
@@ -93,7 +93,7 @@ function decide(frames){
  const act=frames.filter((f,i)=>petS[i]>.2),events=countEvents(petS),loud=avg(act.map(f=>f.rms)),hz=avg(act.map(f=>pitch(f.seg)).filter(v=>v>0)),dur=act.length*.5;
  const sounds=Object.entries(S).filter(([k,v])=>v>.15&&MINE[pet].includes(k)).sort((a,b)=>b[1]-a[1]).map(([k])=>KR[k]).filter((v,i,a)=>a.indexOf(v)===i);
  const why=[];
- if(mx(petS)<.15){let o='';for(const q of ['cat','dog','bird'])if(q!==pet&&mx(of(PK[q]))>.3)o=q;
+ if(mx(petS)<.15){let o='';for(const q of ['cat','dog'])if(q!==pet&&mx(of(PK[q]))>.3)o=q;
   return {st:'unknown',p:{},sounds:[],why:[o?`${PETS[o].name} 소리 같아요 — 처음 화면에서 ${PETS[o].name}를 골라 보세요`:'동물 소리가 잘 안 들렸어요'],conf:0}}
  const h=new Date().getHours(),lm=lastOf('meal'),since=lm?(Date.now()-lm)/3600000:null;
  const mealF=since==null?((h>=6&&h<=9)||(h>=17&&h<=20)?.45:.2):Math.min(1,since/6),night=(h>=22||h<6)?1:(h>=13&&h<=15?.6:.2);
@@ -263,7 +263,7 @@ function saveTxt(){const lg=LS.get('log',[]).filter(x=>(x.pid||x.pet)===PID());i
 
 /* ---------- 연결 ---------- */
 addEventListener('DOMContentLoaded',()=>{
- for(const p of ['cat','dog','bird'])$('pick_'+p).parentElement.onclick=()=>enter(p);
+ for(const p of ['cat','dog'])$('pick_'+p).parentElement.onclick=()=>enter(p);
  $('back').onclick=()=>{if(rec?.state==='recording')rec.stop();show('pick')};$('profBtn').onclick=openProf;
  $('profSave').onclick=saveProf;const profX=()=>{$('profSheet').hidden=true;LS.set('profskip_'+PID(),1)};$('profClose').onclick=profX;$('profSheet').onclick=e=>{if(e.target.id==='profSheet')profX()};
  addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!$('profSheet').hidden)profX();if(!$('bodySheet').hidden)$('bodySheet').hidden=true});

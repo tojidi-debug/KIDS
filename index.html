@@ -2,8 +2,8 @@
 <html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>집사용 · 우리 아이 마음 통역</title>
-<meta name="description" content="고양이·강아지·앵무새 소리를 들려주면 지금 마음을 귀여운 이모티콘으로 알려줘요."><meta property="og:type" content="website"><meta property="og:site_name" content="집사용"><meta property="og:title" content="집사용 · 우리 아이 마음 통역"><meta property="og:description" content="고양이·강아지·앵무새 소리를 들려주면 지금 마음을 귀여운 이모티콘으로 알려줘요."><meta property="og:url" content="https://tojidi-debug.github.io/KIDS/"><meta property="og:image" content="https://tojidi-debug.github.io/KIDS/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://tojidi-debug.github.io/KIDS/og.png"><meta name="theme-color" content="#ffffff">
-<meta name="claude:search" content="고양이·강아지·앵무새 소리를 들려주면 지금 기분과 원하는 것을 귀여운 이모티콘과 말풍선으로 알려주는 집사용 앱 시험판. 아이 이름·나이·좋아하는 것을 적으면 맞춤 팁과 오늘의 팁을 주고, 팁 별점으로 아이 성향을 쌓아요. 펫 번역기, 냥멍 통역.">
+<meta name="description" content="고양이·강아지 소리를 들려주면 지금 마음을 귀여운 이모티콘으로 알려줘요."><meta property="og:type" content="website"><meta property="og:site_name" content="집사용"><meta property="og:title" content="집사용 · 우리 아이 마음 통역"><meta property="og:description" content="고양이·강아지 소리를 들려주면 지금 마음을 귀여운 이모티콘으로 알려줘요."><meta property="og:url" content="https://tojidi-debug.github.io/KIDS/"><meta property="og:image" content="https://tojidi-debug.github.io/KIDS/og.png?v=20261227c"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://tojidi-debug.github.io/KIDS/og.png?v=20261227c"><meta name="theme-color" content="#ffffff">
+<meta name="claude:search" content="고양이·강아지 소리를 들려주면 지금 기분과 원하는 것을 귀여운 이모티콘과 말풍선으로 알려주는 집사용 앱 시험판. 아이 이름·나이·좋아하는 것을 적으면 맞춤 팁과 오늘의 팁을 주고, 팁 별점으로 아이 성향을 쌓아요. 펫 번역기, 냥멍 통역.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon192.png"><link rel="apple-touch-icon" href="icon192.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="집사용">
@@ -98,11 +98,10 @@ img{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none;pointer-eve
 body.hasres #ring{width:86px!important;padding:6px}body.hasres #today{display:none}body.hasres #listenCard{padding:6px 8px;display:flex;align-items:center;gap:10px}
 body.hasres #listenCard #ring{margin:0}body.hasres #listenRow{margin:0;flex:1;justify-content:space-between}#who{display:none}
 #recs span{font-size:10.5px}#tipbox{padding:7px 10px}
-/* 동물별 색 테마: 고양이 핑크 · 강아지 하늘 · 앵무새 민트 */
+/* 동물별 색 테마: 고양이 핑크 · 강아지 하늘 */
 body{--t1:#fff4e8;--t2:#f6c48f;--t3:#c25a2a;--tb:#fffbe9;--tl:#f3d98b}
 body[data-pet=cat]{--t1:#fff0f2;--t2:#f5b5bf;--t3:#d0607a;--tb:#fff5f7;--tl:#f7c7d0}
 body[data-pet=dog]{--t1:#eef6ff;--t2:#a9cdf2;--t3:#3d7fc4;--tb:#f3f9ff;--tl:#bcd9f5}
-body[data-pet=bird]{--t1:#ecfaf3;--t2:#9fdcbf;--t3:#2f9a6a;--tb:#f1fbf6;--tl:#b5e6cf}
 #bubble{background:var(--t1)!important;border-color:var(--t2)!important;color:var(--t3)!important}#bubble::before{border-right-color:var(--t2)!important}
 #tipbox{background:var(--tb)!important;border-color:var(--tl)!important}#tipbox h3{color:var(--t3)!important}#recs span{color:var(--t3)!important}
 #ring::after{border-color:var(--t2)!important}#tabs button.on{color:var(--t3)!important}#hello b{color:var(--t3)!important}
@@ -159,7 +158,7 @@ body[data-pet=bird]{--t1:#ecfaf3;--t2:#9fdcbf;--t3:#2f9a6a;--tb:#f1fbf6;--tl:#b5
 #today{margin:12px 0 2px!important;padding:9px 14px!important;border-radius:999px!important;background:var(--tb)!important;border:1.5px solid var(--tl)!important;box-shadow:none!important;gap:8px!important}
 #today b{background:var(--t2);color:#fff!important;border-radius:999px;padding:2px 9px;font-size:11px}
 #listenCard{margin-top:12px}
-.picks{grid-template-columns:1fr 1fr .72fr!important;gap:8px}.pick{padding:8px 4px 10px;font-size:15px}.pick.bird .chr{max-width:96px}
+.picks{grid-template-columns:1fr 1fr!important;gap:8px}.pick{padding:8px 4px 10px;font-size:15px}
 
 /* v0.6 듣기 첫 화면: 남는 높이에 가운데 배치(스크롤 없이) */
 #main:not([hidden]){display:flex;flex-direction:column;min-height:calc(100dvh - 90px);box-sizing:border-box}
@@ -217,12 +216,11 @@ body:not(.hasres) #listenRow{margin-top:10px}
 </style></head><body>
 <div class="app">
  <section class="scr" id="pick" hidden>
-  <img class="mainlogo" src="img/logo_main.webp" alt="집사용"><h1>🐾 <b>집사</b>용</h1><p class="sub">우리 아이 소리를 듣고 마음을 알려줘용~</p>
+  <img class="mainlogo" src="img/logo_main.webp?v=20261227c" alt="집사용"><h1>🐾 <b>집사</b>용</h1><p class="sub">우리 아이 소리를 듣고 마음을 알려줘용~</p>
   <button id="instBtn" class="inst" type="button" hidden>📲 휴대폰에 앱으로 설치</button>
   <div class="picks">
    <button class="pick" type="button"><span id="pick_dog"></span>강아지</button>
    <button class="pick" type="button"><span id="pick_cat"></span>고양이</button>
-   <button class="pick bird" type="button"><span id="pick_bird"></span>앵무새</button>
   </div>
  </section>
  <section class="scr" id="main" hidden>
@@ -284,7 +282,7 @@ body:not(.hasres) #listenRow{margin-top:10px}
  <small>적은 정보는 이 기기에만 저장돼요. 팁을 아이에게 맞추는 데만 써요.</small>
 </div></div>
 <script src="lib/tf-core.min.js"></script><script src="lib/tf-backend-cpu.min.js"></script><script src="lib/tf-tflite.min.js"></script>
-<script src="pets.js"></script><script src="catalog.js"></script><script src="app.js"></script><script src="talk.js"></script><script src="care.js"></script><script src="install.js"></script><script src="tabicons.js"></script><script src="today.js"></script><script src="more.js"></script><script src="tipact.js"></script>
+<script src="pets.js"></script><script src="catalog.js"></script><script src="app.js?v=20261227c"></script><script src="talk.js"></script><script src="care.js?v=20261227c"></script><script src="install.js"></script><script src="tabicons.js"></script><script src="today.js"></script><script src="more.js"></script><script src="tipact.js"></script>
 <script>/* 그림 복사·저장·소스 보기 막기 (완전한 차단은 아님) */
 addEventListener('contextmenu',e=>{if(!/INPUT|TEXTAREA/.test(e.target.tagName))e.preventDefault()});addEventListener('dragstart',e=>e.preventDefault());
 addEventListener('keydown',e=>{const k=e.key.toLowerCase();if(e.key==='F12'||((e.ctrlKey||e.metaKey)&&(['u','s','p'].includes(k)||(e.shiftKey&&['i','j','c','k'].includes(k)))))e.preventDefault()});</script>
