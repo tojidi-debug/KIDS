@@ -38,7 +38,7 @@ todayList=function(){const out=[...monTips()],mo=new Date().getMonth()+1,h=new D
  const se=mo>=3&&mo<=5?'spring':mo>=6&&mo<=8?'summer':mo>=9&&mo<=11?'autumn':'winter';out.push(...(SEASON[se].all||[]).map(t=>({spring:'🌸',summer:'☀️',autumn:'🍂',winter:'❄️'})[se]+' '+t));
  const tb=h>=5&&h<10?'morning':h>=10&&h<17?'day':h>=17&&h<22?'evening':'night';out.push(({morning:'🌅',day:'🌤️',evening:'🌇',night:'🌙'})[tb]+' '+TIMEOF[tb][pet]);
  out.push(...(BSEX[pet]||[]));if(months()==null)out.unshift('✏️ 개월 수를 적으면 맞춤 팁!');return out};
-(()=>{const _t=showTips;showTips=function(st){_t(st);const m=months();if(m==null)return;const add=[];
+(()=>{const _t=showTips;showTips=function(st){_t(st);const m=months();if(m==null)return;if(typeof picTip==='function'&&last&&last.st===st&&picTip(last.pic))return;const add=[];
  if(m>=4&&m<12&&['uncomf','bored','hold','sleepy'].includes(st))add.push('🦷 이가 나는 시기라 잇몸이 가려워 울 수 있어요. 치발기를 추천해요.');
  const v=monTips().find(t=>t.startsWith('💉'));if(v&&['uncomf','hold'].includes(st))add.push(v+' — 접종 뒤 1~2일은 보챌 수 있어요.');
  const ul=$('tips');for(const t of add.slice(0,1)){const li=document.createElement('li');li.innerHTML='<span>'+esc(t)+'</span>';ul.prepend(li)}}})();

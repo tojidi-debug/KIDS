@@ -146,12 +146,13 @@ function showTips(st){const p=prof(),n=nick(),out=[];
  if(p.toy&&['play','lonely','happy'].includes(st))out.push(`${J(n,'이가','가')} 좋아하는 ${p.toy}${ro(p.toy)} 같이 놀아보는 건 어때요?`);
  const pool=(PETS[pet].tip[st]||[]).filter(t=>{const r=rates()[tid(t)];return !(r&&r.n>=2&&r.s/r.n<2)})
   .map(t=>({t,k:(avgR(tid(t))??3)+Math.random()*1.6})).sort((a,b)=>b.k-a.k).map(x=>x.t);
- out.push(...pool.slice(0,out.length?0:1));
- const ag=ageGroup();
+ const pt=typeof picTip==='function'&&last&&last.st===st?picTip(last.pic):'';if(pt)out.push(pt);else out.push(...pool.slice(0,out.length?0:1));
+ const ag=pt?'':ageGroup();
  if(ag==='baby'&&['hungry','sleepy','play'].includes(st))out.push(pet==='bird'?'아직 어린 친구라 따뜻하게, 먹이를 자주 확인해 주세요.':'아직 아기라 조금씩 자주 먹고 많이 자요. 무리하게 놀지 않게 해주세요.');
  if(ag==='senior'&&st!=='unknown')out.push(st==='play'?'나이가 있는 친구라 짧고 부드럽게 놀아주세요.':st==='hungry'?'나이가 있는 친구라 부드러운 음식과 물을 잘 챙겨 주세요.':'나이가 있는 친구라 편한 자리와 정기 검진을 챙겨 주세요.');
  $('tiptitle').textContent='💡 '+(st==='unknown'?TIPT.unknown:n+' '+TIPT[st]);
  const SL=(SOLS[pet]||{})[prof().look||'']?.[st],rc=(SL&&SL.length?SL:(RECS[pet]?.[st]||[])).slice().sort(()=>Math.random()-.5).slice(0,3);
+ const pr=pt&&typeof picRec==='function'&&picRec(last.pic);if(pr){const j=rc.findIndex(x=>x[0]===pr[0]);if(j>=0)rc.splice(j,1);rc.unshift(pr);rc.length=Math.min(3,rc.length)}
  $('recs').innerHTML=rc.map(([f,t])=>{const m=/\(([^)]+)\)/.exec(t);return `<span><img src="img/rec/${f}.webp" alt="">${esc(m?m[1]:t)}</span>`}).join('');$('recs').hidden=!rc.length;
  const ul=$('tips');ul.textContent='';
  for(const t of out){const id=tid(t),li=document.createElement('li'),a=avgR(id);li.innerHTML=`<span>${esc(t)}</span><span class="stars" title="해봤더니 어땠나요?"></span>`;
