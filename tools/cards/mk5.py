@@ -4,7 +4,7 @@ W,H=1080,1350
 import os as _os
 GD=_os.path.join(_os.path.dirname(_os.path.abspath(__file__)),'GowunDodum-Regular.ttf'); N='/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc'
 INK=(74,56,44,255); PINK=(232,120,130,255); CREAM=(255,252,244,225)
-exec(open('mk.py').read().split('def note')[0].split('INK=(74,56,44,255)')[1])
+exec(open(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)),'mk.py')).read().split('def note')[0].split('INK=(74,56,44,255)')[1])
 def F(s): return ImageFont.truetype(GD,s)
 def star(d,x,y,r,col=PINK,w=3):
     pts=[(x+(r if i%2==0 else r*0.45)*math.sin(math.pi*i/5),y-(r if i%2==0 else r*0.45)*math.cos(math.pi*i/5)) for i in range(11)]
