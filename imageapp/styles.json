@@ -85,7 +85,8 @@
     "선화",
     "따뜻함",
     "인물",
-    "만화"
+    "만화",
+    "로맨스"
    ],
    "added": "2026-12-30"
   },
@@ -327,6 +328,37 @@
    "added": "2026-12-30"
   },
   {
+   "id": "A23",
+   "group": "A",
+   "name": "로맨스 웹툰",
+   "thumb": "",
+   "swatch": "#ffd9e2,#f3c9a8",
+   "prompt": "Korean romance webtoon illustration, delicate fine lines, soft glowing skin tones, large gentle eyes, flowing hair, warm pink and peach palette, softly blurred city background with light bokeh, a few cherry petals drifting.",
+   "tags": [
+    "로맨스",
+    "만화",
+    "핑크",
+    "인물",
+    "따뜻함"
+   ],
+   "added": "2026-12-30"
+  },
+  {
+   "id": "A24",
+   "group": "A",
+   "name": "로맨스 웹툰 2컷",
+   "thumb": "",
+   "swatch": "#ffe3ea,#d9c2e8",
+   "prompt": "turn it into a vertical two-panel Korean romance webtoon page with thin white gutters: the upper panel a wider shot of the scene, the lower panel a closer emotional shot, delicate fine lines, soft glow, pink and peach palette, drifting cherry petals, with empty white narration boxes and one empty speech bubble left blank for text.",
+   "tags": [
+    "로맨스",
+    "만화",
+    "핑크",
+    "인물"
+   ],
+   "added": "2026-12-30"
+  },
+  {
    "id": "B1",
    "group": "B",
    "name": "은은한 파스텔 빛",
@@ -412,7 +444,8 @@
    "swatch": "#ffe0e6,#fff6ef",
    "tags": [
     "핑크",
-    "파스텔"
+    "파스텔",
+    "로맨스"
    ],
    "added": "2026-12-30"
   },
