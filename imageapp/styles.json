@@ -476,7 +476,7 @@
     "수채화(풍경)",
     "풍경",
     "초록",
-    "비·눈",
+    "비",
     "청명산뜻"
    ]
   },
@@ -524,7 +524,7 @@
     "꽃",
     "수채화",
     "수채화(풍경)",
-    "비·눈",
+    "비",
     "초록",
     "red",
     "청명애니"
@@ -532,6 +532,23 @@
    "group": "A",
    "thumb": "",
    "added": "2026-12-30"
+  },
+  {
+   "id": "A34",
+   "group": "A",
+   "name": "귀여운 3D 동물 (비 오는 연못)",
+   "thumb": "thumbs/A34.jpg",
+   "swatch": "#2f6f5a,#b7e07a",
+   "added": "2026-12-30",
+   "prompt": "the main subject becomes a tiny round, chubby, cute 3D character with simple dot eyes and a small smile, soft matte clay-like surface, sitting calmly in a rainy pond scene on a lily pad, thin streaks of rain, small ripples and sparkles on dark teal water, softly blurred green forest behind.",
+   "tags": [
+    "개구리",
+    "동물",
+    "cute",
+    "3D",
+    "비",
+    "초록"
+   ]
   },
   {
    "id": "B1",
@@ -596,7 +613,7 @@
    "tags": [
     "블루",
     "차분함",
-    "비·눈"
+    "비"
    ],
    "added": "2026-12-30"
   },
@@ -610,7 +627,7 @@
    "tags": [
     "따뜻함",
     "차분함",
-    "비·눈"
+    "눈"
    ],
    "added": "2026-12-30"
   },
