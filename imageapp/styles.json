@@ -197,7 +197,8 @@
    "tags": [
     "선화",
     "흑백",
-    "핑크"
+    "핑크",
+    "손글씨"
    ],
    "added": "2026-12-30"
   },
@@ -239,7 +240,8 @@
     "cute",
     "파스텔",
     "핑크",
-    "선화"
+    "선화",
+    "손글씨"
    ],
    "added": "2026-12-30"
   },
@@ -354,7 +356,8 @@
     "로맨스",
     "만화",
     "핑크",
-    "인물"
+    "인물",
+    "대화말풍선"
    ],
    "added": "2026-12-30"
   },
@@ -550,7 +553,8 @@
    "draw": "bubble",
    "tags": [
     "cute",
-    "낙서"
+    "낙서",
+    "대화말풍선"
    ],
    "added": "2026-12-30"
   },
@@ -583,7 +587,8 @@
    "thumb": "",
    "draw": "line",
    "tags": [
-    "낙서"
+    "낙서",
+    "손글씨"
    ],
    "added": "2026-12-30"
   },
@@ -605,6 +610,45 @@
    "thumb": "",
    "draw": "cover",
    "tags": [
+    "낙서"
+   ],
+   "added": "2026-12-30"
+  },
+  {
+   "id": "C8",
+   "group": "C",
+   "name": "대화 말풍선",
+   "thumb": "",
+   "draw": "speech",
+   "tags": [
+    "대화말풍선",
+    "만화",
+    "낙서"
+   ],
+   "added": "2026-12-30"
+  },
+  {
+   "id": "C9",
+   "group": "C",
+   "name": "해설 상자",
+   "thumb": "",
+   "draw": "narr",
+   "tags": [
+    "대화말풍선",
+    "만화",
+    "낙서"
+   ],
+   "added": "2026-12-30"
+  },
+  {
+   "id": "C10",
+   "group": "C",
+   "name": "효과음 글자",
+   "thumb": "",
+   "draw": "sfx",
+   "tags": [
+    "대화말풍선",
+    "만화",
     "낙서"
    ],
    "added": "2026-12-30"
@@ -642,7 +686,8 @@
    "swatch": "#fbf6ea,#8fb3e8",
    "tags": [
     "낙서",
-    "파스텔"
+    "파스텔",
+    "손글씨"
    ],
    "added": "2026-12-30"
   },
@@ -707,7 +752,8 @@
    "swatch": "#f7f1e8,#eab4bb",
    "tags": [
     "선화",
-    "핑크"
+    "핑크",
+    "손글씨"
    ],
    "added": "2026-12-30"
   },
@@ -735,6 +781,21 @@
     "만화",
     "red",
     "따뜻함"
+   ],
+   "added": "2026-12-30"
+  },
+  {
+   "id": "D11",
+   "group": "D",
+   "name": "손글씨 흐름도 설명판",
+   "thumb": "",
+   "swatch": "#ffffff,#bcd7f5",
+   "prompt": "a whiteboard-style explainer on a clean white background, neat hand-lettered marker text, a bold hand-written title with one line in blue, numbered steps in rounded boxes joined by hand-drawn arrows, soft pastel blue, green, yellow and purple fills, small sketched icons, grouped into framed sections.",
+   "tags": [
+    "손글씨",
+    "블루",
+    "파스텔",
+    "낙서"
    ],
    "added": "2026-12-30"
   },

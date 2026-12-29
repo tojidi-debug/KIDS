@@ -134,8 +134,8 @@ const RATIOS=[["portrait 4:5","4:5"],["portrait 9:16","9:16"],["square 1:1","1:1
 const per=()=>Math.max(1,parseInt(DATA.perPage)||49);
 let DATA={templates:{},groups:{},items:[]},draft=false;
 let S={filter:"",key:"",sort:"new",use:{},page:0,C:[],ratio:RATIOS[0][0],multi:false,face:false,tool:"ChatGPT",credit:true,last:"",admin:false,
-  t:{bubble:"여기 좋아요!",label:"포토존",check:"알아두기\n주차 가능\n아침에 한적해요",line:"오늘도 좋은 하루",place:"장소 이름",placeSub:"주소 · 한 줄 소개",cover:"제목",coverSub:"부제"},
-  pos:{stars:[.5,.5],bubble:[.72,.16],label:[.26,.3],check:[.27,.76],line:[.5,.9],place:[.5,.12],cover:[.5,.2]}};
+  t:{bubble:"여기 좋아요!",label:"포토존",check:"알아두기\n주차 가능\n아침에 한적해요",line:"오늘도 좋은 하루",place:"장소 이름",placeSub:"주소 · 한 줄 소개",cover:"제목",coverSub:"부제",speech:"지각은\n면해야\n하는데…",narr:"오늘도 평범한\n하루일 줄 알았다.",sfx:"멈칫"},
+  pos:{stars:[.5,.5],bubble:[.72,.16],label:[.26,.3],check:[.27,.76],line:[.5,.9],place:[.5,.12],cover:[.5,.2],speech:[.3,.3],narr:[.25,.1],sfx:[.7,.6]}};
 try{const o=JSON.parse(localStorage.getItem(KEY)||"null");if(o)S=Object.assign(S,o,{t:Object.assign(S.t,o.t||{}),pos:Object.assign(S.pos,o.pos||{})})}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const item=id=>DATA.items.find(x=>x.id===id);
@@ -267,6 +267,17 @@ const DRAW={
    c.textAlign="center";c.textBaseline="middle";c.fillStyle=INK;c.font=`700 ${62*u}px ${BODY}`;c.fillText(t,p[0]*W,y+52*u);
    c.font=`700 ${62*u}px ${BODY}`;const tw=c.measureText(t).width;wavy(c,p[0]*W-tw/2,y+90*u,tw,u,PINK);
    if(s){c.font=`${30*u}px ${BODY}`;c.fillStyle="#6b5a4e";c.fillText(s,p[0]*W,y+122*u)}return [x,y,w,h]},
+ speech(c,W,H,u,p){const ls=(S.t.speech||" ").split("\n").slice(0,4);c.font=`${36*u}px ${BODY}`;let tw=0;for(const l of ls)tw=Math.max(tw,c.measureText(l).width);
+   const w=tw+90*u,h=ls.length*46*u+64*u,cx=p[0]*W,cy=p[1]*H;c.fillStyle="#fff";c.strokeStyle="#2b2522";c.lineWidth=3*u;c.lineJoin="round";
+   c.beginPath();c.moveTo(cx-w*.12,cy+h*.44);c.lineTo(cx-w*.3,cy+h*.5+34*u);c.lineTo(cx+w*.02,cy+h*.47);c.closePath();c.fill();c.stroke();
+   c.beginPath();c.ellipse(cx,cy,w/2,h/2,0,0,Math.PI*2);c.fill();c.stroke();
+   c.beginPath();c.moveTo(cx-w*.115,cy+h*.43);c.lineTo(cx-w*.27,cy+h*.5+24*u);c.lineTo(cx+w*.01,cy+h*.455);c.closePath();c.fill();
+   c.fillStyle="#2b2522";c.textAlign="center";c.textBaseline="middle";ls.forEach((l,i)=>c.fillText(l,cx,cy+(i-(ls.length-1)/2)*46*u));return [cx-w/2,cy-h/2,w,h+34*u]},
+ narr(c,W,H,u,p){const ls=(S.t.narr||" ").split("\n").slice(0,4);c.font=`${34*u}px ${BODY}`;let tw=0;for(const l of ls)tw=Math.max(tw,c.measureText(l).width);
+   const w=tw+56*u,h=ls.length*44*u+36*u,x=p[0]*W-w/2,y=p[1]*H-h/2;c.fillStyle="rgba(255,255,255,.96)";c.strokeStyle="#2b2522";c.lineWidth=2.6*u;c.fillRect(x,y,w,h);c.strokeRect(x,y,w,h);
+   c.fillStyle="#2b2522";c.textAlign="center";c.textBaseline="middle";ls.forEach((l,i)=>c.fillText(l,p[0]*W,p[1]*H+(i-(ls.length-1)/2)*44*u));return [x,y,w,h]},
+ sfx(c,W,H,u,p){const t=S.t.sfx||" ";c.save();c.translate(p[0]*W,p[1]*H);c.rotate(-.18);c.font=`700 ${78*u}px ${HAND}`;c.textAlign="center";c.textBaseline="middle";c.lineJoin="round";
+   c.strokeStyle="#fff";c.lineWidth=14*u;c.strokeText(t,0,0);c.fillStyle="#2b2522";c.fillText(t,0,0);const tw=c.measureText(t).width;c.restore();return [p[0]*W-tw/2,p[1]*H-50*u,tw,100*u]},
  cover(c,W,H,u,p){const t=S.t.cover||" ",s=S.t.coverSub||"";c.textAlign="center";c.textBaseline="middle";c.lineJoin="round";
    c.font=`700 ${104*u}px ${BODY}`;const tw=c.measureText(t).width;c.strokeStyle="rgba(255,252,244,.92)";c.lineWidth=16*u;c.strokeText(t,p[0]*W,p[1]*H);c.fillStyle=INK;c.fillText(t,p[0]*W,p[1]*H);
    if(s){c.font=`${40*u}px ${BODY}`;c.lineWidth=9*u;c.strokeText(s,p[0]*W,p[1]*H+92*u);c.fillStyle="#6b5a4e";c.fillText(s,p[0]*W,p[1]*H+92*u)}
@@ -281,7 +292,7 @@ function paint(c,img,W,H,hit){
 const thumbCache={};
 function cThumb(kind){if(thumbCache[kind])return thumbCache[kind];const cv=document.createElement("canvas");cv.width=368;cv.height=232;const c=cv.getContext("2d");
   const g=c.createLinearGradient(0,0,368,232);g.addColorStop(0,"#cfe6ef");g.addColorStop(1,"#f7dfc9");c.fillStyle=g;c.fillRect(0,0,368,232);
-  const keep=S.C,kc=S.credit;const p={stars:[.5,.5],bubble:[.5,.42],label:[.36,.4],check:[.5,.5],line:[.5,.5],place:[.5,.5],cover:[.5,.42]}[kind];
+  const keep=S.C,kc=S.credit;const p={stars:[.5,.5],bubble:[.5,.42],label:[.36,.4],check:[.5,.5],line:[.5,.5],place:[.5,.5],cover:[.5,.42],speech:[.5,.45],narr:[.5,.5],sfx:[.5,.5]}[kind];
   c.save();c.scale(.5,.5);DRAW[kind](c,736,464,736/1080*1.45,p);c.restore();return thumbCache[kind]=cv.toDataURL("image/jpeg",.8)}
 /* ---------- 결과 ---------- */
 let items=[],cur=-1,hits=[];
@@ -309,10 +320,10 @@ stage.addEventListener("pointerdown",e=>{const [x,y]=pt(e);for(let i=hits.length
 stage.addEventListener("pointermove",e=>{if(!drag)return;const [x,y]=pt(e);S.pos[drag.k]=[Math.min(.98,Math.max(.02,(x-drag.ox)/stage.width)),Math.min(.98,Math.max(.02,(y-drag.oy)/stage.height))];drawStage()});
 const endDrag=()=>{if(drag){drag=null;save();renderRes()}};stage.addEventListener("pointerup",endDrag);stage.addEventListener("pointercancel",endDrag);
 /* 글자 입력 칸: 고른 꾸밈에 필요한 것만 */
-const FIELDS={bubble:[["bubble","말풍선"]],label:[["label","이름표"]],check:[["check","체크리스트"]],line:[["line","한 줄"]],place:[["place","장소"],["placeSub","소개"]],cover:[["cover","제목"],["coverSub","부제"]]};
+const FIELDS={speech:[["speech","대화"]],narr:[["narr","해설"]],sfx:[["sfx","효과음"]],bubble:[["bubble","말풍선"]],label:[["label","이름표"]],check:[["check","체크리스트"]],line:[["line","한 줄"]],place:[["place","장소"],["placeSub","소개"]],cover:[["cover","제목"],["coverSub","부제"]]};
 function renderTxt(){const box=$("txt");box.textContent="";
   for(const id of S.C){for(const [key,lab] of (FIELDS[KIND(id)]||[])){const l=document.createElement("label");l.textContent=lab;l.htmlFor="t_"+key;
-    const multi=key==="check";const inp=document.createElement(multi?"textarea":"input");if(!multi)inp.type="text";else inp.rows=3;inp.id="t_"+key;inp.value=S.t[key];
+    const multi=key==="check"||key==="speech"||key==="narr";const inp=document.createElement(multi?"textarea":"input");if(!multi)inp.type="text";else inp.rows=3;inp.id="t_"+key;inp.value=S.t[key];
     inp.oninput=()=>{S.t[key]=inp.value;save();for(const k in thumbCache)delete thumbCache[k];drawStage()};inp.onchange=()=>renderRes();box.append(l,inp)}}}
 /* ---------- 저장 ---------- */
 const dl=null;
