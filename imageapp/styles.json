@@ -813,7 +813,8 @@
    "swatch": "#e4ebf5,#4a7fe0",
    "tags": [
     "블루",
-    "3D"
+    "3D",
+    "app"
    ],
    "added": "2026-12-30"
   },
@@ -873,6 +874,21 @@
     "낙서"
    ],
    "added": "2026-12-30"
+  },
+  {
+   "id": "D12",
+   "group": "D",
+   "name": "앱 화면 (밝은 유리풍)",
+   "thumb": "",
+   "swatch": "#eef4f8,#2f7fa3",
+   "added": "2026-12-30",
+   "prompt": "two phone app screens shown side by side as mockups on a very light grey-blue background, soft white frosted cards with large rounded corners, one big circular dial in the middle of each screen, pill-shaped tabs at the top, small rounded option buttons, a rounded bottom navigation bar with a raised center button, thin clean icons, a calm teal accent color.",
+   "tags": [
+    "app",
+    "블루",
+    "3D",
+    "차분함"
+   ]
   },
   {
    "id": "E1",
