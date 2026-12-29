@@ -420,7 +420,8 @@
     "flower",
     "초록",
     "선명함",
-    "하늘"
+    "하늘",
+    "수채화(풍경)"
    ],
    "group": "A",
    "thumb": "",
@@ -442,6 +443,25 @@
    "group": "A",
    "thumb": "",
    "added": "2026-12-30"
+  },
+  {
+   "id": "A29",
+   "group": "A",
+   "name": "수채화 풍경 (보랏빛 저녁)",
+   "thumb": "",
+   "swatch": "#5b3f8f,#f2b56b",
+   "added": "2026-12-30",
+   "prompt": "dreamy painterly evening landscape, hanging purple flowers framing the top, deep violet and blue shadows, warm golden light glowing from behind, small floating points of light that stay round and clear, soft depth, quiet and magical.",
+   "tags": [
+    "수채화",
+    "수채화(풍경)",
+    "풍경",
+    "flower",
+    "보라",
+    "밤",
+    "반짝임",
+    "몽환"
+   ]
   },
   {
    "id": "B1",
