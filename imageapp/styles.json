@@ -86,7 +86,8 @@
     "따스함",
     "인물",
     "만화",
-    "로맨스"
+    "로맨스",
+    "애니"
    ],
    "added": "2026-12-30"
   },
@@ -172,7 +173,8 @@
     "초록",
     "선명함",
     "청명애니",
-    "하늘"
+    "하늘",
+    "애니"
    ],
    "added": "2026-12-30"
   },
@@ -188,7 +190,8 @@
     "핑크",
     "따스함",
     "꽃",
-    "하늘"
+    "하늘",
+    "애니"
    ],
    "added": "2026-12-30"
   },
@@ -406,7 +409,8 @@
     "블루",
     "선명함",
     "인물",
-    "만화"
+    "만화",
+    "애니"
    ],
    "group": "A",
    "thumb": "",
@@ -530,7 +534,8 @@
     "비",
     "초록",
     "red",
-    "청명애니"
+    "청명애니",
+    "애니"
    ],
    "group": "A",
    "thumb": "",
@@ -586,6 +591,26 @@
     "cute",
     "낙서",
     "따스함"
+   ]
+  },
+  {
+   "id": "A37",
+   "group": "A",
+   "name": "뽀사시 정원 풍경",
+   "thumb": "",
+   "swatch": "#f9d9e2,#cfe8c9",
+   "added": "2026-12-30",
+   "prompt": "soft pastel cottage-garden illustration, gentle watercolor and colored pencil, flowers blooming everywhere in pink, lavender and white, hazy glowing light, a cozy table in the foreground, a small house and pale sky in the misty distance, a few butterflies, tender and dreamy.",
+   "tags": [
+    "풍경",
+    "애니",
+    "파스텔",
+    "뽀사시",
+    "뽀사시 풍경",
+    "꽃",
+    "따스함",
+    "수채화",
+    "집"
    ]
   },
   {
