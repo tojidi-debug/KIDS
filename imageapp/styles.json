@@ -464,6 +464,23 @@
    ]
   },
   {
+   "id": "A30",
+   "group": "A",
+   "name": "수채화 풍경 (초록 비)",
+   "thumb": "",
+   "swatch": "#1f7a3a,#c9f2c9",
+   "added": "2026-12-30",
+   "prompt": "lush painterly rainy scene in deep fresh greens, glossy wet leaves framing the top, thin clear streaks of rain, small ripples and splashes on the water below, soft bright green light in the distance, cool and refreshing.",
+   "tags": [
+    "수채화",
+    "수채화(풍경)",
+    "풍경",
+    "초록",
+    "비·눈",
+    "청명산뜻"
+   ]
+  },
+  {
    "id": "B1",
    "group": "B",
    "name": "은은한 파스텔 빛",
