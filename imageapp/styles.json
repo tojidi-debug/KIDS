@@ -84,7 +84,8 @@
    "tags": [
     "선화",
     "따뜻함",
-    "인물"
+    "인물",
+    "만화"
    ],
    "added": "2026-12-30"
   },
@@ -306,6 +307,21 @@
    "swatch": "#e9e9e9,#d9423a",
    "tags": [
     "흑백",
+    "red"
+   ],
+   "added": "2026-12-30"
+  },
+  {
+   "id": "A22",
+   "group": "A",
+   "name": "만화풍 (굵은 선)",
+   "thumb": "",
+   "swatch": "#ffd98a,#f08a5d",
+   "prompt": "bold cartoon illustration with thick dark outlines, flat cel colors, simple glossy highlights, slightly exaggerated appetizing shapes, clean white or warm plain background.",
+   "tags": [
+    "만화",
+    "선명함",
+    "cute",
     "red"
    ],
    "added": "2026-12-30"
@@ -672,6 +688,20 @@
    "tags": [
     "차분함",
     "초록"
+   ],
+   "added": "2026-12-30"
+  },
+  {
+   "id": "D10",
+   "group": "D",
+   "name": "만화 레시피 격자",
+   "thumb": "",
+   "swatch": "#ffe6a8,#e8553d",
+   "prompt": "a 3 by 3 grid of rounded white cards on a warm pale yellow background, a big bold black headline at the top, each card with one cartoon food drawing in thick outlines and flat colors, a numbered bold name and one short line of ingredients below it.",
+   "tags": [
+    "만화",
+    "red",
+    "따뜻함"
    ],
    "added": "2026-12-30"
   },
