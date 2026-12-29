@@ -249,7 +249,9 @@
     "핑크",
     "선화",
     "손글씨",
-    "동물"
+    "동물",
+    "노트",
+    "메모"
    ],
    "added": "2026-12-30"
   },
@@ -810,7 +812,8 @@
    "thumb": "",
    "draw": "check",
    "tags": [
-    "낙서"
+    "낙서",
+    "메모"
    ],
    "added": "2026-12-30"
   },
@@ -921,7 +924,9 @@
    "tags": [
     "낙서",
     "파스텔",
-    "손글씨"
+    "손글씨",
+    "노트",
+    "메모"
    ],
    "added": "2026-12-30"
   },
@@ -1048,6 +1053,23 @@
     "블루",
     "3D",
     "차분함"
+   ]
+  },
+  {
+   "id": "D13",
+   "group": "D",
+   "name": "스프링 노트 메모 카드",
+   "thumb": "",
+   "swatch": "#f6efe2,#c9b8e8",
+   "added": "2026-12-30",
+   "prompt": "a card-news page that looks like a cream spiral notebook page with the binding rings on the left, a small tilted step tag at the top, a big bold title with a hand-drawn underline and a small star, check-mark lists on taped paper notes, one small photo-like picture clipped on with a paper clip, a rounded example box with a navy label, a tip bar at the bottom, soft beige with one gentle accent color, handwriting-style notes mixed with clean bold text.",
+   "tags": [
+    "노트",
+    "메모",
+    "손글씨",
+    "낙서",
+    "파스텔",
+    "따스함"
    ]
   },
   {
