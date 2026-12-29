@@ -169,7 +169,8 @@
     "풍경",
     "블루",
     "초록",
-    "선명함"
+    "선명함",
+    "청명애니"
    ],
    "added": "2026-12-30"
   },
@@ -378,6 +379,24 @@
    "added": "2026-12-30"
   },
   {
+   "id": "A26",
+   "name": "청명 애니",
+   "swatch": "#8fd16f,#cfeeff",
+   "prompt": "clean bright anime illustration with a fresh, clear feeling, crisp fine lines, vivid fresh greens and clear blues, soft natural daylight, detailed grass and leaves, calm and airy.",
+   "tags": [
+    "청명애니",
+    "청명산뜻",
+    "초록",
+    "블루",
+    "선명함",
+    "인물",
+    "만화"
+   ],
+   "group": "A",
+   "thumb": "",
+   "added": "2026-12-30"
+  },
+  {
    "id": "B1",
    "group": "B",
    "name": "은은한 파스텔 빛",
@@ -411,7 +430,8 @@
    "swatch": "#ffcf9a,#f59a8a",
    "tags": [
     "따뜻함",
-    "red"
+    "red",
+    "석양"
    ],
    "added": "2026-12-30"
   },
@@ -547,6 +567,22 @@
     "흑백",
     "차분함"
    ],
+   "added": "2026-12-30"
+  },
+  {
+   "id": "B14",
+   "name": "석양",
+   "swatch": "#ff9a5c,#c76aa0",
+   "prompt": "Make it a vivid sunset scene: the sun low on the horizon, glowing orange, pink and purple sky with soft layered clouds, warm golden reflection on water or ground, the subject softly back-lit with a warm rim of light.",
+   "tags": [
+    "석양",
+    "따뜻함",
+    "red",
+    "핑크",
+    "풍경"
+   ],
+   "group": "B",
+   "thumb": "",
    "added": "2026-12-30"
   },
   {
