@@ -187,7 +187,7 @@
     "풍경",
     "핑크",
     "따뜻함",
-    "flower",
+    "꽃",
     "하늘"
    ],
    "added": "2026-12-30"
@@ -218,7 +218,7 @@
     "수채화",
     "초록",
     "차분함",
-    "flower"
+    "꽃"
    ],
    "added": "2026-12-30"
   },
@@ -353,7 +353,7 @@
     "핑크",
     "인물",
     "따뜻함",
-    "flower"
+    "꽃"
    ],
    "added": "2026-12-30"
   },
@@ -370,7 +370,7 @@
     "핑크",
     "인물",
     "대화말풍선",
-    "flower"
+    "꽃"
    ],
    "added": "2026-12-30"
   },
@@ -387,7 +387,7 @@
     "낙서",
     "실사풍",
     "선명함",
-    "flower"
+    "꽃"
    ],
    "added": "2026-12-30"
   },
@@ -417,7 +417,7 @@
    "tags": [
     "수채화",
     "풍경",
-    "flower",
+    "꽃",
     "초록",
     "선명함",
     "하늘",
@@ -456,7 +456,7 @@
     "수채화",
     "수채화(풍경)",
     "풍경",
-    "flower",
+    "꽃",
     "보라",
     "밤",
     "반짝임",
@@ -479,6 +479,59 @@
     "비·눈",
     "청명산뜻"
    ]
+  },
+  {
+   "id": "A31",
+   "name": "하늘이 비친 물",
+   "swatch": "#5fa8e0,#ffffff",
+   "prompt": "painterly sky-blue scene with a huge towering white cloud, calm water below reflecting the sky and cloud like a mirror with gentle ripples, the main subject small and quiet in the middle, clean blues and whites, wide and peaceful.",
+   "tags": [
+    "하늘",
+    "수채화",
+    "수채화(풍경)",
+    "풍경",
+    "블루",
+    "청명산뜻"
+   ],
+   "group": "A",
+   "thumb": "",
+   "added": "2026-12-30"
+  },
+  {
+   "id": "A32",
+   "name": "바다와 흰 꽃",
+   "swatch": "#2f7fd1,#f4f7f0",
+   "prompt": "painterly seaside view, deep blue sea with a sparkling path of sunlight, a low bank of white clouds on the horizon, clear blue sky above, white flowers and green leaves framing the bottom corners, bright and fresh.",
+   "tags": [
+    "하늘",
+    "수채화",
+    "수채화(풍경)",
+    "풍경",
+    "꽃",
+    "블루",
+    "청명산뜻"
+   ],
+   "group": "A",
+   "thumb": "",
+   "added": "2026-12-30"
+  },
+  {
+   "id": "A33",
+   "name": "빗속의 붉은 꽃",
+   "swatch": "#1f6f5a,#e8553d",
+   "prompt": "anime-style close-up in the rain, one vivid red flower and glossy green leaves in sharp focus with clear water drops hanging from them, thin streaks of rain, softly blurred deep green and blue background.",
+   "tags": [
+    "꽃",
+    "수채화",
+    "수채화(풍경)",
+    "비·눈",
+    "초록",
+    "red",
+    "청명애니"
+   ],
+   "group": "A",
+   "thumb": "",
+   "added": "2026-12-30"
   },
   {
    "id": "B1",
@@ -572,7 +625,7 @@
     "핑크",
     "파스텔",
     "로맨스",
-    "flower"
+    "꽃"
    ],
    "added": "2026-12-30"
   },
@@ -614,7 +667,7 @@
    "tags": [
     "블루",
     "핑크",
-    "flower"
+    "꽃"
    ],
    "added": "2026-12-30"
   },
@@ -629,7 +682,7 @@
     "블루",
     "파스텔",
     "몽환",
-    "flower"
+    "꽃"
    ],
    "added": "2026-12-30"
   },
