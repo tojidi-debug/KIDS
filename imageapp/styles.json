@@ -362,6 +362,22 @@
    "added": "2026-12-30"
   },
   {
+   "id": "A25",
+   "group": "A",
+   "name": "실물 + 작은 낙서 친구",
+   "thumb": "",
+   "swatch": "#ffffff,#ffe066",
+   "prompt": "keep the real object from the photo as a real, three-dimensional photographed object with its soft natural shadow, isolated on a clean white background, and add one tiny simple hand-drawn line doodle character beside it, interacting with it playfully, colored only with one accent color taken from the object.",
+   "tags": [
+    "cute",
+    "3D",
+    "낙서",
+    "실사풍",
+    "선명함"
+   ],
+   "added": "2026-12-30"
+  },
+  {
    "id": "B1",
    "group": "B",
    "name": "은은한 파스텔 빛",
