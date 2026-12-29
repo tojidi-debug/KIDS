@@ -1,9 +1,10 @@
 {
- "version": 2,
+ "version": 3,
  "templates": {
   "A": "Redraw the attached photo as an illustration. Keep the same subject, composition, pose and layout as the photo. Change only the look: {prompt} {face}{multi}Do not add text, letters, logos or watermarks. Do not add people who are not in the photo. Output: {ratio} image.",
   "B": "Edit the attached photo. Keep the same subject, composition and layout, and keep it gentle and illustrated rather than photorealistic. {prompt} {face}{multi}Do not add text, letters, logos or watermarks. Output: {ratio} image.",
-  "D": "Create a {ratio} infographic card image. Layout and look: {prompt} Write the Korean text exactly as given below, with no spelling changes and no extra text. Use a clean Korean sans-serif typeface. No logos, no brand marks, no watermarks.\n\nContent:\n(여기에 카드에 넣을 내용을 적으세요)"
+  "D": "Create a {ratio} infographic card image. Layout and look: {prompt} Write the Korean text exactly as given below, with no spelling changes and no extra text. Use a clean Korean sans-serif typeface. No logos, no brand marks, no watermarks.\n\nContent:\n(여기에 카드에 넣을 내용을 적으세요)",
+  "E": "{prompt}"
  },
  "face": "Keep each person recognizable in a gentle, simplified way, not photorealistic. ",
  "multi": "Apply this to every attached photo, one output image per photo, in the same order. ",
@@ -11,7 +12,8 @@
   "A": "그림체",
   "B": "빛·분위기",
   "C": "꾸밈",
-  "D": "정보 카드"
+  "D": "정보 카드",
+  "E": "인스타 추천 카드"
  },
  "items": [
   {
@@ -670,6 +672,54 @@
     "초록"
    ],
    "added": "2026-12-30"
+  },
+  {
+   "id": "E1",
+   "group": "E",
+   "name": "추천 맛집 카드",
+   "thumb": "thumbs/E1.jpg",
+   "prompt": "Create an image, portrait 4:5. Soft, warm, gentle storybook illustration painted in smooth pastel watercolor and colored pencil texture, clean and simple, bright daytime, same cozy look as a modern Korean picture book. Scene: (가게의 특징 있는 건물이나 공간 하나, 배경 풍경 하나). In the lower half only: on a wooden table in the very front, the signature dishes shown large and appetizing: (대표 메뉴). The upper 45 percent of the picture is completely empty pale sky, soft blue fading to warm cream, no clouds, no objects, left clear for a title. Few elements, lots of calm space. No people, no text, no letters, no signs, no logos.",
+   "swatch": "#f7d9c9,#cfe6ef",
+   "tags": [
+    "파스텔",
+    "수채",
+    "따뜻함",
+    "인스타"
+   ],
+   "added": "2026-12-30",
+   "note": "그림만 AI로 그리고, 제목·주소·알아두기 상자·말풍선·이름표는 tools/cards/mk10.py(KIDS 저장소)로 덧그린다. 2026-12-29 두물머리·양평 게시물에 쓴 프롬프트."
+  },
+  {
+   "id": "E2",
+   "group": "E",
+   "name": "추천 카페 카드",
+   "thumb": "thumbs/E2.jpg",
+   "prompt": "Create an image, portrait 4:5. Soft, warm, gentle storybook illustration painted in smooth pastel watercolor and colored pencil texture, clean and simple, bright daytime, same cozy look as a modern Korean picture book. Scene: (카페 건물의 실제 모습과 대표 특색 하나: 정원, 강 전망, 수국 등). In the lower half only: on a table in the very front, the popular drinks and dessert side by side: (인기 메뉴). The upper 45 percent of the picture is completely empty pale sky, soft blue fading to warm cream, no clouds, no objects, left clear for a title. Few elements, lots of calm space. No people, no text, no letters, no signs, no logos.",
+   "swatch": "#f7d9c9,#cfe6ef",
+   "tags": [
+    "파스텔",
+    "수채",
+    "따뜻함",
+    "인스타"
+   ],
+   "added": "2026-12-30",
+   "note": "그림만 AI로 그리고, 제목·주소·알아두기 상자·말풍선·이름표는 tools/cards/mk10.py(KIDS 저장소)로 덧그린다. 2026-12-29 두물머리·양평 게시물에 쓴 프롬프트."
+  },
+  {
+   "id": "E3",
+   "group": "E",
+   "name": "가볼 만한 곳 카드",
+   "thumb": "thumbs/E3.jpg",
+   "prompt": "Create an image, portrait 4:5. Soft, warm, gentle storybook illustration painted in smooth pastel watercolor and colored pencil texture, clean and simple, bright daytime, same cozy look as a modern Korean picture book. Scene: (그 장소를 대표하는 것 하나와 배경 풍경 하나: 큰 느티나무와 강, 연꽃 연못 등). In the lower half only: the landmark and a little foreground greenery. The upper 45 percent of the picture is completely empty pale sky, soft blue fading to warm cream, no clouds, no objects, left clear for a title. Few elements, lots of calm space. No people, no text, no letters, no signs, no logos.",
+   "swatch": "#f7d9c9,#cfe6ef",
+   "tags": [
+    "파스텔",
+    "수채",
+    "풍경",
+    "인스타"
+   ],
+   "added": "2026-12-30",
+   "note": "그림만 AI로 그리고, 제목·주소·알아두기 상자·말풍선·이름표는 tools/cards/mk10.py(KIDS 저장소)로 덧그린다. 2026-12-29 두물머리·양평 게시물에 쓴 프롬프트."
   }
  ]
 }
