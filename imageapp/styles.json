@@ -410,7 +410,9 @@
     "선명함",
     "인물",
     "만화",
-    "애니"
+    "애니",
+    "뒷모습",
+    "뒷모습(여)"
    ],
    "group": "A",
    "thumb": "",
@@ -445,7 +447,9 @@
     "인물",
     "초록",
     "따스함",
-    "청명산뜻"
+    "청명산뜻",
+    "뒷모습",
+    "뒷모습(여)"
    ],
    "group": "A",
    "thumb": "",
@@ -611,6 +615,24 @@
     "따스함",
     "수채화",
     "집"
+   ]
+  },
+  {
+   "id": "A38",
+   "group": "A",
+   "name": "애니 뒷모습 (산책길)",
+   "thumb": "",
+   "swatch": "#7fc66a,#b9a7e8",
+   "added": "2026-12-30",
+   "prompt": "anime illustration of a person seen from behind walking lightly along a path, clean lines, crisp sunlight with clear cast shadows, vivid fresh greens, detailed rocks and grass, relaxed and cheerful.",
+   "tags": [
+    "뒷모습",
+    "뒷모습(여)",
+    "애니",
+    "인물",
+    "초록",
+    "청명애니",
+    "풍경"
    ]
   },
   {
@@ -807,7 +829,8 @@
     "red",
     "핑크",
     "풍경",
-    "하늘"
+    "하늘",
+    "뒷모습"
    ],
    "group": "B",
    "thumb": "",
