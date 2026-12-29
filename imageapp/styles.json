@@ -27,7 +27,7 @@
    "swatch": "#f7d9c9,#cfe6ef",
    "tags": [
     "파스텔",
-    "수채",
+    "수채화",
     "따뜻함"
    ],
    "added": "2026-12-30"
@@ -40,7 +40,7 @@
    "prompt": "clear transparent watercolor with thin warm brown outlines, visible paper grain, clean edges with no bleeding, tiny sparkles on water and light.",
    "swatch": "#bfe3ee,#fdf3df",
    "tags": [
-    "수채",
+    "수채화",
     "파스텔",
     "블루",
     "cute"
@@ -55,7 +55,7 @@
    "prompt": "very light watercolor wash on textured paper, lots of white space, muted colors, quiet mood.",
    "swatch": "#f3ece0,#d9d3c4",
    "tags": [
-    "수채",
+    "수채화",
     "파스텔",
     "차분함"
    ],
@@ -215,7 +215,7 @@
    "prompt": "muted botanical watercolor in an architectural landscape rendering style, soft sage green and beige, fine pencil outlines, pale cream background, airy and calm.",
    "swatch": "#e9ead8,#b9c6a6",
    "tags": [
-    "수채",
+    "수채화",
     "초록",
     "차분함",
     "flower"
@@ -404,6 +404,40 @@
     "선명함",
     "인물",
     "만화"
+   ],
+   "group": "A",
+   "thumb": "",
+   "added": "2026-12-30"
+  },
+  {
+   "id": "A27",
+   "name": "진한 수채 풍경",
+   "swatch": "#4fa3a0,#f6e27a",
+   "prompt": "rich painterly watercolor and gouache landscape, vivid saturated greens and turquoise water, crisp white flowers in the foreground painted with clear brush strokes, bright summer sky with white clouds, lively and detailed.",
+   "tags": [
+    "수채화",
+    "풍경",
+    "flower",
+    "초록",
+    "선명함",
+    "하늘"
+   ],
+   "group": "A",
+   "thumb": "",
+   "added": "2026-12-30"
+  },
+  {
+   "id": "A28",
+   "name": "수채화 (여인 뒷모습)",
+   "swatch": "#a8d67a,#f3e3b0",
+   "prompt": "soft watercolor illustration of a woman seen from behind in a wide open field, loose light brush strokes, fresh greens with warm sunlight, hair and grass gently moved by the wind, clean edges with no smearing, calm and airy.",
+   "tags": [
+    "수채화",
+    "수채화(여)",
+    "인물",
+    "초록",
+    "따뜻함",
+    "청명산뜻"
    ],
    "group": "A",
    "thumb": "",
@@ -773,7 +807,7 @@
    "prompt": "a calm infographic on cream paper with muted watercolor trees and plants, sage green, dusty blue and coral section headers, thin dotted connector lines, round icons.",
    "swatch": "#f4f0e4,#a9b88f",
    "tags": [
-    "수채",
+    "수채화",
     "초록",
     "차분함"
    ],
@@ -899,7 +933,7 @@
    "swatch": "#f7d9c9,#cfe6ef",
    "tags": [
     "파스텔",
-    "수채",
+    "수채화",
     "따뜻함",
     "인스타",
     "음식"
@@ -916,7 +950,7 @@
    "swatch": "#f7d9c9,#cfe6ef",
    "tags": [
     "파스텔",
-    "수채",
+    "수채화",
     "따뜻함",
     "인스타",
     "음식"
@@ -933,7 +967,7 @@
    "swatch": "#f7d9c9,#cfe6ef",
    "tags": [
     "파스텔",
-    "수채",
+    "수채화",
     "풍경",
     "인스타"
    ],
