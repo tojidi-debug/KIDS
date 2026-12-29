@@ -338,7 +338,8 @@
     "선명함",
     "cute",
     "red",
-    "음식"
+    "음식",
+    "요리"
    ],
    "added": "2026-12-30"
   },
@@ -567,6 +568,24 @@
     "파스텔",
     "꽃",
     "몽환"
+   ]
+  },
+  {
+   "id": "A36",
+   "group": "A",
+   "name": "요리 일러스트 + 꽃 낙서",
+   "thumb": "",
+   "swatch": "#fff3e6,#f2776b",
+   "added": "2026-12-30",
+   "prompt": "top-down food illustration of the dishes in the photo, appetizing gouache-like painting with glossy sauce and clear details, the pans and plates decorated with small folk-style flower and heart patterns, on a cream background scattered with cheerful hand-drawn flowers, leaves, hearts and stars in pink, orange, blue and green.",
+   "tags": [
+    "요리",
+    "레시피",
+    "음식",
+    "꽃",
+    "cute",
+    "낙서",
+    "따스함"
    ]
   },
   {
@@ -1021,7 +1040,9 @@
     "만화",
     "red",
     "따스함",
-    "음식"
+    "음식",
+    "요리",
+    "레시피"
    ],
    "added": "2026-12-30"
   },
@@ -1084,7 +1105,8 @@
     "수채화",
     "따스함",
     "인스타",
-    "음식"
+    "음식",
+    "요리"
    ],
    "added": "2026-12-30",
    "note": "그림만 AI로 그리고, 제목·주소·알아두기 상자·말풍선·이름표는 tools/cards/mk10.py(KIDS 저장소)로 덧그린다. 2026-12-29 두물머리·양평 게시물에 쓴 프롬프트."
@@ -1101,7 +1123,8 @@
     "수채화",
     "따스함",
     "인스타",
-    "음식"
+    "음식",
+    "요리"
    ],
    "added": "2026-12-30",
    "note": "그림만 AI로 그리고, 제목·주소·알아두기 상자·말풍선·이름표는 tools/cards/mk10.py(KIDS 저장소)로 덧그린다. 2026-12-29 두물머리·양평 게시물에 쓴 프롬프트."
