@@ -28,7 +28,7 @@
    "tags": [
     "파스텔",
     "수채화",
-    "따뜻함"
+    "따스함"
    ],
    "added": "2026-12-30"
   },
@@ -83,7 +83,7 @@
    "swatch": "#ffe2b8,#f1b98f",
    "tags": [
     "선화",
-    "따뜻함",
+    "따스함",
     "인물",
     "만화",
     "로맨스"
@@ -99,7 +99,7 @@
    "swatch": "#ffe9a8,#bfe0b0",
    "tags": [
     "cute",
-    "따뜻함"
+    "따스함"
    ],
    "added": "2026-12-30"
   },
@@ -113,7 +113,7 @@
    "tags": [
     "cute",
     "실사풍",
-    "따뜻함",
+    "따스함",
     "동물"
    ],
    "added": "2026-12-30"
@@ -186,7 +186,7 @@
    "tags": [
     "풍경",
     "핑크",
-    "따뜻함",
+    "따스함",
     "꽃",
     "하늘"
    ],
@@ -352,7 +352,7 @@
     "만화",
     "핑크",
     "인물",
-    "따뜻함",
+    "따스함",
     "꽃"
    ],
    "added": "2026-12-30"
@@ -437,7 +437,7 @@
     "수채화(여)",
     "인물",
     "초록",
-    "따뜻함",
+    "따스함",
     "청명산뜻"
    ],
    "group": "A",
@@ -551,6 +551,23 @@
    ]
   },
   {
+   "id": "A35",
+   "group": "A",
+   "name": "파스텔 햇살 집 (무지갯빛 반사)",
+   "thumb": "",
+   "swatch": "#ffe0c9,#c9f0d8",
+   "added": "2026-12-30",
+   "prompt": "dreamy pastel interior illustration, soft mint, peach and cream colors, bright sunlight pouring in through an open window with sheer curtains, glossy floor with a gentle rainbow shimmer of reflected light, fresh flowers and plants, tidy and cozy.",
+   "tags": [
+    "집",
+    "따스함",
+    "반짝임",
+    "파스텔",
+    "꽃",
+    "몽환"
+   ]
+  },
+  {
    "id": "B1",
    "group": "B",
    "name": "은은한 파스텔 빛",
@@ -572,7 +589,7 @@
    "prompt": "Add warm morning sunlight from a window, soft long shadows, light dust in the air.",
    "swatch": "#fff1cf,#f4d9a8",
    "tags": [
-    "따뜻함"
+    "따스함"
    ],
    "added": "2026-12-30"
   },
@@ -584,7 +601,7 @@
    "prompt": "Use golden hour light, warm rim light on edges, soft orange and pink sky.",
    "swatch": "#ffcf9a,#f59a8a",
    "tags": [
-    "따뜻함",
+    "따스함",
     "red",
     "석양",
     "하늘"
@@ -626,7 +643,7 @@
    "prompt": "Add soft snowfall with large flakes, warm lamp light, quiet mood.",
    "swatch": "#eef3f8,#f6d9a6",
    "tags": [
-    "따뜻함",
+    "따스함",
     "차분함",
     "눈"
    ],
@@ -740,7 +757,7 @@
    "prompt": "Make it a vivid sunset scene: the sun low on the horizon, glowing orange, pink and purple sky with soft layered clouds, warm golden reflection on water or ground, the subject softly back-lit with a warm rim of light.",
    "tags": [
     "석양",
-    "따뜻함",
+    "따스함",
     "red",
     "핑크",
     "풍경",
@@ -998,7 +1015,7 @@
    "tags": [
     "만화",
     "red",
-    "따뜻함",
+    "따스함",
     "음식"
    ],
    "added": "2026-12-30"
@@ -1043,7 +1060,7 @@
    "tags": [
     "파스텔",
     "수채화",
-    "따뜻함",
+    "따스함",
     "인스타",
     "음식"
    ],
@@ -1060,7 +1077,7 @@
    "tags": [
     "파스텔",
     "수채화",
-    "따뜻함",
+    "따스함",
     "인스타",
     "음식"
    ],

@@ -147,7 +147,7 @@ function promptOf(it){const t=DATA.templates[it.group]||"{prompt}";
   return t.replace("{prompt}",it.prompt||"").replace("{face}",S.face?DATA.face||"":"").replace("{multi}",(S.multi||photos.length>1)?DATA.multi||"":"").replace("{ratio}",S.ratio).replace(/[ \t]+/g," ")}
 async function copy(text){try{await navigator.clipboard.writeText(text);return true}catch(e){
   const ta=document.createElement("textarea");ta.value=text;document.body.appendChild(ta);ta.select();let ok=false;try{ok=document.execCommand("copy")}catch(_){}ta.remove();return ok}}
-async function act(it,where){const p=promptOf(it);const ok=await copy(p);S.last=it.id;S.use[it.id]=(S.use[it.id]||0)+1;save();mark();
+async function act(it,where){const p=promptOf(it);const ok=await copy(p);S.last=it.id;S.use[it.id]=(S.use[it.id]||0)+1;save();mark();renderKeys();
   if(where==="chatgpt")window.open("https://chatgpt.com/?q="+encodeURIComponent(p),"_blank","noopener");
   if(where==="gemini")window.open("https://gemini.google.com/app","_blank","noopener");
   say(ok?`${it.id} 복사됨`:"복사 실패")}
@@ -163,7 +163,8 @@ function list(){const a=DATA.items.map((x,i)=>[x,i]).filter(([x])=>(!S.filter||x
 function renderKeys(){const box=$("keys");box.textContent="";const cnt={};
   for(const x of DATA.items)if(!S.filter||x.group===S.filter)for(const t of x.tags||[])cnt[t]=(cnt[t]||0)+1;
   if(S.key&&!cnt[S.key])S.key="";
-  for(const [t,n] of Object.entries(cnt).sort((a,b)=>b[1]-a[1])){const b=document.createElement("button");b.textContent=t;b.title=n+"개";b.setAttribute("aria-pressed",S.key===t);
+  const use={},late={};DATA.items.forEach((x,i)=>{for(const t of x.tags||[]){use[t]=(use[t]||0)+(S.use[x.id]||0);const k=(x.added||"")+String(i).padStart(5,"0");if(!late[t]||k>late[t])late[t]=k}});
+  for(const [t,n] of Object.entries(cnt).sort((a,b)=>(use[b[0]]||0)-(use[a[0]]||0)||(late[b[0]]||"").localeCompare(late[a[0]]||"")||b[1]-a[1])){const b=document.createElement("button");b.textContent="#"+t;b.title=n+"개";b.setAttribute("aria-pressed",S.key===t);
     b.onclick=()=>{S.key=S.key===t?"":t;S.page=0;save();renderKeys();renderGrid()};box.appendChild(b)}}
 /* ---------- 적용할 사진 (최대 10장, 누르면 클립보드에 복사) ---------- */
 const MAXP=10;let photos=[];
