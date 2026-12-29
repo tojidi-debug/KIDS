@@ -35,7 +35,10 @@ label.ck{font-size:12px;display:inline-flex;gap:3px;align-items:center}
 .tile .wip{position:absolute;right:3px;top:3px;background:rgba(58,49,43,.55);color:#fff;border-radius:4px;font-size:9px;padding:0 3px}
 .tile .nm{display:block;padding:2px 5px 0;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tile .bt{display:flex;gap:2px;padding:2px 3px 3px}
-.tile .bt button{flex:1;padding:1px 0;font-size:10.5px;min-width:0}
+.tile .bt button{flex:1;padding:0;font-size:10px;line-height:15px;min-width:0;border-radius:4px}
+.tile .ic{position:absolute;right:2px;top:2px;display:flex;gap:2px}
+.tile .ic button{padding:0;width:17px;height:17px;line-height:15px;font-size:11px;border-radius:4px;background:rgba(255,255,255,.92);color:#3a312b;border:1px solid rgba(58,49,43,.25)}
+.tile .ic button.arm{background:var(--acc);color:#fff;border-color:var(--acc)}
 .pager{display:flex;gap:4px;justify-content:center;align-items:center;padding:0 8px 6px}
 details{margin:0 8px 8px;border:1px solid var(--line);border-radius:7px;background:var(--card);padding:5px 8px}
 summary{cursor:pointer;font-weight:700;font-size:13px}
@@ -77,7 +80,7 @@ dialog .f{display:grid;grid-template-columns:52px 1fr;gap:4px 6px;align-items:ce
   <label class="ck"><input type="checkbox" id="face">사람</label>
   <label class="ck"><input type="checkbox" id="multi">여러 장</label>
   <button id="admin" aria-pressed="false">관리</button>
-  <span id="adminbar" class="row" hidden><button id="add">추가</button><button class="p" id="export">styles.json 저장</button><button id="discard">되돌리기</button></span>
+  <span id="adminbar" class="row" hidden><label class="ck">쪽당<input type="number" id="per" min="7" max="140" step="7" style="width:48px;border:1px solid var(--line);border-radius:5px;background:var(--bg);padding:1px 3px;font-size:12px"></label><button id="add">추가</button><button class="p" id="export">styles.json 저장</button><button id="discard">되돌리기</button></span>
   <span id="msg"></span>
 </div>
 <div class="tray">
@@ -128,7 +131,7 @@ dialog .f{display:grid;grid-template-columns:52px 1fr;gap:4px 6px;align-items:ce
 const $=id=>document.getElementById(id);
 const KEY="pstyle.v2",DKEY="pstyle.draft";
 const RATIOS=[["portrait 4:5","4:5"],["portrait 9:16","9:16"],["square 1:1","1:1"],["landscape 16:9","16:9"]];
-const PER=49;
+const per=()=>Math.max(1,parseInt(DATA.perPage)||49);
 let DATA={templates:{},groups:{},items:[]},draft=false;
 let S={filter:"",key:"",sort:"new",use:{},page:0,C:[],ratio:RATIOS[0][0],multi:false,face:false,tool:"ChatGPT",credit:true,last:"",admin:false,
   t:{bubble:"여기 좋아요!",label:"포토존",check:"알아두기\n주차 가능\n아침에 한적해요",line:"오늘도 좋은 하루",place:"장소 이름",placeSub:"주소 · 한 줄 소개",cover:"제목",coverSub:"부제"},
@@ -178,21 +181,26 @@ $("pfile").onchange=e=>{addPhotos(e.target.files);e.target.value=""};
 function renderFilters(){const f=$("filters");f.textContent="";
   for(const [k,n] of [["","전체"],...Object.entries(DATA.groups)]){const b=document.createElement("button");b.textContent=k?`${k} ${n}`:n;b.setAttribute("aria-pressed",S.filter===k);
     b.onclick=()=>{S.filter=k;S.page=0;save();renderFilters();renderKeys();renderGrid()};f.appendChild(b)}}
-function renderGrid(){const all=list(),pages=Math.max(1,Math.ceil(all.length/PER));S.page=Math.min(S.page,pages-1);
+function renderGrid(){const all=list(),pages=Math.max(1,Math.ceil(all.length/per()));S.page=Math.min(S.page,pages-1);
   const box=$("grid");box.textContent="";
-  for(const it of all.slice(S.page*PER,S.page*PER+PER)){
+  for(const it of all.slice(S.page*per(),S.page*per()+per())){
     const t=document.createElement("div");t.className="tile";t.dataset.id=it.id;
     const th=document.createElement("span");th.className="th";let ready=true;
     if(it.thumb)th.style.backgroundImage=`url("${it.thumb}")`;
     else if(it.group==="C")th.style.backgroundImage=`url("${cThumb(it.draw)}")`;
     else{const [a,b]=(it.swatch||"#eee,#ddd").split(",");th.style.background=`linear-gradient(135deg,${a},${b})`;ready=false}
     const id=document.createElement("span");id.className="id";id.textContent=it.id;th.appendChild(id);
-    if(!ready){const w=document.createElement("span");w.className="wip";w.textContent="색 견본";th.appendChild(w)}
+    if(!ready&&!S.admin){const w=document.createElement("span");w.className="wip";w.textContent="색 견본";th.appendChild(w)}
+    if(S.admin){const ic=document.createElement("span");ic.className="ic";
+      const e=document.createElement("button");e.textContent="✂";e.title="수정";e.setAttribute("aria-label",it.id+" 수정");e.onclick=ev=>{ev.stopPropagation();openEdit(it)};
+      const x=document.createElement("button");x.textContent="✕";x.title="삭제";x.setAttribute("aria-label",it.id+" 삭제");
+      x.onclick=ev=>{ev.stopPropagation();if(!x.classList.contains("arm")){x.classList.add("arm");x.title="한 번 더 누르면 삭제";say("한 번 더 누르면 삭제");setTimeout(()=>x.classList.remove("arm"),2500);return}
+        DATA.items=DATA.items.filter(q=>q!==it);setDraft();say(it.id+" 삭제 (저장 전)")};
+      ic.append(e,x);th.appendChild(ic)}
     const nm=document.createElement("span");nm.className="nm";nm.textContent=it.name;nm.title=it.name;
     const bt=document.createElement("div");bt.className="bt";
     const mk=(label,fn,title)=>{const b=document.createElement("button");b.textContent=label;b.title=title;b.onclick=fn;bt.appendChild(b)};
-    if(S.admin){th.onclick=()=>openEdit(it);mk("수정",()=>openEdit(it),"이름·프롬프트·썸네일 수정")}
-    else if(it.group==="C"){const tg=()=>{S.C=S.C.includes(it.id)?S.C.filter(x=>x!==it.id):[...S.C,it.id];save();mark();decoChanged();$("deco").open=true};th.onclick=tg;mk("꾸미기",tg,"결과 그림 위에 얹기")}
+    if(it.group==="C"){const tg=()=>{S.C=S.C.includes(it.id)?S.C.filter(x=>x!==it.id):[...S.C,it.id];save();mark();decoChanged();$("deco").open=true};th.onclick=tg;mk("꾸미기",tg,"결과 그림 위에 얹기")}
     else{th.onclick=()=>act(it,"");th.title="프롬프트 복사";mk("복사",()=>act(it,""),"프롬프트 복사");mk("ChatGPT",()=>act(it,"chatgpt"),"복사하고 ChatGPT 열기");mk("Gemini",()=>act(it,"gemini"),"복사하고 Gemini 열기")}
     t.append(th,nm,bt);box.appendChild(t)}
   const pg=$("pager");pg.textContent="";
@@ -217,7 +225,8 @@ $("e_ok").onclick=()=>{const id=$("e_id").value.trim(),name=$("e_name").value.tr
   if(!editing)DATA.items.push(it);$("dlg").close();setDraft()};
 $("e_del").onclick=()=>{if(editing){DATA.items=DATA.items.filter(x=>x!==editing);$("dlg").close();setDraft()}};
 $("admin").onclick=()=>{S.admin=!S.admin;save();syncAdmin();renderGrid()};
-function syncAdmin(){$("admin").setAttribute("aria-pressed",S.admin);$("adminbar").hidden=!S.admin}
+function syncAdmin(){$("admin").setAttribute("aria-pressed",S.admin);$("adminbar").hidden=!S.admin;$("per").value=per()}
+$("per").onchange=e=>{const n=Math.min(140,Math.max(7,parseInt(e.target.value)||49));DATA.perPage=n;S.page=0;setDraft();syncAdmin()};
 $("add").onclick=()=>openEdit(null);
 $("discard").onclick=()=>{try{localStorage.removeItem(DKEY)}catch(e){}location.reload()};
 $("export").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(DATA,null,1)],{type:"application/json"}));a.download="styles.json";document.body.appendChild(a);a.click();a.remove();say("styles.json 저장")};

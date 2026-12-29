@@ -4,7 +4,8 @@
   "A": "Redraw the attached photo as an illustration. Keep the same subject, composition, pose and layout as the photo. Change only the look: {prompt} {face}{multi}Do not add text, letters, logos or watermarks. Do not add people who are not in the photo. Output: {ratio} image.",
   "B": "Edit the attached photo. Keep the same subject, composition and layout, and keep it gentle and illustrated rather than photorealistic. {prompt} {face}{multi}Do not add text, letters, logos or watermarks. Output: {ratio} image.",
   "D": "Create a {ratio} infographic card image. Layout and look: {prompt} Write the Korean text exactly as given below, with no spelling changes and no extra text. Use a clean Korean sans-serif typeface. No logos, no brand marks, no watermarks.\n\nContent:\n(여기에 카드에 넣을 내용을 적으세요)",
-  "E": "{prompt}"
+  "E": "{prompt}",
+  "F": "Edit the attached photo and keep it a real photo, not an illustration. Keep the same subject, composition and details. {prompt} {multi}Do not add text, letters, logos or watermarks. Do not add or remove people. Output: {ratio} image."
  },
  "face": "Keep each person recognizable in a gentle, simplified way, not photorealistic. ",
  "multi": "Apply this to every attached photo, one output image per photo, in the same order. ",
@@ -13,7 +14,8 @@
   "B": "빛·분위기",
   "C": "꾸밈",
   "D": "정보 카드",
-  "E": "인스타 추천 카드"
+  "E": "인스타 추천 카드",
+  "F": "사진 보정"
  },
  "items": [
   {
@@ -720,6 +722,21 @@
    ],
    "added": "2026-12-30",
    "note": "그림만 AI로 그리고, 제목·주소·알아두기 상자·말풍선·이름표는 tools/cards/mk10.py(KIDS 저장소)로 덧그린다. 2026-12-29 두물머리·양평 게시물에 쓴 프롬프트."
+  },
+  {
+   "id": "F1",
+   "group": "F",
+   "name": "청명 산뜻",
+   "thumb": "",
+   "swatch": "#bfe6b0,#eaf7ff",
+   "prompt": "Give it a clear, fresh, crisp look: bright soft daylight, clean vivid greens, slightly cool airy whites, lifted shadows, gentle contrast, no haze, no yellow cast.",
+   "tags": [
+    "청명산뜻",
+    "초록",
+    "선명함",
+    "실사풍"
+   ],
+   "added": "2026-12-30"
   }
  ]
 }
