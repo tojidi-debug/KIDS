@@ -559,7 +559,8 @@
    "swatch": "#fbe4ea,#e4ecfb",
    "tags": [
     "파스텔",
-    "핑크"
+    "핑크",
+    "뽀사시"
    ],
    "added": "2026-12-30"
   },
@@ -699,7 +700,8 @@
     "블루",
     "파스텔",
     "몽환",
-    "꽃"
+    "꽃",
+    "뽀사시"
    ],
    "added": "2026-12-30"
   },
@@ -1095,6 +1097,24 @@
     "실사풍"
    ],
    "added": "2026-12-30"
+  },
+  {
+   "id": "F2",
+   "group": "F",
+   "name": "뽀사시 꽃",
+   "thumb": "",
+   "swatch": "#bfe6f7,#ffffff",
+   "added": "2026-12-30",
+   "prompt": "Give it a soft, dreamy, milky look: very shallow depth of field with only one small part in focus, bright airy pale blue and white tones, glowing soft highlights, gentle haze over the foreground, lots of empty soft space.",
+   "tags": [
+    "뽀사시",
+    "뽀사시 꽃",
+    "꽃",
+    "블루",
+    "파스텔",
+    "몽환",
+    "실사풍"
+   ]
   }
  ]
 }
