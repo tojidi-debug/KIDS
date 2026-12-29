@@ -1,5 +1,5 @@
 {
- "version": 1,
+ "version": 2,
  "templates": {
   "A": "Redraw the attached photo as an illustration. Keep the same subject, composition, pose and layout as the photo. Change only the look: {prompt} {face}{multi}Do not add text, letters, logos or watermarks. Do not add people who are not in the photo. Output: {ratio} image.",
   "B": "Edit the attached photo. Keep the same subject, composition and layout, and keep it gentle and illustrated rather than photorealistic. {prompt} {face}{multi}Do not add text, letters, logos or watermarks. Output: {ratio} image.",
@@ -20,7 +20,13 @@
    "name": "파스텔 수채 동화",
    "thumb": "",
    "prompt": "soft pastel watercolor and colored pencil texture, clean and simple, bright daytime, cozy modern Korean picture book look, few elements, calm empty space.",
-   "swatch": "#f7d9c9,#cfe6ef"
+   "swatch": "#f7d9c9,#cfe6ef",
+   "tags": [
+    "파스텔",
+    "수채",
+    "따뜻함"
+   ],
+   "added": "2026-12-30"
   },
   {
    "id": "A2",
@@ -28,7 +34,14 @@
    "name": "맑은 수채 + 가는 선",
    "thumb": "",
    "prompt": "clear transparent watercolor with thin warm brown outlines, visible paper grain, clean edges with no bleeding, tiny sparkles on water and light.",
-   "swatch": "#bfe3ee,#fdf3df"
+   "swatch": "#bfe3ee,#fdf3df",
+   "tags": [
+    "수채",
+    "파스텔",
+    "블루",
+    "cute"
+   ],
+   "added": "2026-12-30"
   },
   {
    "id": "A3",
@@ -36,7 +49,13 @@
    "name": "종이 질감 옅은 수채",
    "thumb": "",
    "prompt": "very light watercolor wash on textured paper, lots of white space, muted colors, quiet mood.",
-   "swatch": "#f3ece0,#d9d3c4"
+   "swatch": "#f3ece0,#d9d3c4",
+   "tags": [
+    "수채",
+    "파스텔",
+    "차분함"
+   ],
+   "added": "2026-12-30"
   },
   {
    "id": "A4",
@@ -44,7 +63,12 @@
    "name": "종이 콜라주",
    "thumb": "",
    "prompt": "torn paper collage layers with light watercolor, simple shapes, soft shadows between the paper layers.",
-   "swatch": "#e8d9c2,#b9c9c4"
+   "swatch": "#e8d9c2,#b9c9c4",
+   "tags": [
+    "종이",
+    "차분함"
+   ],
+   "added": "2026-12-30"
   },
   {
    "id": "A5",
@@ -52,7 +76,13 @@
    "name": "섬세한 선 웹툰",
    "thumb": "",
    "prompt": "fine line webtoon illustration, soft cel shading, warm golden light, gentle faces.",
-   "swatch": "#ffe2b8,#f1b98f"
+   "swatch": "#ffe2b8,#f1b98f",
+   "tags": [
+    "선화",
+    "따뜻함",
+    "인물"
+   ],
+   "added": "2026-12-30"
   },
   {
    "id": "A6",
@@ -60,7 +90,12 @@
    "name": "부드러운 2D 동화",
    "thumb": "",
    "prompt": "soft 2D storybook illustration, round shapes, dot eyes, flat warm colors, thick gentle outlines.",
-   "swatch": "#ffe9a8,#bfe0b0"
+   "swatch": "#ffe9a8,#bfe0b0",
+   "tags": [
+    "cute",
+    "따뜻함"
+   ],
+   "added": "2026-12-30"
   },
   {
    "id": "A7",
@@ -68,7 +103,13 @@
    "name": "양모 펠트 미니어처",
    "thumb": "",
    "prompt": "the main subject becomes a tiny needle-felted wool figure with fuzzy fiber texture, placed in a real-looking sunlit room, shallow depth of field.",
-   "swatch": "#f0d3a3,#e9e2d4"
+   "swatch": "#f0d3a3,#e9e2d4",
+   "tags": [
+    "cute",
+    "실사풍",
+    "따뜻함"
+   ],
+   "added": "2026-12-30"
   },
   {
    "id": "A8",
@@ -76,7 +117,14 @@
    "name": "3D 인형풍",
    "thumb": "",
    "prompt": "soft 3D toy-like look, big head, round cheeks, pastel colors, soft studio light.",
-   "swatch": "#ffd6de,#d7e6ff"
+   "swatch": "#ffd6de,#d7e6ff",
+   "tags": [
+    "cute",
+    "3D",
+    "파스텔",
+    "핑크"
+   ],
+   "added": "2026-12-30"
   },
   {
    "id": "A9",
@@ -84,7 +132,12 @@
    "name": "작은 인물 + 큰 소품",
    "thumb": "",
    "prompt": "make the person very small compared with the everyday objects around them, realistic background, playful scale contrast.",
-   "swatch": "#e6d2b8,#f6efe3"
+   "swatch": "#e6d2b8,#f6efe3",
+   "tags": [
+    "cute",
+    "실사풍"
+   ],
+   "added": "2026-12-30"
   },
   {
    "id": "A10",
@@ -92,7 +145,12 @@
    "name": "색연필 스케치",
    "thumb": "",
    "prompt": "colored pencil sketch, loose hatching, soft paper tone, light colors.",
-   "swatch": "#f5e6d0,#e3c7b0"
+   "swatch": "#f5e6d0,#e3c7b0",
+   "tags": [
+    "선화",
+    "파스텔"
+   ],
+   "added": "2026-12-30"
   },
   {
    "id": "A11",
@@ -100,7 +158,14 @@
    "name": "애니 배경화",
    "thumb": "",
    "prompt": "hand-painted anime background art, rich detailed scenery, crisp sunlight and leaf shadows, big white clouds, vivid but natural greens and blues.",
-   "swatch": "#7fb6e6,#7cc08a"
+   "swatch": "#7fb6e6,#7cc08a",
+   "tags": [
+    "풍경",
+    "블루",
+    "초록",
+    "선명함"
+   ],
+   "added": "2026-12-30"
   },
   {
    "id": "A12",
@@ -108,7 +173,13 @@
    "name": "벚꽃 노을 풍경화",
    "thumb": "",
    "prompt": "painterly anime landscape with a wide open view, soft pink and peach sunset sky, glowing backlight, gentle lens flare, lush grass in the foreground.",
-   "swatch": "#ffc6c9,#ffe3b0"
+   "swatch": "#ffc6c9,#ffe3b0",
+   "tags": [
+    "풍경",
+    "핑크",
+    "따뜻함"
+   ],
+   "added": "2026-12-30"
   },
   {
    "id": "A13",
@@ -116,7 +187,13 @@
    "name": "펜 선 + 분홍 포인트",
    "thumb": "",
    "prompt": "hand-drawn black ink pen line drawing with simple hatching on cream paper, only one accent color, a soft dusty pink.",
-   "swatch": "#f6efe6,#f1b9c0"
+   "swatch": "#f6efe6,#f1b9c0",
+   "tags": [
+    "선화",
+    "흑백",
+    "핑크"
+   ],
+   "added": "2026-12-30"
   },
   {
    "id": "A14",
@@ -124,7 +201,13 @@
    "name": "조경 수채 도감",
    "thumb": "",
    "prompt": "muted botanical watercolor in an architectural landscape rendering style, soft sage green and beige, fine pencil outlines, pale cream background, airy and calm.",
-   "swatch": "#e9ead8,#b9c6a6"
+   "swatch": "#e9ead8,#b9c6a6",
+   "tags": [
+    "수채",
+    "초록",
+    "차분함"
+   ],
+   "added": "2026-12-30"
   },
   {
    "id": "A15",
@@ -132,7 +215,12 @@
    "name": "귀여운 플랫 벡터",
    "thumb": "",
    "prompt": "cute flat vector illustration, simple rounded shapes, thick dark outline, soft mint background blob, a few small leaf doodles.",
-   "swatch": "#d6ecdf,#f3d08a"
+   "swatch": "#d6ecdf,#f3d08a",
+   "tags": [
+    "cute",
+    "초록"
+   ],
+   "added": "2026-12-30"
   },
   {
    "id": "A16",
@@ -140,7 +228,14 @@
    "name": "스프링 노트 낙서",
    "thumb": "",
    "prompt": "cute watercolor and pencil doodle drawn on a cream spiral notebook page, soft pastel colors, small stars, hearts and arrows scattered around.",
-   "swatch": "#fbf3e3,#f6c9cf"
+   "swatch": "#fbf3e3,#f6c9cf",
+   "tags": [
+    "cute",
+    "파스텔",
+    "핑크",
+    "선화"
+   ],
+   "added": "2026-12-30"
   },
   {
    "id": "A17",
@@ -148,7 +243,13 @@
    "name": "푸른 꿈속 일러스트",
    "thumb": "",
    "prompt": "dreamy soft blue monochrome illustration with a warm cream highlight on the main subject, thick soft outlines, small glowing fish and bubbles floating in the air.",
-   "swatch": "#a9c8f2,#fff0c9"
+   "swatch": "#a9c8f2,#fff0c9",
+   "tags": [
+    "cute",
+    "블루",
+    "몽환"
+   ],
+   "added": "2026-12-30"
   },
   {
    "id": "A18",
@@ -156,7 +257,54 @@
    "name": "별빛 그물 판타지",
    "thumb": "",
    "prompt": "magical fantasy illustration, deep blue dusk sky, the main subject outlined with countless tiny golden fairy lights and stars, pink-edged clouds.",
-   "swatch": "#243a78,#f3b56b"
+   "swatch": "#243a78,#f3b56b",
+   "tags": [
+    "밤",
+    "블루",
+    "반짝임",
+    "몽환"
+   ],
+   "added": "2026-12-30"
+  },
+  {
+   "id": "A19",
+   "group": "A",
+   "name": "흑백 펜 드로잉",
+   "thumb": "",
+   "prompt": "black and white ink pen drawing, fine hatching, no color at all, clean white paper.",
+   "swatch": "#f4f4f4,#8a8a8a",
+   "tags": [
+    "흑백",
+    "선화"
+   ],
+   "added": "2026-12-30"
+  },
+  {
+   "id": "A20",
+   "group": "A",
+   "name": "흑백 연필 소묘",
+   "thumb": "",
+   "prompt": "soft graphite pencil sketch in grayscale, gentle shading, slightly textured paper, no color.",
+   "swatch": "#ececec,#b5b5b5",
+   "tags": [
+    "흑백",
+    "선화",
+    "차분함"
+   ],
+   "added": "2026-12-30"
+  },
+  {
+   "id": "A21",
+   "group": "A",
+   "name": "레드 포인트 흑백",
+   "thumb": "",
+   "prompt": "black and white illustration where only one key object keeps a vivid red color.",
+   "swatch": "#e9e9e9,#d9423a",
+   "tags": [
+    "흑백",
+    "red"
+   ],
+   "added": "2026-12-30"
   },
   {
    "id": "B1",
@@ -164,7 +312,12 @@
    "name": "은은한 파스텔 빛",
    "thumb": "",
    "prompt": "Add a gentle pastel glow around the subject, soft haze, low contrast.",
-   "swatch": "#fbe4ea,#e4ecfb"
+   "swatch": "#fbe4ea,#e4ecfb",
+   "tags": [
+    "파스텔",
+    "핑크"
+   ],
+   "added": "2026-12-30"
   },
   {
    "id": "B2",
@@ -172,7 +325,11 @@
    "name": "창가 아침 햇살",
    "thumb": "",
    "prompt": "Add warm morning sunlight from a window, soft long shadows, light dust in the air.",
-   "swatch": "#fff1cf,#f4d9a8"
+   "swatch": "#fff1cf,#f4d9a8",
+   "tags": [
+    "따뜻함"
+   ],
+   "added": "2026-12-30"
   },
   {
    "id": "B3",
@@ -180,7 +337,12 @@
    "name": "노을 금빛",
    "thumb": "",
    "prompt": "Use golden hour light, warm rim light on edges, soft orange and pink sky.",
-   "swatch": "#ffcf9a,#f59a8a"
+   "swatch": "#ffcf9a,#f59a8a",
+   "tags": [
+    "따뜻함",
+    "red"
+   ],
+   "added": "2026-12-30"
   },
   {
    "id": "B4",
@@ -188,7 +350,12 @@
    "name": "또렷한 빛망울 밤",
    "thumb": "",
    "prompt": "Make it a night scene with clear round bokeh lights that stay sharp and separate, not smeared.",
-   "swatch": "#27304f,#f2c96b"
+   "swatch": "#27304f,#f2c96b",
+   "tags": [
+    "밤",
+    "반짝임"
+   ],
+   "added": "2026-12-30"
   },
   {
    "id": "B5",
@@ -196,7 +363,12 @@
    "name": "비 오는 날",
    "thumb": "",
    "prompt": "Add light rain, small clear raindrops, wet reflections, calm grey-blue tone.",
-   "swatch": "#b9c7d6,#8fa3b8"
+   "swatch": "#b9c7d6,#8fa3b8",
+   "tags": [
+    "블루",
+    "차분함"
+   ],
+   "added": "2026-12-30"
   },
   {
    "id": "B6",
@@ -204,7 +376,12 @@
    "name": "눈 오는 날",
    "thumb": "",
    "prompt": "Add soft snowfall with large flakes, warm lamp light, quiet mood.",
-   "swatch": "#eef3f8,#f6d9a6"
+   "swatch": "#eef3f8,#f6d9a6",
+   "tags": [
+    "따뜻함",
+    "차분함"
+   ],
+   "added": "2026-12-30"
   },
   {
    "id": "B7",
@@ -212,7 +389,12 @@
    "name": "벚꽃 날림",
    "thumb": "",
    "prompt": "Add a few cherry petals drifting, pale pink tone, bright spring daylight.",
-   "swatch": "#ffe0e6,#fff6ef"
+   "swatch": "#ffe0e6,#fff6ef",
+   "tags": [
+    "핑크",
+    "파스텔"
+   ],
+   "added": "2026-12-30"
   },
   {
    "id": "B8",
@@ -220,7 +402,13 @@
    "name": "반딧불이",
    "thumb": "",
    "prompt": "Add small warm firefly lights, dark blue-green evening, gentle back light.",
-   "swatch": "#1f4a4a,#e8e38a"
+   "swatch": "#1f4a4a,#e8e38a",
+   "tags": [
+    "밤",
+    "초록",
+    "반짝임"
+   ],
+   "added": "2026-12-30"
   },
   {
    "id": "B9",
@@ -228,7 +416,12 @@
    "name": "여름 맑은 하늘",
    "thumb": "",
    "prompt": "Use a clear blue sky with big white clouds, bright clean colors.",
-   "swatch": "#7cc0f2,#ffffff"
+   "swatch": "#7cc0f2,#ffffff",
+   "tags": [
+    "블루",
+    "선명함"
+   ],
+   "added": "2026-12-30"
   },
   {
    "id": "B10",
@@ -236,7 +429,12 @@
    "name": "수국·꽃 가득",
    "thumb": "",
    "prompt": "Fill the edges of the frame with hydrangeas or seasonal flowers, bright daytime.",
-   "swatch": "#b9c6f2,#e7c3ea"
+   "swatch": "#b9c6f2,#e7c3ea",
+   "tags": [
+    "블루",
+    "핑크"
+   ],
+   "added": "2026-12-30"
   },
   {
    "id": "B11",
@@ -244,7 +442,13 @@
    "name": "푸른 빛망울 몽환",
    "thumb": "",
    "prompt": "Use a soft pale blue and lavender tone with large blurry round light circles and tiny floating sparkles, dreamy and airy.",
-   "swatch": "#cfe0f5,#e6dcf5"
+   "swatch": "#cfe0f5,#e6dcf5",
+   "tags": [
+    "블루",
+    "파스텔",
+    "몽환"
+   ],
+   "added": "2026-12-30"
   },
   {
    "id": "B12",
@@ -252,56 +456,105 @@
    "name": "별 가루 반짝임",
    "thumb": "",
    "prompt": "Scatter fine golden star dust and tiny four-point sparkles through the air, deep twilight colors.",
-   "swatch": "#2b3f86,#ffd98a"
+   "swatch": "#2b3f86,#ffd98a",
+   "tags": [
+    "밤",
+    "블루",
+    "반짝임"
+   ],
+   "added": "2026-12-30"
+  },
+  {
+   "id": "B13",
+   "group": "B",
+   "name": "흑백 필름",
+   "thumb": "",
+   "prompt": "Convert to a soft black and white film look, gentle grain, mild contrast.",
+   "swatch": "#dcdcdc,#6f6f6f",
+   "tags": [
+    "흑백",
+    "차분함"
+   ],
+   "added": "2026-12-30"
   },
   {
    "id": "C1",
    "group": "C",
    "name": "별·하트 낙서",
    "thumb": "",
-   "draw": "stars"
+   "draw": "stars",
+   "tags": [
+    "cute",
+    "낙서"
+   ],
+   "added": "2026-12-30"
   },
   {
    "id": "C2",
    "group": "C",
    "name": "구름 말풍선",
    "thumb": "",
-   "draw": "bubble"
+   "draw": "bubble",
+   "tags": [
+    "cute",
+    "낙서"
+   ],
+   "added": "2026-12-30"
   },
   {
    "id": "C3",
    "group": "C",
    "name": "이름표 + 화살표",
    "thumb": "",
-   "draw": "label"
+   "draw": "label",
+   "tags": [
+    "낙서"
+   ],
+   "added": "2026-12-30"
   },
   {
    "id": "C4",
    "group": "C",
    "name": "점선 체크리스트",
    "thumb": "",
-   "draw": "check"
+   "draw": "check",
+   "tags": [
+    "낙서"
+   ],
+   "added": "2026-12-30"
   },
   {
    "id": "C5",
    "group": "C",
    "name": "손글씨 한 줄",
    "thumb": "",
-   "draw": "line"
+   "draw": "line",
+   "tags": [
+    "낙서"
+   ],
+   "added": "2026-12-30"
   },
   {
    "id": "C6",
    "group": "C",
    "name": "장소 이름 띠",
    "thumb": "",
-   "draw": "place"
+   "draw": "place",
+   "tags": [
+    "낙서"
+   ],
+   "added": "2026-12-30"
   },
   {
    "id": "C7",
    "group": "C",
    "name": "표지 제목",
    "thumb": "",
-   "draw": "cover"
+   "draw": "cover",
+   "tags": [
+    "낙서"
+   ],
+   "added": "2026-12-30"
   },
   {
    "id": "D1",
@@ -309,7 +562,11 @@
    "name": "초록 치트시트",
    "thumb": "",
    "prompt": "a dense cheat-sheet in white and deep green, rounded section boxes with green header bars and small icons, tidy rows of short entries.",
-   "swatch": "#e8f3ea,#2e7d4f"
+   "swatch": "#e8f3ea,#2e7d4f",
+   "tags": [
+    "초록"
+   ],
+   "added": "2026-12-30"
   },
   {
    "id": "D2",
@@ -317,7 +574,11 @@
    "name": "보라 번호 카드 격자",
    "thumb": "",
    "prompt": "a grid of small white cards on a pale lavender background, each with a numbered purple circle, a bold title, one line of explanation and a tiny diagram.",
-   "swatch": "#ece8f7,#5b3fa6"
+   "swatch": "#ece8f7,#5b3fa6",
+   "tags": [
+    "보라"
+   ],
+   "added": "2026-12-30"
   },
   {
    "id": "D3",
@@ -325,7 +586,12 @@
    "name": "손글씨 노트 정리",
    "thumb": "",
    "prompt": "a hand-written study note on a spiral notebook page, neat marker handwriting, pastel highlighter boxes, small sticky notes, simple hand-drawn charts and arrows.",
-   "swatch": "#fbf6ea,#8fb3e8"
+   "swatch": "#fbf6ea,#8fb3e8",
+   "tags": [
+    "낙서",
+    "파스텔"
+   ],
+   "added": "2026-12-30"
   },
   {
    "id": "D4",
@@ -333,7 +599,13 @@
    "name": "조경 수채 인포그래픽",
    "thumb": "",
    "prompt": "a calm infographic on cream paper with muted watercolor trees and plants, sage green, dusty blue and coral section headers, thin dotted connector lines, round icons.",
-   "swatch": "#f4f0e4,#a9b88f"
+   "swatch": "#f4f0e4,#a9b88f",
+   "tags": [
+    "수채",
+    "초록",
+    "차분함"
+   ],
+   "added": "2026-12-30"
   },
   {
    "id": "D5",
@@ -341,7 +613,12 @@
    "name": "크림 편집디자인",
    "thumb": "",
    "prompt": "an editorial reference sheet on warm cream, large serif headline with one red dot accent, monospace section labels in red, thin-line tables with small colored number squares, a yellow sticky note.",
-   "swatch": "#f6efe2,#d9534a"
+   "swatch": "#f6efe2,#d9534a",
+   "tags": [
+    "red",
+    "차분함"
+   ],
+   "added": "2026-12-30"
   },
   {
    "id": "D6",
@@ -349,7 +626,11 @@
    "name": "블루 보고 슬라이드",
    "thumb": "",
    "prompt": "a clean business slide in white and blue, a one-sentence headline with key words in blue, simple charts and rounded info boxes, lots of white space.",
-   "swatch": "#eef4fd,#3b73d9"
+   "swatch": "#eef4fd,#3b73d9",
+   "tags": [
+    "블루"
+   ],
+   "added": "2026-12-30"
   },
   {
    "id": "D7",
@@ -357,7 +638,12 @@
    "name": "유리판 대시보드",
    "thumb": "",
    "prompt": "floating frosted-glass panels with soft blue charts and big numbers, light grey-blue background, soft reflections, 3D depth.",
-   "swatch": "#e4ebf5,#4a7fe0"
+   "swatch": "#e4ebf5,#4a7fe0",
+   "tags": [
+    "블루",
+    "3D"
+   ],
+   "added": "2026-12-30"
   },
   {
    "id": "D8",
@@ -365,7 +651,12 @@
    "name": "펜 그림 카드뉴스",
    "thumb": "",
    "prompt": "a card-news page on cream paper with black ink pen drawings and a dusty pink accent, handwriting-style headline with pink highlighter, steps joined by arrows.",
-   "swatch": "#f7f1e8,#eab4bb"
+   "swatch": "#f7f1e8,#eab4bb",
+   "tags": [
+    "선화",
+    "핑크"
+   ],
+   "added": "2026-12-30"
   },
   {
    "id": "D9",
@@ -373,7 +664,12 @@
    "name": "체크리스트 카드",
    "thumb": "",
    "prompt": "a soft checklist card on beige with a rounded pill tag at the top, a big bold title, two numbered boxes with small line icons, a tips box with check marks and a rounded footer bar.",
-   "swatch": "#f3ede3,#b7c2a5"
+   "swatch": "#f3ede3,#b7c2a5",
+   "tags": [
+    "차분함",
+    "초록"
+   ],
+   "added": "2026-12-30"
   }
  ]
 }
