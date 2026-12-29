@@ -844,7 +844,8 @@
    "draw": "stars",
    "tags": [
     "cute",
-    "낙서"
+    "낙서",
+    "반짝효과"
    ],
    "added": "2026-12-30"
   },
@@ -868,7 +869,8 @@
    "thumb": "",
    "draw": "label",
    "tags": [
-    "낙서"
+    "낙서",
+    "강조"
    ],
    "added": "2026-12-30"
   },
@@ -892,7 +894,8 @@
    "draw": "line",
    "tags": [
     "낙서",
-    "손글씨"
+    "손글씨",
+    "손글씨효과"
    ],
    "added": "2026-12-30"
   },
@@ -955,6 +958,33 @@
     "만화",
     "낙서"
    ],
+   "added": "2026-12-30"
+  },
+  {
+   "id": "C11",
+   "name": "흰 반짝이·하트",
+   "draw": "wsparks",
+   "tags": [
+    "반짝효과",
+    "손글씨효과",
+    "낙서",
+    "cute"
+   ],
+   "group": "C",
+   "thumb": "",
+   "added": "2026-12-30"
+  },
+  {
+   "id": "C12",
+   "name": "흰 강조 고리",
+   "draw": "hring",
+   "tags": [
+    "강조",
+    "손글씨효과",
+    "낙서"
+   ],
+   "group": "C",
+   "thumb": "",
    "added": "2026-12-30"
   },
   {
@@ -1225,6 +1255,24 @@
     "몽환",
     "실사풍"
    ]
+  },
+  {
+   "id": "F3",
+   "name": "사진 위 흰 낙서 강조",
+   "swatch": "#c79a7a,#ffffff",
+   "prompt": "Draw thin white hand-drawn doodle lines on top of the photo: a loose white outline around each main object, small white sparkles, tiny hearts and short curly accent strokes in the empty areas, like a hand-decorated cafe photo. Leave the photo itself unchanged underneath.",
+   "tags": [
+    "손글씨효과",
+    "강조",
+    "반짝효과",
+    "낙서",
+    "음식",
+    "요리",
+    "cute"
+   ],
+   "group": "F",
+   "thumb": "",
+   "added": "2026-12-30"
   }
  ]
 }

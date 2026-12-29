@@ -135,7 +135,7 @@ const per=()=>Math.max(1,parseInt(DATA.perPage)||49);
 let DATA={templates:{},groups:{},items:[]},draft=false;
 let S={filter:"",key:"",sort:"new",use:{},page:0,C:[],ratio:RATIOS[0][0],multi:false,face:false,tool:"ChatGPT",credit:true,last:"",admin:false,
   t:{bubble:"여기 좋아요!",label:"포토존",check:"알아두기\n주차 가능\n아침에 한적해요",line:"오늘도 좋은 하루",place:"장소 이름",placeSub:"주소 · 한 줄 소개",cover:"제목",coverSub:"부제",speech:"지각은\n면해야\n하는데…",narr:"오늘도 평범한\n하루일 줄 알았다.",sfx:"멈칫"},
-  pos:{stars:[.5,.5],bubble:[.72,.16],label:[.26,.3],check:[.27,.76],line:[.5,.9],place:[.5,.12],cover:[.5,.2],speech:[.3,.3],narr:[.25,.1],sfx:[.7,.6]}};
+  pos:{stars:[.5,.5],bubble:[.72,.16],label:[.26,.3],check:[.27,.76],line:[.5,.9],place:[.5,.12],cover:[.5,.2],speech:[.3,.3],narr:[.25,.1],sfx:[.7,.6],wsparks:[.5,.5],hring:[.5,.55]}};
 try{const o=JSON.parse(localStorage.getItem(KEY)||"null");if(o)S=Object.assign(S,o,{t:Object.assign(S.t,o.t||{}),pos:Object.assign(S.pos,o.pos||{})})}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const item=id=>DATA.items.find(x=>x.id===id);
@@ -268,6 +268,15 @@ const DRAW={
    c.textAlign="center";c.textBaseline="middle";c.fillStyle=INK;c.font=`700 ${62*u}px ${BODY}`;c.fillText(t,p[0]*W,y+52*u);
    c.font=`700 ${62*u}px ${BODY}`;const tw=c.measureText(t).width;wavy(c,p[0]*W-tw/2,y+90*u,tw,u,PINK);
    if(s){c.font=`${30*u}px ${BODY}`;c.fillStyle="#6b5a4e";c.fillText(s,p[0]*W,y+122*u)}return [x,y,w,h]},
+ wsparks(c,W,H,u,p){const pts=[[-.36,-.38,0],[.38,-.3,1],[-.4,.08,2],[.4,.16,0],[-.28,.4,1],[.34,.42,2],[.04,-.44,1],[-.1,.3,0]];c.lineWidth=3.2*u;c.lineJoin="round";c.lineCap="round";c.strokeStyle="#fff";
+   for(const [dx,dy,k] of pts){const x=p[0]*W+dx*W,y=p[1]*H+dy*H;
+     if(k===0){const r=20*u;c.beginPath();c.moveTo(x,y-r);c.quadraticCurveTo(x,y,x+r,y);c.quadraticCurveTo(x,y,x,y+r);c.quadraticCurveTo(x,y,x-r,y);c.quadraticCurveTo(x,y,x,y-r);c.stroke()}
+     else if(k===1){const q=15*u;c.beginPath();c.moveTo(x,y+q*.35);c.bezierCurveTo(x-q,y-q*.3,x-q*.45,y-q*.95,x,y-q*.35);c.bezierCurveTo(x+q*.45,y-q*.95,x+q,y-q*.3,x,y+q*.35);c.stroke()}
+     else{c.beginPath();for(let i=0;i<4;i++){const a=i*Math.PI/4;c.moveTo(x-Math.cos(a)*11*u,y-Math.sin(a)*11*u);c.lineTo(x+Math.cos(a)*11*u,y+Math.sin(a)*11*u)}c.stroke()}}
+   return [p[0]*W-60*u,p[1]*H-60*u,120*u,120*u]},
+ hring(c,W,H,u,p){const cx=p[0]*W,cy=p[1]*H,a=190*u,b=140*u;c.strokeStyle="#fff";c.lineWidth=4*u;c.lineCap="round";c.beginPath();
+   for(let i=0;i<=74;i++){const t=i/70*Math.PI*2-.4,w=1+Math.sin(t*3)*.025+i*.0009;c.lineTo(cx+Math.cos(t)*a*w,cy+Math.sin(t)*b*w)}c.stroke();
+   c.beginPath();c.moveTo(cx+a*.78,cy-b*.86);c.lineTo(cx+a*.9,cy-b*1.06);c.moveTo(cx+a*.9,cy-b*.74);c.lineTo(cx+a*1.08,cy-b*.84);c.moveTo(cx+a*.96,cy-b*.58);c.lineTo(cx+a*1.14,cy-b*.58);c.stroke();return [cx-a,cy-b,2*a,2*b]},
  speech(c,W,H,u,p){const ls=(S.t.speech||" ").split("\n").slice(0,4);c.font=`${36*u}px ${BODY}`;let tw=0;for(const l of ls)tw=Math.max(tw,c.measureText(l).width);
    const w=tw+90*u,h=ls.length*46*u+64*u,cx=p[0]*W,cy=p[1]*H;c.fillStyle="#fff";c.strokeStyle="#2b2522";c.lineWidth=3*u;c.lineJoin="round";
    c.beginPath();c.moveTo(cx-w*.12,cy+h*.44);c.lineTo(cx-w*.3,cy+h*.5+34*u);c.lineTo(cx+w*.02,cy+h*.47);c.closePath();c.fill();c.stroke();
@@ -292,8 +301,8 @@ function paint(c,img,W,H,hit){
     c.fillStyle="rgba(255,255,255,.55)";c.fillText(t,W/2+1*u,H-17*u);c.fillStyle="rgba(74,56,44,.62)";c.fillText(t,W/2,H-18*u);c.restore()}}
 const thumbCache={};
 function cThumb(kind){if(thumbCache[kind])return thumbCache[kind];const cv=document.createElement("canvas");cv.width=368;cv.height=232;const c=cv.getContext("2d");
-  const g=c.createLinearGradient(0,0,368,232);g.addColorStop(0,"#cfe6ef");g.addColorStop(1,"#f7dfc9");c.fillStyle=g;c.fillRect(0,0,368,232);
-  const keep=S.C,kc=S.credit;const p={stars:[.5,.5],bubble:[.5,.42],label:[.36,.4],check:[.5,.5],line:[.5,.5],place:[.5,.5],cover:[.5,.42],speech:[.5,.45],narr:[.5,.5],sfx:[.5,.5]}[kind];
+  const g=c.createLinearGradient(0,0,368,232);if(kind==="wsparks"||kind==="hring"||kind==="line"){g.addColorStop(0,"#c79a7a");g.addColorStop(1,"#8f6f5c")}else{g.addColorStop(0,"#cfe6ef");g.addColorStop(1,"#f7dfc9")}c.fillStyle=g;c.fillRect(0,0,368,232);
+  const keep=S.C,kc=S.credit;const p={stars:[.5,.5],bubble:[.5,.42],label:[.36,.4],check:[.5,.5],line:[.5,.5],place:[.5,.5],cover:[.5,.42],speech:[.5,.45],narr:[.5,.5],sfx:[.5,.5],wsparks:[.5,.5],hring:[.5,.5]}[kind];
   c.save();c.scale(.5,.5);DRAW[kind](c,736,464,736/1080*1.45,p);c.restore();return thumbCache[kind]=cv.toDataURL("image/jpeg",.8)}
 /* ---------- 결과 ---------- */
 let items=[],cur=-1,hits=[];
