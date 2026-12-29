@@ -206,9 +206,9 @@ let editing=null;
 function openEdit(it){editing=it;const g=$("e_group");g.textContent="";for(const k in DATA.groups){const o=document.createElement("option");o.value=k;o.textContent=`${k} ${DATA.groups[k]}`;g.appendChild(o)}
   $("e_id").value=it?it.id:"";g.value=it?it.group:"A";$("e_name").value=it?it.name:"";$("e_prompt").value=it?(it.prompt||""):"";$("e_tags").value=it?(it.tags||[]).join(" "):"";$("e_thumb").value="";$("e_thumbinfo").textContent=it&&it.thumb?"있음":"없음";
   $("e_del").hidden=!it;$("dlg").dataset.thumb="";$("dlg").showModal()}
-$("e_thumb").onchange=e=>{const f=e.target.files[0];if(!f)return;const img=new Image();img.onload=()=>{const W=480,H=360,cv=document.createElement("canvas");cv.width=W;cv.height=H;
+$("e_thumb").onchange=e=>{const f=e.target.files[0];if(!f)return;const img=new Image();img.onload=()=>{const W=384,H=240,cv=document.createElement("canvas");cv.width=W;cv.height=H;
   const s=Math.max(W/img.naturalWidth,H/img.naturalHeight),w=img.naturalWidth*s,h=img.naturalHeight*s;cv.getContext("2d").drawImage(img,(W-w)/2,(H-h)/2,w,h);
-  $("dlg").dataset.thumb=cv.toDataURL("image/jpeg",.82);$("e_thumbinfo").textContent="새 그림"};img.src=URL.createObjectURL(f)};
+  $("dlg").dataset.thumb=cv.toDataURL("image/jpeg",.8);$("e_thumbinfo").textContent="새 그림"};img.src=URL.createObjectURL(f)};
 $("e_cancel").onclick=()=>$("dlg").close();
 $("e_ok").onclick=()=>{const id=$("e_id").value.trim(),name=$("e_name").value.trim();if(!id||!name){say("번호와 이름");return}
   if(DATA.items.some(x=>x.id===id&&x!==editing)){say("같은 번호가 있어요");return}
