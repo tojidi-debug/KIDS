@@ -34,6 +34,9 @@ label.ck{font-size:12px;display:inline-flex;gap:3px;align-items:center}
 .tile .nm{display:block;padding:1px 4px 0;font-size:10.5px;line-height:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tile .bt{display:flex;gap:2px;padding:1px 2px 2px}
 .tile.fav{border-color:#e8c84a;background:#fffbe8}
+.tile .bt button.b1{background:#2f2a26;border-color:#2f2a26;color:#fff}
+.tile .bt button.b2{background:#e3f4ec;border-color:#9fd3bb;color:#0f6b4d}
+.tile .bt button.b3{background:#e6eefc;border-color:#a9c2f2;color:#1f4fb0}
 .tile .fb{position:absolute;right:3px;top:3px;color:#d9a400;font-size:12px;text-shadow:0 0 2px #fff,0 0 2px #fff}
 .tile .bt button{flex:1;padding:0;font-size:9.5px;line-height:14px;min-width:0;border-radius:4px}
 .tile .ic{position:absolute;right:2px;top:2px;display:flex;gap:2px}
@@ -148,7 +151,7 @@ dialog .f{display:grid;grid-template-columns:52px 1fr;gap:4px 6px;align-items:ce
   <div class="pvh">사진 보정 미리보기 (대략)</div><div class="pvrow" id="pv1"></div>
   <div class="pvh">추천 효과</div><div class="pvrow" id="pv2"></div>
   <div id="pvtext" contenteditable="true" spellcheck="false" hidden></div>
-  <div class="row" style="justify-content:flex-end"><span class="sub" id="pvsel" style="flex:1"></span><button id="pv5" disabled title="한 장에 시안 5개를 받아 보는 프롬프트 복사">5시안</button><span id="pvn" class="row" style="gap:2px"></span><input type="text" id="pvname" placeholder="별표 이름" aria-label="별표 이름"><button id="pvstar" disabled title="이 프롬프트를 별표로 저장">★ 저장</button><button id="pvcopy" class="p" disabled>복사</button><button id="pvgpt" disabled>ChatGPT</button><button id="pvgem" disabled>Gemini</button><button id="pvclose">닫기</button></div>
+  <div class="row" style="justify-content:flex-end"><span class="sub" id="pvsel" style="flex:1"></span><button id="pv5" disabled title="한 장에 시안 5개를 받아 보는 프롬프트 복사">5시안</button><span id="pvn" class="row" style="gap:2px"></span><input type="text" id="pvname" placeholder="별표 이름" aria-label="별표 이름"><button id="pvstar" disabled title="이 프롬프트를 별표로 저장">★ 저장</button><button id="pvcopy" class="p" disabled>복사</button><button id="pvgpt" disabled style="background:#e3f4ec;border-color:#9fd3bb;color:#0f6b4d">ChatGPT</button><button id="pvgem" disabled style="background:#e6eefc;border-color:#a9c2f2;color:#1f4fb0">Gemini</button><button id="pvclose">닫기</button></div>
 </dialog>
 <dialog id="setd">
   <div class="f">
@@ -289,7 +292,7 @@ function renderGrid(){applyGrid();const favs=(!S.admin&&!S.filter&&!S.key)?FAV.m
       const fb=document.createElement("span");fb.className="fb";fb.textContent="★";th.appendChild(fb);
       const nm=document.createElement("span");nm.className="nm";nm.textContent=f.name;nm.title=f.name;
       const bt=document.createElement("div");bt.className="bt";const use=async w=>{const ok=await copy(f.text);if(w==="chatgpt")window.open("https://chatgpt.com/?q="+encodeURIComponent(f.text),"_blank","noopener");if(w==="gemini")window.open("https://gemini.google.com/app","_blank","noopener");say(ok?"★ "+f.name+" 복사됨":"복사 실패")};
-      const mk=(l,fn,ti,cl)=>{const b=document.createElement("button");b.textContent=l;b.title=ti;b.onclick=fn;if(cl)b.className=cl;bt.appendChild(b)};
+      const mk=(l,fn,ti,cl)=>{const b=document.createElement("button");b.textContent=l;b.title=ti;b.onclick=fn;b.className=cl||{"복사":"b1","GPT":"b2","Gem":"b3"}[l]||"";bt.appendChild(b)};
       th.onclick=()=>use("chatgpt");mk("복사",()=>use(""),"프롬프트 복사");mk("GPT",()=>use("chatgpt"),"복사하고 ChatGPT 열기");mk("Gem",()=>use("gemini"),"복사하고 Gemini 열기");mk("×",()=>{FAV=FAV.filter(x=>x!==f);favSave()},"별표 지우기","st");
       t.append(th,nm,bt);box.appendChild(t);continue}
     const t=document.createElement("div");t.className="tile";t.dataset.id=it.id;
@@ -307,7 +310,7 @@ function renderGrid(){applyGrid();const favs=(!S.admin&&!S.filter&&!S.key)?FAV.m
       ic.append(e,x);th.appendChild(ic)}
     const nm=document.createElement("span");nm.className="nm";nm.textContent=it.name;nm.title=it.name;
     const bt=document.createElement("div");bt.className="bt";
-    const mk=(label,fn,title)=>{const b=document.createElement("button");b.textContent=label;b.title=title;b.onclick=fn;bt.appendChild(b)};
+    const mk=(label,fn,title)=>{const b=document.createElement("button");b.textContent=label;b.title=title;b.onclick=fn;b.className={"복사":"b1","GPT":"b2","Gem":"b3"}[label]||"";bt.appendChild(b)};
     if(it.group==="C"){const tg=()=>{S.C=S.C.includes(it.id)?S.C.filter(x=>x!==it.id):[...S.C,it.id];save();mark();decoChanged();$("deco").open=true};th.onclick=tg;mk("꾸미기",tg,"결과 그림 위에 얹기")}
     else{th.onclick=()=>act(it,"");th.title="프롬프트 복사";mk("복사",()=>act(it,""),"프롬프트 복사");mk("GPT",()=>act(it,"chatgpt"),"복사하고 ChatGPT 열기");mk("Gem",()=>act(it,"gemini"),"복사하고 Gemini 열기");mk("★",()=>favAdd(it.name,promptOf(it),it.id),"별표로 저장");bt.lastChild.className="st"}
     t.append(th,nm,bt);box.appendChild(t)}
