@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Gowun+Dodum&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--w:1280px;--pad:max(10px,calc((100% - var(--w))/2));--bg:#fffdfa;--card:#fff;--ink:#111;--sub:#8a7f76;--line:#dbe7e4;--acc:#ee7f88;--acc2:#1f9e8f;--sel:#eefaf7}
+:root{color-scheme:light;--w:1440px;--pad:max(10px,calc((100% - var(--w))/2));--bg:#fffdfa;--card:#fff;--ink:#111;--sub:#8a7f76;--line:#dbe7e4;--acc:#ee7f88;--acc2:#1f9e8f;--sel:#eefaf7}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 body{margin:0;min-height:100vh;background:radial-gradient(60vw 50vh at 8% 0%,rgba(150,226,214,.38),transparent 70%),radial-gradient(55vw 45vh at 100% 12%,rgba(170,214,244,.30),transparent 70%),radial-gradient(60vw 50vh at 0% 100%,rgba(255,186,180,.34),transparent 70%),radial-gradient(50vw 45vh at 100% 100%,rgba(255,224,170,.26),transparent 70%),#fbfefd;background-attachment:fixed;color:var(--ink);font:13px/1.4 "Noto Sans KR",system-ui,sans-serif}
@@ -31,7 +31,7 @@ label.ck{font-size:12px;display:inline-flex;gap:3px;align-items:center}
 .tile:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(80,150,140,.2)}
 @media (prefers-reduced-motion:reduce){.tile{transition:none}.tile:hover{transform:none}}
 .tile.on{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc) inset}
-.tile .th{display:block;height:clamp(118px,calc((100vh - 170px)/var(--rows,4) - 62px),190px);background-size:cover;background-position:center;position:relative;cursor:pointer}
+.tile .th{display:block;height:clamp(118px,calc((100vh - 200px)/var(--rows,4) - 62px),190px);background-size:cover;background-position:center;position:relative;cursor:pointer}
 .tile .id{position:absolute;left:3px;top:3px;background:rgba(255,255,255,.9);color:#3a312b;border-radius:4px;font-size:10px;padding:0 4px;font-weight:700}
 .tile .wip{position:absolute;right:3px;top:3px;background:rgba(58,49,43,.55);color:#fff;border-radius:4px;font-size:9px;padding:0 3px}
 .tile .nm{display:block;padding:5px 7px 1px;font-size:12px;line-height:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -106,6 +106,35 @@ dialog .f{display:grid;grid-template-columns:52px 1fr;gap:4px 6px;align-items:ce
 #favlist .none{font-size:11px;color:var(--sub);padding:4px}
 .tile .bt button.st{flex:0 0 15px;color:#b8860b}
 #pvname{width:110px}
+/* layout: tabs on top, attach bar, favourites panel on the left, thumbnails on the right */
+.top{padding-top:9px;padding-bottom:9px;gap:6px;box-shadow:0 1px 0 rgba(120,190,180,.18),0 6px 18px -12px rgba(60,140,130,.35)}
+.top b{font-size:17px}
+#filters button{border-radius:999px;padding:4px 12px;font-size:12.5px;border-color:transparent;background:transparent}
+#filters button:hover{background:rgba(31,158,143,.08)}
+#filters button[aria-pressed=true]{background:linear-gradient(135deg,#27b3a2,#1f9e8f);color:#fff;box-shadow:0 2px 8px rgba(31,158,143,.35)}
+.tray{padding:12px var(--pad);gap:10px;background:linear-gradient(90deg,rgba(214,244,238,.75),rgba(255,255,255,.55) 45%,rgba(255,232,226,.7));border-bottom:1px solid rgba(120,190,180,.22)}
+#pdrop{flex:1 1 320px;min-height:46px;padding:8px 18px;border-radius:14px;border:1.5px dashed #1f9e8f;background:rgba(255,255,255,.9);gap:10px;box-shadow:0 2px 10px rgba(31,158,143,.12);transition:background .15s,box-shadow .15s}
+#pdrop::before{width:22px;height:22px}
+#pdrop b{font-size:14.5px;font-weight:700;color:#0f6b60}
+#pdrop i{font-style:normal;font-size:12px;color:#5c8f88;font-weight:400}
+#pdrop:hover{background:#fff;box-shadow:0 4px 14px rgba(31,158,143,.22)}
+#pdrop:focus-visible{outline:2px solid #1f9e8f;outline-offset:2px}
+button.pvb{padding:9px 20px;border-radius:12px;font-size:13.5px;font-weight:700;color:#fff;border:0;background:linear-gradient(135deg,#2bb7a6,#1f8fa0);box-shadow:0 3px 10px rgba(31,143,160,.3)}
+button.pvb:hover{filter:brightness(1.05)}
+.main{display:grid;grid-template-columns:clamp(190px,15%,250px) minmax(0,1fr);gap:16px;padding:12px var(--pad) 0;align-items:start}
+.main .keys{padding:0 30px 0 0}.main .keys #kmore{right:0;top:0}
+.main .grid{padding:10px 0 14px}
+#side{position:sticky;top:60px;border:1px solid rgba(120,190,180,.3);border-radius:14px;background:rgba(255,255,255,.88);box-shadow:0 2px 12px rgba(80,150,140,.12);overflow:hidden}
+#side .sh{display:flex;align-items:center;gap:6px;padding:9px 12px;font-size:13px;font-weight:700;color:#0f5d54;background:linear-gradient(135deg,rgba(214,244,238,.95),rgba(255,236,230,.9));border-bottom:1px solid rgba(120,190,180,.25)}
+#side .star{color:#e0a800;font-size:14px}
+#favlist{position:static;width:auto;max-height:calc(100vh - 130px);overflow:auto;border:0;border-radius:0;box-shadow:none;background:none;padding:6px}
+#favlist .fr{padding:2px 0;border-radius:8px}
+#favlist .fr:hover{background:var(--sel)}
+#favlist .fn{font-size:12.5px;padding:5px 6px;border-radius:6px}
+#favlist .fs{font-size:10.5px;line-height:18px;border-radius:6px}
+#favlist .none{font-size:12px;padding:10px 8px;line-height:1.5}
+@media (max-width:760px){.main{grid-template-columns:1fr}#side{position:static}#favlist{max-height:140px}}
+@media (prefers-reduced-motion:reduce){#pdrop{transition:none}}
 </style>
 </head>
 <body>
@@ -123,15 +152,23 @@ dialog .f{display:grid;grid-template-columns:52px 1fr;gap:4px 6px;align-items:ce
   <span id="msg"></span>
 </div>
 <div class="tray">
-  <span id="pdrop" tabindex="0" role="button">사진 넣기 (끌어 놓기 · 눌러서 고르기, 최대 10장)</span>
+  <span id="pdrop" tabindex="0" role="button"><b>사진 넣기</b><i>여기에 끌어 놓거나 눌러서 고르기 · 최대 10장</i></span>
   <input type="file" id="pfile" accept="image/*" multiple hidden>
   <div id="photos"></div>
-  <button id="pv">미리보기</button>
+  <button id="pv" class="pvb">미리보기</button>
   <span class="sub" id="pinfo"></span>
 </div>
-<div class="keys" id="keys"></div>
-<div class="grid" id="grid"></div>
-<div class="pager" id="pager"></div>
+<div class="main">
+  <aside id="side" aria-label="즐겨찾기">
+    <div class="sh"><span class="star">★</span>즐겨찾기</div>
+    <div id="favlist"></div>
+  </aside>
+  <section class="content">
+    <div class="keys" id="keys"></div>
+    <div class="grid" id="grid"></div>
+    <div class="pager" id="pager"></div>
+  </section>
+</div>
 
 <details id="deco">
   <summary>결과 꾸미기 <span class="sub" id="decosel"></span></summary>
@@ -154,8 +191,7 @@ dialog .f{display:grid;grid-template-columns:52px 1fr;gap:4px 6px;align-items:ce
   </div>
 </details>
 
-<button id="favbtn" title="자주 쓰는 프롬프트" aria-label="자주 쓰는 프롬프트">★</button>
-<div id="favlist" hidden></div>
+<button id="favbtn" hidden>★</button>
 <dialog id="pvd">
   <div id="pvbig"></div>
   <div class="pvh" id="pvh1">사진 보정 미리보기 (대략)</div><div class="pvrow" id="pv1"></div>
@@ -269,7 +305,7 @@ const pvTxt=()=>$("pvtext").innerText.trim();
 const FKEY="pstyle.fav";let FAV=[];try{FAV=JSON.parse(localStorage.getItem(FKEY)||"[]")}catch(e){}
 function favSave(){try{localStorage.setItem(FKEY,JSON.stringify(FAV))}catch(e){say("별표 저장 실패")}renderFav();renderGrid()}
 function favAdd(name,text,id){name=(name||"").trim()||id||"별표";FAV=FAV.filter(f=>f.name!==name);FAV.unshift({name,text,id,at:Date.now()});favSave();say("★ "+name+" 저장")}
-function renderFav(){const box=$("favlist");box.textContent="";if(!FAV.length){const d=document.createElement("div");d.className="none";d.textContent="별표 없음";box.appendChild(d);favFoot(box);return}
+function renderFav(){const box=$("favlist");box.textContent="";if(!FAV.length){const d=document.createElement("div");d.className="none";d.textContent="썸네일의 ★를 누르면 여기에 모입니다";box.appendChild(d);favFoot(box);return}
   FAV.forEach((f,i)=>{const r=document.createElement("div");r.className="fr";const use=async w=>{const ok=await copy(f.text);f.at=Date.now();FAV.splice(i,1);FAV.unshift(f);
       if(w==="chatgpt")window.open("https://chatgpt.com/?q="+encodeURIComponent(f.text),"_blank","noopener");if(w==="gemini")window.open("https://gemini.google.com/app","_blank","noopener");favSave();say(ok?"★ "+f.name+" 복사됨":"복사 실패")};
     const n=document.createElement("button");n.className="fn";n.textContent=f.name;n.title="복사하고 ChatGPT 열기";n.onclick=()=>use("chatgpt");
@@ -284,7 +320,7 @@ function favFoot(box){const r=document.createElement("div");r.className="fr";r.s
   im.onclick=()=>{const f=document.createElement("input");f.type="file";f.accept=".json,application/json";f.onchange=async()=>{try{const arr=JSON.parse(await f.files[0].text());if(!Array.isArray(arr))throw 0;
       for(const x of arr.reverse()){if(x&&typeof x.name==="string"&&typeof x.text==="string"){FAV=FAV.filter(q=>q.name!==x.name);FAV.unshift({name:x.name,text:x.text,id:typeof x.id==="string"?x.id:"",at:Date.now()})}}favSave();say("별표 불러옴")}catch(e){say("별표 파일이 아니에요")}};f.click()};
   r.append(ex,im);box.appendChild(r)}
-$("favbtn").onclick=()=>{const b=$("favlist");b.hidden=!b.hidden;if(!b.hidden)renderFav()};
+renderFav();
 $("pvstar").onclick=()=>pvPick&&favAdd($("pvname").value,pvTxt(),pvPick.id);
 /* 5시안: 그림 1장에 시안 5칸을 받아 보고, 번호를 골라 최종본을 요청하는 프롬프트 */
 $("pv5").onclick=async()=>{if(!pvPick)return;const v=DATA.variants||[];const key=($("pvtext").querySelector(".key")||{}).textContent||pvPick.prompt||"";
