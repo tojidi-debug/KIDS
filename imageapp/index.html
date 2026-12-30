@@ -81,6 +81,15 @@ dialog .f{display:grid;grid-template-columns:52px 1fr;gap:4px 6px;align-items:ce
 #pvtext{font-size:10.5px;line-height:1.45;border:1px solid var(--line);border-radius:6px;background:var(--bg);padding:5px 7px;max-height:150px;overflow:auto;white-space:pre-wrap;margin-bottom:6px;outline:none}
 #pvtext:focus{border-color:var(--acc)}
 #pvtext .key{color:#1f5fd0;font-weight:700}
+#favbtn{position:fixed;right:10px;bottom:10px;width:34px;height:34px;border-radius:17px;font-size:16px;padding:0;z-index:8;background:#fff8d6;border-color:#e8c84a;color:#b8860b;box-shadow:0 1px 4px rgba(0,0,0,.15)}
+#favlist{position:fixed;right:10px;bottom:50px;width:230px;max-height:60vh;overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:4px;z-index:8;box-shadow:0 2px 10px rgba(0,0,0,.15)}
+#favlist .fr{display:flex;gap:2px;align-items:center;padding:1px 0}
+#favlist .fn{flex:1;text-align:left;border:0;background:none;padding:2px 4px;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#favlist .fn:hover{background:var(--sel)}
+#favlist .fs{padding:0 4px;font-size:10px;line-height:15px}
+#favlist .none{font-size:11px;color:var(--sub);padding:4px}
+.tile .bt button.st{flex:0 0 15px;color:#b8860b}
+#pvname{width:110px}
 </style>
 </head>
 <body>
@@ -127,11 +136,13 @@ dialog .f{display:grid;grid-template-columns:52px 1fr;gap:4px 6px;align-items:ce
   </div>
 </details>
 
+<button id="favbtn" title="자주 쓰는 프롬프트" aria-label="자주 쓰는 프롬프트">★</button>
+<div id="favlist" hidden></div>
 <dialog id="pvd">
   <div class="pvh">사진 보정 미리보기 (대략)</div><div class="pvrow" id="pv1"></div>
   <div class="pvh">추천 효과</div><div class="pvrow" id="pv2"></div>
   <div id="pvtext" contenteditable="true" spellcheck="false" hidden></div>
-  <div class="row" style="justify-content:flex-end"><span class="sub" id="pvsel" style="flex:1"></span><button id="pvcopy" class="p" disabled>복사</button><button id="pvgpt" disabled>ChatGPT</button><button id="pvgem" disabled>Gemini</button><button id="pvclose">닫기</button></div>
+  <div class="row" style="justify-content:flex-end"><span class="sub" id="pvsel" style="flex:1"></span><input type="text" id="pvname" placeholder="별표 이름" aria-label="별표 이름"><button id="pvstar" disabled title="이 프롬프트를 별표로 저장">★ 저장</button><button id="pvcopy" class="p" disabled>복사</button><button id="pvgpt" disabled>ChatGPT</button><button id="pvgem" disabled>Gemini</button><button id="pvclose">닫기</button></div>
 </dialog>
 <dialog id="dlg">
   <div class="f">
@@ -201,10 +212,10 @@ async function copyPhoto(p){try{const bm=await createImageBitmap(p.f);const cv=d
     const blob=await new Promise(r=>cv.toBlob(r,"image/png"));await navigator.clipboard.write([new ClipboardItem({"image/png":blob})]);say("사진 복사됨")}catch(e){say("사진 복사 안 됨 · 파일을 직접 끌어 놓으세요")}}
 /* ---------- 미리보기 창: 내 사진에 보정 효과를 대략 입혀 보기 + 추천 효과 5개 ---------- */
 let pvPick=null;
-function pvChoose(it,el){pvPick=it;document.querySelectorAll(".pvc").forEach(x=>x.classList.toggle("on",x===el));$("pvsel").textContent=it.id+" "+it.name;for(const b of ["pvcopy","pvgpt","pvgem"])$(b).disabled=false;
+function pvChoose(it,el){pvPick=it;document.querySelectorAll(".pvc").forEach(x=>x.classList.toggle("on",x===el));$("pvsel").textContent=it.id+" "+it.name;for(const b of ["pvcopy","pvgpt","pvgem","pvstar"])$(b).disabled=false;$("pvname").value=it.name;
   const box=$("pvtext"),[a,k,z]=promptParts(it);box.textContent="";box.append(document.createTextNode(a));const sp=document.createElement("span");sp.className="key";sp.textContent=k;box.append(sp,document.createTextNode(z));box.hidden=false;box.scrollTop=Math.max(0,sp.offsetTop-box.offsetTop-30)}
 function pvCard(it,draw){const b=document.createElement("button");b.className="pvc";draw(b);const n=document.createElement("span");n.textContent=it.id+" "+it.name;b.appendChild(n);b.onclick=()=>pvChoose(it,b);return b}
-async function openPreview(){if(!photos.length)return;pvPick=null;$("pvsel").textContent="";$("pvtext").hidden=true;for(const b of ["pvcopy","pvgpt","pvgem"])$(b).disabled=true;
+async function openPreview(){if(!photos.length)return;pvPick=null;$("pvsel").textContent="";$("pvtext").hidden=true;for(const b of ["pvcopy","pvgpt","pvgem","pvstar"])$(b).disabled=true;
   const bm=await createImageBitmap(photos[0].f),W=224,H=140,s=Math.max(W/bm.width,H/bm.height),w=bm.width*s,h=bm.height*s;
   const r1=$("pv1"),r2=$("pv2");r1.textContent="";r2.textContent="";
   const fx=DATA.items.filter(x=>x.filter).sort((a,b)=>(S.use[b.id]||0)-(S.use[a.id]||0)).slice(0,5);
@@ -215,6 +226,20 @@ async function openPreview(){if(!photos.length)return;pvPick=null;$("pvsel").tex
   $("pvd").showModal()}
 $("pv").onclick=openPreview;$("pvclose").onclick=()=>$("pvd").close();
 const pvTxt=()=>$("pvtext").innerText.trim();
+/* ---------- 별표: 자주 쓰는 프롬프트를 이름 붙여 이 브라우저에 저장 ---------- */
+const FKEY="pstyle.fav";let FAV=[];try{FAV=JSON.parse(localStorage.getItem(FKEY)||"[]")}catch(e){}
+function favSave(){try{localStorage.setItem(FKEY,JSON.stringify(FAV))}catch(e){say("별표 저장 실패")}renderFav()}
+function favAdd(name,text,id){name=(name||"").trim()||id||"별표";FAV=FAV.filter(f=>f.name!==name);FAV.unshift({name,text,id,at:Date.now()});favSave();say("★ "+name+" 저장")}
+function renderFav(){const box=$("favlist");box.textContent="";if(!FAV.length){const d=document.createElement("div");d.className="none";d.textContent="별표 없음";box.appendChild(d);return}
+  FAV.forEach((f,i)=>{const r=document.createElement("div");r.className="fr";const use=async w=>{const ok=await copy(f.text);f.at=Date.now();FAV.splice(i,1);FAV.unshift(f);
+      if(w==="chatgpt")window.open("https://chatgpt.com/?q="+encodeURIComponent(f.text),"_blank","noopener");if(w==="gemini")window.open("https://gemini.google.com/app","_blank","noopener");favSave();say(ok?"★ "+f.name+" 복사됨":"복사 실패")};
+    const n=document.createElement("button");n.className="fn";n.textContent=f.name;n.title="복사";n.onclick=()=>use("");
+    const g=document.createElement("button");g.className="fs";g.textContent="GPT";g.title="복사하고 ChatGPT 열기";g.onclick=()=>use("chatgpt");
+    const m=document.createElement("button");m.className="fs";m.textContent="Gem";m.title="복사하고 Gemini 열기";m.onclick=()=>use("gemini");
+    const x=document.createElement("button");x.className="fs";x.textContent="×";x.title="별표 지우기";x.onclick=()=>{FAV.splice(i,1);favSave()};
+    r.append(n,g,m,x);box.appendChild(r)})}
+$("favbtn").onclick=()=>{const b=$("favlist");b.hidden=!b.hidden;if(!b.hidden)renderFav()};
+$("pvstar").onclick=()=>pvPick&&favAdd($("pvname").value,pvTxt(),pvPick.id);
 $("pvcopy").onclick=()=>pvPick&&act(pvPick,"",pvTxt());$("pvgpt").onclick=()=>pvPick&&act(pvPick,"chatgpt",pvTxt());$("pvgem").onclick=()=>pvPick&&act(pvPick,"gemini",pvTxt());
 const pd=$("pdrop");pd.onclick=()=>$("pfile").click();pd.onkeydown=e=>{if(e.key==="Enter"||e.key===" ")$("pfile").click()};
 $("pfile").onchange=e=>{addPhotos(e.target.files);e.target.value=""};
@@ -241,7 +266,7 @@ function renderGrid(){const all=list(),pages=Math.max(1,Math.ceil(all.length/per
     const bt=document.createElement("div");bt.className="bt";
     const mk=(label,fn,title)=>{const b=document.createElement("button");b.textContent=label;b.title=title;b.onclick=fn;bt.appendChild(b)};
     if(it.group==="C"){const tg=()=>{S.C=S.C.includes(it.id)?S.C.filter(x=>x!==it.id):[...S.C,it.id];save();mark();decoChanged();$("deco").open=true};th.onclick=tg;mk("꾸미기",tg,"결과 그림 위에 얹기")}
-    else{th.onclick=()=>act(it,"");th.title="프롬프트 복사";mk("복사",()=>act(it,""),"프롬프트 복사");mk("ChatGPT",()=>act(it,"chatgpt"),"복사하고 ChatGPT 열기");mk("Gemini",()=>act(it,"gemini"),"복사하고 Gemini 열기")}
+    else{th.onclick=()=>act(it,"");th.title="프롬프트 복사";mk("복사",()=>act(it,""),"프롬프트 복사");mk("ChatGPT",()=>act(it,"chatgpt"),"복사하고 ChatGPT 열기");mk("Gemini",()=>act(it,"gemini"),"복사하고 Gemini 열기");mk("★",()=>favAdd(it.name,promptOf(it),it.id),"별표로 저장");bt.lastChild.className="st"}
     t.append(th,nm,bt);box.appendChild(t)}
   const pg=$("pager");pg.textContent="";
   if(pages>1){for(let i=0;i<pages;i++){const b=document.createElement("button");b.textContent=i+1;b.setAttribute("aria-pressed",i===S.page);b.onclick=()=>{S.page=i;save();renderGrid()};pg.appendChild(b)}}
