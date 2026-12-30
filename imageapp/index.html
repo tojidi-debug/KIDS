@@ -107,7 +107,7 @@ dialog .f{display:grid;grid-template-columns:52px 1fr;gap:4px 6px;align-items:ce
   <label class="ck"><input type="checkbox" id="face">사람</label>
   <label class="ck"><input type="checkbox" id="multi">여러 장</label>
   <button id="admin" aria-pressed="false">관리</button>
-  <span id="adminbar" class="row" hidden><label class="ck">쪽당<input type="number" id="per" min="7" max="140" step="7" style="width:48px;border:1px solid var(--line);border-radius:5px;background:var(--bg);padding:1px 3px;font-size:12px"></label><button id="add">추가</button><button class="p" id="export">styles.json 저장</button><button id="discard">되돌리기</button></span>
+  <span id="adminbar" class="row" hidden><button id="setbtn">설정</button><button id="add">추가</button><button class="p" id="export">styles.json 저장</button><button id="discard">되돌리기</button></span>
   <span id="msg"></span>
 </div>
 <div class="tray">
@@ -133,6 +133,7 @@ dialog .f{display:grid;grid-template-columns:52px 1fr;gap:4px 6px;align-items:ce
         <label class="ck"><input type="checkbox" id="credit" checked>AI 표시</label>
         <input type="text" id="tool" value="ChatGPT" style="width:90px" aria-label="만든 도구">
         <span class="sp" style="flex:1"></span>
+        <span id="sns" class="row"></span>
         <button id="one" disabled>이 장 저장</button>
         <button class="p" id="zip" disabled>모두 저장</button>
       </div>
@@ -148,6 +149,18 @@ dialog .f{display:grid;grid-template-columns:52px 1fr;gap:4px 6px;align-items:ce
   <div class="pvh">추천 효과</div><div class="pvrow" id="pv2"></div>
   <div id="pvtext" contenteditable="true" spellcheck="false" hidden></div>
   <div class="row" style="justify-content:flex-end"><span class="sub" id="pvsel" style="flex:1"></span><input type="text" id="pvname" placeholder="별표 이름" aria-label="별표 이름"><button id="pvstar" disabled title="이 프롬프트를 별표로 저장">★ 저장</button><button id="pvcopy" class="p" disabled>복사</button><button id="pvgpt" disabled>ChatGPT</button><button id="pvgem" disabled>Gemini</button><button id="pvclose">닫기</button></div>
+</dialog>
+<dialog id="setd">
+  <div class="f">
+    <label for="per">쪽당 개수</label><input type="number" id="per" min="7" max="140" step="7" style="width:70px;border:1px solid var(--line);border-radius:5px;background:var(--bg);padding:2px 6px;font-size:12px">
+    <label for="k_gem">Gemini 키</label><input type="password" id="k_gem" autocomplete="off" placeholder="이 브라우저에만 저장">
+    <label for="k_model">모델</label><input type="text" id="k_model" placeholder="이미지 모델 이름">
+    <label for="l_yt">유튜브</label><input type="text" id="l_yt" placeholder="https://">
+    <label for="l_ig">인스타</label><input type="text" id="l_ig" placeholder="https://">
+    <label for="l_x">X</label><input type="text" id="l_x" placeholder="https://">
+    <label for="l_fb">페이스북</label><input type="text" id="l_fb" placeholder="https://">
+  </div>
+  <div class="row" style="justify-content:flex-end;margin-top:8px"><span class="sub" id="setinfo" style="flex:1"></span><button id="k_clear">키 지우기</button><button id="setclose">닫기</button><button class="p" id="setok">적용</button></div>
 </dialog>
 <dialog id="dlg">
   <div class="f">
@@ -311,8 +324,18 @@ $("e_ok").onclick=()=>{const id=$("e_id").value.trim(),name=$("e_name").value.tr
   if(!editing)DATA.items.push(it);$("dlg").close();setDraft()};
 $("e_del").onclick=()=>{if(editing){DATA.items=DATA.items.filter(x=>x!==editing);$("dlg").close();setDraft()}};
 $("admin").onclick=()=>{S.admin=!S.admin;save();syncAdmin();renderGrid()};
-function syncAdmin(){$("admin").setAttribute("aria-pressed",S.admin);$("adminbar").hidden=!S.admin;$("per").value=per()}
-$("per").onchange=e=>{const n=Math.min(140,Math.max(7,parseInt(e.target.value)||49));DATA.perPage=n;S.page=0;setDraft();syncAdmin()};
+function syncAdmin(){$("admin").setAttribute("aria-pressed",S.admin);$("adminbar").hidden=!S.admin}
+/* 설정: 쪽당 개수와 계정 링크는 styles.json에 들어가 모두에게 적용. Gemini 키와 모델 이름은 이 브라우저에만 저장하고 파일로 내보내지 않는다. */
+const KKEY="pstyle.key",LN=[["yt","유튜브"],["ig","인스타"],["x","X"],["fb","페이스북"]];
+const okUrl=u=>/^https:\/\/[^\s]+$/.test(u||"");
+function getKey(){try{return JSON.parse(localStorage.getItem(KKEY)||"{}")}catch(e){return {}}}
+function renderSns(){const box=$("sns");box.textContent="";const L=DATA.links||{};for(const [k,n] of LN){if(!okUrl(L[k]))continue;const a=document.createElement("a");a.className="btn";a.textContent=n;a.href=L[k];a.target="_blank";a.rel="noopener";a.title=n+" 열기";a.style.textDecoration="none";box.appendChild(a)}}
+$("setbtn").onclick=()=>{$("per").value=per();const k=getKey();$("k_gem").value=k.gem||"";$("k_model").value=k.model||"";const L=DATA.links||{};for(const [x] of LN)$("l_"+x).value=L[x]||"";$("setinfo").textContent=k.gem?"키 저장됨":"";$("setd").showModal()};
+$("setclose").onclick=()=>$("setd").close();
+$("k_clear").onclick=()=>{try{localStorage.removeItem(KKEY)}catch(e){}$("k_gem").value="";$("setinfo").textContent="키 지움"};
+$("setok").onclick=()=>{const L={};for(const [x,n] of LN){const v=$("l_"+x).value.trim();if(v&&!okUrl(v)){$("setinfo").textContent=n+" 주소는 https:// 로 시작";return}if(v)L[x]=v}
+  try{localStorage.setItem(KKEY,JSON.stringify({gem:$("k_gem").value.trim(),model:$("k_model").value.trim()}))}catch(e){}
+  DATA.perPage=Math.min(140,Math.max(7,parseInt($("per").value)||49));DATA.links=L;S.page=0;$("setd").close();setDraft();renderSns();say("설정 적용")};
 $("add").onclick=()=>openEdit(null);
 $("discard").onclick=()=>{try{localStorage.removeItem(DKEY)}catch(e){}location.reload()};
 $("export").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(DATA,null,1)],{type:"application/json"}));a.download="styles.json";document.body.appendChild(a);a.click();a.remove();say("styles.json 저장")};
@@ -450,7 +473,7 @@ $("credit").onchange=e=>{S.credit=e.target.checked;save();renderRes()};
   let d=null;try{d=JSON.parse(localStorage.getItem(DKEY)||"null");if(d)draft=true}catch(e){}
   if(!d){try{d=await (await fetch("styles.json",{cache:"no-store"})).json()}catch(e){say("styles.json을 못 읽었어요")}}
   if(d)DATA=d;S.C=S.C.filter(id=>item(id));
-  syncAdmin();renderFilters();renderKeys();renderGrid();decoChanged();if(draft)say("수정 중인 내용 있음");
+  syncAdmin();renderFilters();renderKeys();renderGrid();decoChanged();renderSns();if(draft)say("수정 중인 내용 있음");
 })();
 </script>
 </body>
