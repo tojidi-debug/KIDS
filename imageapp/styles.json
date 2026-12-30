@@ -1,5 +1,5 @@
 {
- "version": 4,
+ "version": 5,
  "templates": {
   "A": "First study the attached photo carefully: the main subject, its pose and expression, every object, the composition, the camera angle and the direction of the light. Then redraw the whole photo as an illustration in the style described below.\n\nKeep exactly as in the photo: the main subject and what it is doing, the number and placement of people and objects, the composition and framing, the camera angle, and where the light comes from. Do not move, remove or replace anything, and do not invent new objects that change the meaning of the scene.\n\nStyle to apply: {prompt}\n\nApply this style to the entire image evenly, the background included, so that nothing looks pasted on and no part is left looking like the original photo. Colors, line quality and texture should be consistent across the whole picture. Keep shapes clean and readable, with no smearing, no melted details and no distorted hands or faces. {face}{multi}\nDo not add any text, letters, captions, logos, signatures or watermarks, and do not add people who are not in the photo.\n\nOutput: one finished, high-quality {ratio} image.",
   "B": "First study the attached photo carefully: the main subject, the composition, the colors and the direction of the light. Then make a new version of the same picture with the light and atmosphere described below.\n\nKeep exactly as in the photo: the main subject and what it is doing, the number and placement of people and objects, the composition, the framing and the camera angle. Do not move, remove or replace anything.\n\nLight and atmosphere to apply: {prompt}\n\nLet the new light affect everything consistently: highlights, shadows, reflections and the overall color tone should all agree with it, so the result looks like the scene was really captured in that moment. Keep it gentle and softly illustrated rather than harshly photorealistic, with clean details and no smearing. {face}{multi}\nDo not add any text, letters, logos or watermarks, and do not add people who are not in the photo.\n\nOutput: one finished, high-quality {ratio} image.",
@@ -647,7 +647,14 @@
     "핑크",
     "뽀사시"
    ],
-   "added": "2026-12-30"
+   "added": "2026-12-30",
+   "filter": {
+    "css": "brightness(1.1) contrast(.9) saturate(.88)",
+    "tint": [
+     "#ffd9e6",
+     0.16
+    ]
+   }
   },
   {
    "id": "B2",
@@ -659,7 +666,14 @@
    "tags": [
     "따스함"
    ],
-   "added": "2026-12-30"
+   "added": "2026-12-30",
+   "filter": {
+    "css": "brightness(1.06) saturate(1.1) sepia(.15)",
+    "tint": [
+     "#ffe2a8",
+     0.12
+    ]
+   }
   },
   {
    "id": "B3",
@@ -674,7 +688,14 @@
     "석양",
     "하늘"
    ],
-   "added": "2026-12-30"
+   "added": "2026-12-30",
+   "filter": {
+    "css": "sepia(.3) saturate(1.35) hue-rotate(-8deg) brightness(1.04)",
+    "tint": [
+     "#ffb060",
+     0.12
+    ]
+   }
   },
   {
    "id": "B4",
@@ -788,7 +809,14 @@
     "꽃",
     "뽀사시"
    ],
-   "added": "2026-12-30"
+   "added": "2026-12-30",
+   "filter": {
+    "css": "brightness(1.08) contrast(.9) saturate(.9)",
+    "tint": [
+     "#cfe2ff",
+     0.22
+    ]
+   }
   },
   {
    "id": "B12",
@@ -816,7 +844,11 @@
     "흑백",
     "차분함"
    ],
-   "added": "2026-12-30"
+   "added": "2026-12-30",
+   "filter": {
+    "css": "grayscale(1) contrast(1.06)",
+    "tint": null
+   }
   },
   {
    "id": "B14",
@@ -834,7 +866,14 @@
    ],
    "group": "B",
    "thumb": "",
-   "added": "2026-12-30"
+   "added": "2026-12-30",
+   "filter": {
+    "css": "sepia(.4) saturate(1.6) hue-rotate(-14deg) brightness(1.02)",
+    "tint": [
+     "#ff7a3c",
+     0.14
+    ]
+   }
   },
   {
    "id": "C1",
@@ -1236,7 +1275,11 @@
     "선명함",
     "실사풍"
    ],
-   "added": "2026-12-30"
+   "added": "2026-12-30",
+   "filter": {
+    "css": "brightness(1.06) contrast(1.06) saturate(1.28) hue-rotate(-4deg)",
+    "tint": null
+   }
   },
   {
    "id": "F2",
@@ -1254,7 +1297,14 @@
     "파스텔",
     "몽환",
     "실사풍"
-   ]
+   ],
+   "filter": {
+    "css": "brightness(1.14) contrast(.84) saturate(.92) blur(.6px)",
+    "tint": [
+     "#eaf6ff",
+     0.18
+    ]
+   }
   },
   {
    "id": "F3",
