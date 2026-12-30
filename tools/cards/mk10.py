@@ -94,7 +94,7 @@ def card(src,out,tags,title,addr,head,rows,bubble,lab,lab_xy,arr_to,names,tool,s
         md.rounded_rectangle([x0-30,1226,x0+w+30,1290],radius=32,fill=(255,255,255,225)); md.text((x0,1238),tip,font=f,fill=INK); im=Image.alpha_composite(im,M)
     if names: table_text(im,names,y=names_y,**({'col':names_col[0],'sh':names_col[1]} if names_col else {}))
     credit(im,tool,srcs).convert('RGB').save(out,quality=93)
-def cover(src,out,region,title,sub,tool,tagcol,items,place=None):
+def cover(src,out,region,title,sub,tool,tagcol,items,place=None,place_size=92,place_sw=1,place_col=(118,92,78,255)):
     im=base(src); L=Image.new('RGBA',(W,H),(0,0,0,0))
     f=F(28); d=ImageDraw.Draw(L); rw=d.textlength(region,font=f)+36
     L,x=pill(L,(W-rw)/2,66,region,f,tagcol); d=ImageDraw.Draw(L)
@@ -120,7 +120,7 @@ def cover(src,out,region,title,sub,tool,tagcol,items,place=None):
         # big bold place name near the middle of the cover (2026-12-30, 지영 요청)
         # put it where the picture behind is calmest; where it still overlaps the picture, lay a light white veil under it
         from PIL import ImageStat, ImageFilter
-        fp=F(104); pd=ImageDraw.Draw(L); pw=pd.textlength(place,font=fp)
+        fp=F(place_size); pd=ImageDraw.Draw(L); pw=pd.textlength(place,font=fp)
         while pw>W-220 and fp.size>60: fp=F(fp.size-4); pw=pd.textlength(place,font=fp)
         bh=int(fp.size*1.34); px=(W-pw)/2+26; x0=int(px-104); x1=int(px+pw+50)
         g=im.convert('L'); ed=g.filter(ImageFilter.FIND_EDGES); best=None; top=int(y+26); bot=int(H*0.58)
@@ -135,7 +135,7 @@ def cover(src,out,region,title,sub,tool,tagcol,items,place=None):
             L=Image.alpha_composite(L,P.filter(ImageFilter.GaussianBlur(3))); pd=ImageDraw.Draw(L)
         cx=px-46; cy=py+fp.size*0.60
         pd.ellipse([cx-21,cy-30,cx+21,cy+12],fill=CORAL); pd.polygon([(cx-17,cy+2),(cx+17,cy+2),(cx,cy+34)],fill=CORAL); pd.ellipse([cx-8,cy-17,cx+8,cy-1],fill=WHITE)
-        pd.text((px,py),place,font=fp,fill=INK,stroke_width=3,stroke_fill=INK)
+        pd.text((px,py),place,font=fp,fill=place_col,stroke_width=place_sw,stroke_fill=place_col)
         cover.last=(py,alpha,round(busy,1))
     im=Image.alpha_composite(im,glow(L,4,col=(255,250,242)))
     t='옆으로 넘겨 보세요'; fn2=F(34); d=ImageDraw.Draw(im); w=d.textlength(t,font=fn2); x0=W-w-150; y0=1220
