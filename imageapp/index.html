@@ -211,7 +211,8 @@ async function act(it,where,text){const p=text||promptOf(it);const ok=await copy
 function mark(){document.querySelectorAll(".tile").forEach(t=>t.classList.toggle("on",t.dataset.id===S.last||S.C.includes(t.dataset.id)))}
 
 /* ---------- 타일 격자 ---------- */
-function list(){const a=DATA.items.map((x,i)=>[x,i]).filter(([x])=>(!S.filter||x.group===S.filter)&&(!S.key||(x.tags||[]).includes(S.key)));
+const ready=x=>!!x.thumb||x.group==="C";
+function list(){const a=DATA.items.map((x,i)=>[x,i]).filter(([x])=>(S.admin||ready(x))&&(!S.filter||x.group===S.filter)&&(!S.key||(x.tags||[]).includes(S.key)));
   const d=x=>x.added||"";
   const h=x=>x.thumb?2:(x.group==="C"?1:0);
   if(S.sort==="new")a.sort((p,q)=>h(q[0])-h(p[0])||d(q[0]).localeCompare(d(p[0]))||q[1]-p[1]);
@@ -219,7 +220,7 @@ function list(){const a=DATA.items.map((x,i)=>[x,i]).filter(([x])=>(!S.filter||x
   else a.sort((p,q)=>(S.use[q[0].id]||0)-(S.use[p[0].id]||0)||p[1]-q[1]);
   return a.map(x=>x[0])}
 function renderKeys(){const box=$("keys");box.textContent="";const mo=document.createElement("button");mo.id="kmore";mo.textContent=box.classList.contains("open")?"−":"+";mo.title="해시태그 모두 보기";mo.onclick=()=>{box.classList.toggle("open");mo.textContent=box.classList.contains("open")?"−":"+"};box.appendChild(mo);const cnt={};
-  for(const x of DATA.items)if(!S.filter||x.group===S.filter)for(const t of x.tags||[])cnt[t]=(cnt[t]||0)+1;
+  for(const x of DATA.items)if((S.admin||ready(x))&&(!S.filter||x.group===S.filter))for(const t of x.tags||[])cnt[t]=(cnt[t]||0)+1;
   if(S.key&&!cnt[S.key])S.key="";
   const use={},late={};DATA.items.forEach((x,i)=>{for(const t of x.tags||[]){use[t]=(use[t]||0)+(S.use[x.id]||0);const k=(x.added||"")+String(i).padStart(5,"0");if(!late[t]||k>late[t])late[t]=k}});
   for(const [t,n] of Object.entries(cnt).sort((a,b)=>(use[b[0]]||0)-(use[a[0]]||0)||(late[b[0]]||"").localeCompare(late[a[0]]||"")||b[1]-a[1])){const b=document.createElement("button");b.textContent="#"+t;b.title=n+"개";b.setAttribute("aria-pressed",S.key===t);
@@ -336,7 +337,7 @@ $("e_ok").onclick=()=>{const id=$("e_id").value.trim(),name=$("e_name").value.tr
   if(it.group!=="C")it.prompt=$("e_prompt").value.trim();if($("dlg").dataset.thumb)it.thumb=$("dlg").dataset.thumb;
   if(!editing)DATA.items.push(it);$("dlg").close();setDraft()};
 $("e_del").onclick=()=>{if(editing){DATA.items=DATA.items.filter(x=>x!==editing);$("dlg").close();setDraft()}};
-$("admin").onclick=()=>{S.admin=!S.admin;save();syncAdmin();renderGrid()};
+$("admin").onclick=()=>{S.admin=!S.admin;save();syncAdmin();renderKeys();renderGrid()};
 function syncAdmin(){$("admin").setAttribute("aria-pressed",S.admin);$("adminbar").hidden=!S.admin}
 /* 설정: 쪽당 개수와 계정 링크는 styles.json에 들어가 모두에게 적용. Gemini 키와 모델 이름은 이 브라우저에만 저장하고 파일로 내보내지 않는다. */
 const KKEY="pstyle.key",LN=[["yt","유튜브"],["ig","인스타"],["x","X"],["fb","페이스북"]];
