@@ -24,12 +24,11 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var
 .top .sp{flex:1}
 label.ck{font-size:12px;display:inline-flex;gap:3px;align-items:center}
 #msg{font-size:12px;color:var(--acc2);min-width:70px;text-align:right}
-.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;padding:4px 8px;max-width:920px;margin:0 auto}
-@media (max-width:1000px){.grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.grid{display:grid;grid-template-columns:repeat(var(--cols,5),minmax(0,1fr));gap:4px;padding:4px 8px;max-width:1100px;margin:0 auto}
 @media (max-width:640px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .tile{border:1px solid var(--line);border-radius:6px;background:var(--card);overflow:hidden;min-width:0}
 .tile.on{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc) inset}
-.tile .th{display:block;height:clamp(36px,calc((100vh - 150px)/7 - 40px),66px);background-size:cover;background-position:center;position:relative;cursor:pointer}
+.tile .th{display:block;height:clamp(40px,calc((100vh - 150px)/var(--rows,5) - 40px),150px);background-size:cover;background-position:center;position:relative;cursor:pointer}
 .tile .id{position:absolute;left:3px;top:3px;background:rgba(255,255,255,.9);color:#3a312b;border-radius:4px;font-size:10px;padding:0 4px;font-weight:700}
 .tile .wip{position:absolute;right:3px;top:3px;background:rgba(58,49,43,.55);color:#fff;border-radius:4px;font-size:9px;padding:0 3px}
 .tile .nm{display:block;padding:1px 4px 0;font-size:10.5px;line-height:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -67,7 +66,7 @@ dialog .f{display:grid;grid-template-columns:52px 1fr;gap:4px 6px;align-items:ce
 #photos figure{margin:0;position:relative;width:42px;height:42px;border:1px solid var(--line);border-radius:5px;overflow:hidden;cursor:pointer}
 #photos img{width:100%;height:100%;object-fit:cover;display:block}
 #photos .x{position:absolute;right:0;top:0;padding:0 4px;font-size:10px;line-height:14px;border-radius:0 0 0 5px;background:rgba(255,255,255,.9);color:#3a312b;border:0}
-.keys{display:flex;gap:3px;padding:4px 8px 0;flex-wrap:wrap;max-width:920px;margin:0 auto}
+.keys{display:flex;gap:3px;padding:4px 8px 0;flex-wrap:wrap;max-width:1100px;margin:0 auto}
 .keys{max-height:21px;overflow:hidden;position:relative;padding-right:30px}
 .keys.open{max-height:none}
 .keys button{padding:0 6px;font-size:10.5px;line-height:15px;border-radius:9px}
@@ -153,7 +152,8 @@ dialog .f{display:grid;grid-template-columns:52px 1fr;gap:4px 6px;align-items:ce
 </dialog>
 <dialog id="setd">
   <div class="f">
-    <label for="per">쪽당 개수</label><input type="number" id="per" min="7" max="140" step="7" style="width:70px;border:1px solid var(--line);border-radius:5px;background:var(--bg);padding:2px 6px;font-size:12px">
+    <label for="colsN">한 줄 개수</label><input type="number" id="colsN" min="3" max="10" style="width:70px;border:1px solid var(--line);border-radius:5px;background:var(--bg);padding:2px 6px;font-size:12px">
+    <label for="per">쪽당 개수</label><input type="number" id="per" min="3" max="140" step="1" style="width:70px;border:1px solid var(--line);border-radius:5px;background:var(--bg);padding:2px 6px;font-size:12px">
     <label for="k_gem">Gemini 키</label><input type="password" id="k_gem" autocomplete="off" placeholder="이 브라우저에만 저장">
     <label for="k_model">모델</label><input type="text" id="k_model" placeholder="이미지 모델 이름">
     <label for="l_yt">유튜브</label><input type="text" id="l_yt" placeholder="https://">
@@ -181,7 +181,8 @@ dialog .f{display:grid;grid-template-columns:52px 1fr;gap:4px 6px;align-items:ce
 const $=id=>document.getElementById(id);
 const KEY="pstyle.v2",DKEY="pstyle.draft";
 const RATIOS=[["the same aspect ratio as the photo","원본 비율"],["portrait 4:5","4:5"],["portrait 9:16","9:16"],["square 1:1","1:1"],["landscape 16:9","16:9"]];
-const per=()=>Math.max(1,parseInt(DATA.perPage)||49);
+const cols=()=>Math.min(10,Math.max(3,parseInt(DATA.cols)||5));const per=()=>Math.max(1,parseInt(DATA.perPage)||25);
+function applyGrid(){const g=$("grid");g.style.setProperty("--cols",cols());g.style.setProperty("--rows",Math.max(1,Math.ceil(per()/cols())))}
 let DATA={templates:{},groups:{},items:[]},draft=false;
 let S={filter:"",key:"",sort:"new",use:{},page:0,C:[],ratio:"portrait 4:5",strength:"보통",multi:false,face:false,tool:"ChatGPT",credit:true,last:"",admin:false,
   t:{bubble:"여기 좋아요!",label:"포토존",check:"알아두기\n주차 가능\n아침에 한적해요",line:"오늘도 좋은 하루",place:"장소 이름",placeSub:"주소 · 한 줄 소개",cover:"제목",coverSub:"부제",speech:"지각은\n면해야\n하는데…",narr:"오늘도 평범한\n하루일 줄 알았다.",sfx:"멈칫"},
@@ -208,8 +209,9 @@ function mark(){document.querySelectorAll(".tile").forEach(t=>t.classList.toggle
 /* ---------- 타일 격자 ---------- */
 function list(){const a=DATA.items.map((x,i)=>[x,i]).filter(([x])=>(!S.filter||x.group===S.filter)&&(!S.key||(x.tags||[]).includes(S.key)));
   const d=x=>x.added||"";
-  if(S.sort==="new")a.sort((p,q)=>d(q[0]).localeCompare(d(p[0]))||q[1]-p[1]);
-  else if(S.sort==="old")a.sort((p,q)=>d(p[0]).localeCompare(d(q[0]))||p[1]-q[1]);
+  const h=x=>x.thumb?2:(x.group==="C"?1:0);
+  if(S.sort==="new")a.sort((p,q)=>h(q[0])-h(p[0])||d(q[0]).localeCompare(d(p[0]))||q[1]-p[1]);
+  else if(S.sort==="old")a.sort((p,q)=>h(q[0])-h(p[0])||d(p[0]).localeCompare(d(q[0]))||p[1]-q[1]);
   else a.sort((p,q)=>(S.use[q[0].id]||0)-(S.use[p[0].id]||0)||p[1]-q[1]);
   return a.map(x=>x[0])}
 function renderKeys(){const box=$("keys");box.textContent="";const mo=document.createElement("button");mo.id="kmore";mo.textContent=box.classList.contains("open")?"−":"+";mo.title="해시태그 모두 보기";mo.onclick=()=>{box.classList.toggle("open");mo.textContent=box.classList.contains("open")?"−":"+"};box.appendChild(mo);const cnt={};
@@ -278,7 +280,7 @@ $("pfile").onchange=e=>{addPhotos(e.target.files);e.target.value=""};
 function renderFilters(){const f=$("filters");f.textContent="";
   for(const [k,n] of [["","전체"],...Object.entries(DATA.groups)]){const b=document.createElement("button");b.textContent=k?`${k} ${n}`:n;b.setAttribute("aria-pressed",S.filter===k);
     b.onclick=()=>{S.filter=k;S.page=0;save();renderFilters();renderKeys();renderGrid()};f.appendChild(b)}}
-function renderGrid(){const favs=(!S.admin&&!S.filter&&!S.key)?FAV.map(f=>({fav:f})):[];const fid=new Set(favs.map(x=>x.fav.id));const all=favs.concat(list().filter(x=>!fid.has(x.id))),pages=Math.max(1,Math.ceil(all.length/per()));S.page=Math.min(S.page,pages-1);
+function renderGrid(){applyGrid();const favs=(!S.admin&&!S.filter&&!S.key)?FAV.map(f=>({fav:f})):[];const fid=new Set(favs.map(x=>x.fav.id));const all=favs.concat(list().filter(x=>!fid.has(x.id))),pages=Math.max(1,Math.ceil(all.length/per()));S.page=Math.min(S.page,pages-1);
   const box=$("grid");box.textContent="";
   for(const it of all.slice(S.page*per(),S.page*per()+per())){
     if(it.fav){const f=it.fav,src=item(f.id),t=document.createElement("div");t.className="tile fav";
@@ -320,7 +322,7 @@ let editing=null;
 function openEdit(it){editing=it;const g=$("e_group");g.textContent="";for(const k in DATA.groups){const o=document.createElement("option");o.value=k;o.textContent=`${k} ${DATA.groups[k]}`;g.appendChild(o)}
   $("e_id").value=it?it.id:"";g.value=it?it.group:"A";$("e_name").value=it?it.name:"";$("e_prompt").value=it?(it.prompt||""):"";$("e_tags").value=it?(it.tags||[]).join(", "):"";$("e_thumb").value="";$("e_thumbinfo").textContent=it&&it.thumb?"있음":"없음";
   $("e_del").hidden=!it;$("dlg").dataset.thumb="";$("dlg").showModal()}
-$("e_thumb").onchange=e=>{const f=e.target.files[0];if(!f)return;const img=new Image();img.onload=()=>{const W=320,H=180,cv=document.createElement("canvas");cv.width=W;cv.height=H;
+$("e_thumb").onchange=e=>{const f=e.target.files[0];if(!f)return;const img=new Image();img.onload=()=>{const W=432,H=288,cv=document.createElement("canvas");cv.width=W;cv.height=H;
   const s=Math.max(W/img.naturalWidth,H/img.naturalHeight),w=img.naturalWidth*s,h=img.naturalHeight*s;cv.getContext("2d").drawImage(img,(W-w)/2,(H-h)/2,w,h);
   $("dlg").dataset.thumb=cv.toDataURL("image/jpeg",.8);$("e_thumbinfo").textContent="새 그림"};img.src=URL.createObjectURL(f)};
 $("e_cancel").onclick=()=>$("dlg").close();
@@ -337,12 +339,12 @@ const KKEY="pstyle.key",LN=[["yt","유튜브"],["ig","인스타"],["x","X"],["fb
 const okUrl=u=>/^https:\/\/[^\s]+$/.test(u||"");
 function getKey(){try{return JSON.parse(localStorage.getItem(KKEY)||"{}")}catch(e){return {}}}
 function renderSns(){const box=$("sns");box.textContent="";const L=DATA.links||{};for(const [k,n] of LN){if(!okUrl(L[k]))continue;const a=document.createElement("a");a.className="btn";a.textContent=n;a.href=L[k];a.target="_blank";a.rel="noopener";a.title=n+" 열기";a.style.textDecoration="none";box.appendChild(a)}}
-$("setbtn").onclick=()=>{$("per").value=per();const k=getKey();$("k_gem").value=k.gem||"";$("k_model").value=k.model||"";const L=DATA.links||{};for(const [x] of LN)$("l_"+x).value=L[x]||"";$("setinfo").textContent=k.gem?"키 저장됨":"";$("setd").showModal()};
+$("setbtn").onclick=()=>{$("per").value=per();$("colsN").value=cols();const k=getKey();$("k_gem").value=k.gem||"";$("k_model").value=k.model||"";const L=DATA.links||{};for(const [x] of LN)$("l_"+x).value=L[x]||"";$("setinfo").textContent=k.gem?"키 저장됨":"";$("setd").showModal()};
 $("setclose").onclick=()=>$("setd").close();
 $("k_clear").onclick=()=>{try{localStorage.removeItem(KKEY)}catch(e){}$("k_gem").value="";$("setinfo").textContent="키 지움"};
 $("setok").onclick=()=>{const L={};for(const [x,n] of LN){const v=$("l_"+x).value.trim();if(v&&!okUrl(v)){$("setinfo").textContent=n+" 주소는 https:// 로 시작";return}if(v)L[x]=v}
   try{localStorage.setItem(KKEY,JSON.stringify({gem:$("k_gem").value.trim(),model:$("k_model").value.trim()}))}catch(e){}
-  DATA.perPage=Math.min(140,Math.max(7,parseInt($("per").value)||49));DATA.links=L;S.page=0;$("setd").close();setDraft();renderSns();say("설정 적용")};
+  DATA.cols=Math.min(10,Math.max(3,parseInt($("colsN").value)||5));DATA.perPage=Math.min(140,Math.max(3,parseInt($("per").value)||25));DATA.links=L;S.page=0;$("setd").close();setDraft();renderSns();say("설정 적용")};
 $("add").onclick=()=>openEdit(null);
 $("discard").onclick=()=>{try{localStorage.removeItem(DKEY)}catch(e){}location.reload()};
 $("export").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(DATA,null,1)],{type:"application/json"}));a.download="styles.json";document.body.appendChild(a);a.click();a.remove();say("styles.json 저장")};

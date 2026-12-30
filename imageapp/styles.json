@@ -243,7 +243,7 @@
    "id": "A16",
    "group": "A",
    "name": "스프링 노트 낙서",
-   "thumb": "",
+   "thumb": "thumbs/A16.jpg",
    "prompt": "cute watercolor and pencil doodle drawn on a cream spiral notebook page, soft pastel colors, small stars, hearts and arrows scattered around.",
    "swatch": "#fbf3e3,#f6c9cf",
    "tags": [
@@ -293,7 +293,7 @@
    "id": "A19",
    "group": "A",
    "name": "흑백 펜 드로잉",
-   "thumb": "",
+   "thumb": "thumbs/A19.jpg",
    "prompt": "black and white ink pen drawing, fine hatching, no color at all, clean white paper.",
    "swatch": "#f4f4f4,#8a8a8a",
    "tags": [
@@ -1336,5 +1336,7 @@
   "warmer colors and warmer light",
   "mixed with soft colored-pencil texture",
   "dreamy, with softly glowing light"
- ]
+ ],
+ "cols": 5,
+ "perPage": 25
 }
