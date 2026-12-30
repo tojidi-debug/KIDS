@@ -6,12 +6,12 @@
 <title>프롬프트 스타일</title>
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Gowun+Dodum&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--bg:#fffdfa;--card:#fff;--ink:#3a312b;--sub:#8a7f76;--line:#e6dfd6;--acc:#e8787f;--acc2:#6fae9a;--sel:#fff1ee}
+:root{color-scheme:light;--bg:#fffdfa;--card:#fff;--ink:#111;--sub:#8a7f76;--line:#e6dfd6;--acc:#e8787f;--acc2:#6fae9a;--sel:#fff1ee}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--ink);font:13px/1.4 "Gowun Dodum",system-ui,sans-serif}
+body{margin:0;background:var(--bg);color:var(--ink);font:13px/1.4 "Noto Sans KR",system-ui,sans-serif}
 button,input,select,textarea{font:inherit;color:inherit}
 button,.btn{border:1px solid var(--line);background:var(--card);border-radius:5px;padding:2px 8px;cursor:pointer;font-size:12px;color:var(--ink)}
 button.p{background:var(--acc);border-color:var(--acc);color:#fff}
@@ -418,9 +418,10 @@ function paint(c,img,W,H,hit,sch){
   for(const id of S.C){const k=KIND(id);c.save();const r=DRAW[k](c,W,H,u,S.pos[k]);c.restore();if(hit)hit.push([k,r])}
   if(S.credit){const t=`AI 이미지 · ${S.tool||"AI"}로 제작`;c.save();c.font=`${22*u}px "Noto Sans KR",${BODY}`;c.textAlign="center";c.textBaseline="alphabetic";
     c.fillStyle="rgba(255,255,255,.55)";c.fillText(t,W/2+1*u,H-17*u);c.fillStyle="rgba(74,56,44,.62)";c.fillText(t,W/2,H-18*u);c.restore()}}
-const thumbCache={};
+const thumbCache={};const BACK=new Image();BACK.onload=()=>{for(const k in thumbCache)delete thumbCache[k];if(typeof renderGrid==="function"&&DATA.items.length)renderGrid()};BACK.src="thumbs/A1.jpg";
 function cThumb(kind){if(thumbCache[kind])return thumbCache[kind];const cv=document.createElement("canvas");cv.width=368;cv.height=232;const c=cv.getContext("2d");
-  const g=c.createLinearGradient(0,0,368,232);if(kind==="wsparks"||kind==="hring"||kind==="line"){g.addColorStop(0,"#c79a7a");g.addColorStop(1,"#8f6f5c")}else{g.addColorStop(0,"#cfe6ef");g.addColorStop(1,"#f7dfc9")}c.fillStyle=g;c.fillRect(0,0,368,232);
+  const dark=kind==="wsparks"||kind==="hring"||kind==="line";if(BACK.complete&&BACK.naturalWidth){const s2=Math.max(368/BACK.naturalWidth,232/BACK.naturalHeight),w=BACK.naturalWidth*s2,h=BACK.naturalHeight*s2;c.drawImage(BACK,(368-w)/2,(232-h)/2,w,h);c.fillStyle=dark?"rgba(70,45,30,.45)":"rgba(255,255,255,.18)";c.fillRect(0,0,368,232)}else{
+  const g=c.createLinearGradient(0,0,368,232);if(kind==="wsparks"||kind==="hring"||kind==="line"){g.addColorStop(0,"#c79a7a");g.addColorStop(1,"#8f6f5c")}else{g.addColorStop(0,"#cfe6ef");g.addColorStop(1,"#f7dfc9")}c.fillStyle=g;c.fillRect(0,0,368,232)}
   const keep=S.C,kc=S.credit;const p={stars:[.5,.5],bubble:[.5,.42],label:[.36,.4],check:[.5,.5],line:[.5,.5],place:[.5,.5],cover:[.5,.42],speech:[.5,.45],narr:[.5,.5],sfx:[.5,.5],wsparks:[.5,.5],hring:[.5,.5]}[kind];
   useScheme(0);c.save();c.scale(.5,.5);DRAW[kind](c,736,464,736/1080*1.45,p);c.restore();return thumbCache[kind]=cv.toDataURL("image/jpeg",.8)}
 /* ---------- 결과 ---------- */
