@@ -94,7 +94,7 @@ def card(src,out,tags,title,addr,head,rows,bubble,lab,lab_xy,arr_to,names,tool,s
         md.rounded_rectangle([x0-30,1226,x0+w+30,1290],radius=32,fill=(255,255,255,225)); md.text((x0,1238),tip,font=f,fill=INK); im=Image.alpha_composite(im,M)
     if names: table_text(im,names,y=names_y,**({'col':names_col[0],'sh':names_col[1]} if names_col else {}))
     credit(im,tool,srcs).convert('RGB').save(out,quality=93)
-def cover(src,out,region,title,sub,tool,tagcol,items,place=None,place_size=92,place_sw=1,place_col=(118,92,78,255)):
+def cover(src,out,region,title,sub,tool,tagcol,items,place=None,place_size=92,place_sw=1,place_col=(196,112,104,255)):
     im=base(src); L=Image.new('RGBA',(W,H),(0,0,0,0))
     f=F(28); d=ImageDraw.Draw(L); rw=d.textlength(region,font=f)+36
     L,x=pill(L,(W-rw)/2,66,region,f,tagcol); d=ImageDraw.Draw(L)
