@@ -1,5 +1,5 @@
 {
- "version": 5,
+ "version": 6,
  "templates": {
   "A": "First study the attached photo carefully: the main subject, its pose and expression, every object, the composition, the camera angle and the direction of the light. Then redraw the whole photo as an illustration in the style described below.\n\nKeep exactly as in the photo: the main subject and what it is doing, the number and placement of people and objects, the composition and framing, the camera angle, and where the light comes from. Do not move, remove or replace anything, and do not invent new objects that change the meaning of the scene.\n\nStyle to apply: {prompt}\n\nApply this style to the entire image evenly, the background included, so that nothing looks pasted on and no part is left looking like the original photo. Colors, line quality and texture should be consistent across the whole picture. Keep shapes clean and readable, with no smearing, no melted details and no distorted hands or faces. {face}{multi}\nDo not add any text, letters, captions, logos, signatures or watermarks, and do not add people who are not in the photo.\n\nOutput: one finished, high-quality {ratio} image.",
   "B": "First study the attached photo carefully: the main subject, the composition, the colors and the direction of the light. Then make a new version of the same picture with the light and atmosphere described below.\n\nKeep exactly as in the photo: the main subject and what it is doing, the number and placement of people and objects, the composition, the framing and the camera angle. Do not move, remove or replace anything.\n\nLight and atmosphere to apply: {prompt}\n\nLet the new light affect everything consistently: highlights, shadows, reflections and the overall color tone should all agree with it, so the result looks like the scene was really captured in that moment. Keep it gentle and softly illustrated rather than harshly photorealistic, with clean details and no smearing. {face}{multi}\nDo not add any text, letters, logos or watermarks, and do not add people who are not in the photo.\n\nOutput: one finished, high-quality {ratio} image.",
@@ -1324,5 +1324,17 @@
    "thumb": "",
    "added": "2026-12-30"
   }
+ ],
+ "strength": {
+  "약": "Apply the effect lightly, so the original photo is still clearly felt. ",
+  "보통": "",
+  "강": "Apply the effect strongly and boldly, as far as it goes without changing the composition. "
+ },
+ "variants": [
+  "balanced, the standard version of the style",
+  "lighter, clearer and more transparent",
+  "warmer colors and warmer light",
+  "mixed with soft colored-pencil texture",
+  "dreamy, with softly glowing light"
  ]
 }
