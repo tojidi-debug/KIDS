@@ -31,7 +31,7 @@ label.ck{font-size:12px;display:inline-flex;gap:3px;align-items:center}
 .tile:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(80,150,140,.2)}
 @media (prefers-reduced-motion:reduce){.tile{transition:none}.tile:hover{transform:none}}
 .tile.on{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc) inset}
-.tile .th{display:block;height:clamp(60px,calc((100vh - 170px)/var(--rows,4) - 62px),190px);background-size:cover;background-position:center;position:relative;cursor:pointer}
+.tile .th{display:block;height:clamp(118px,calc((100vh - 170px)/var(--rows,4) - 62px),190px);background-size:cover;background-position:center;position:relative;cursor:pointer}
 .tile .id{position:absolute;left:3px;top:3px;background:rgba(255,255,255,.9);color:#3a312b;border-radius:4px;font-size:10px;padding:0 4px;font-weight:700}
 .tile .wip{position:absolute;right:3px;top:3px;background:rgba(58,49,43,.55);color:#fff;border-radius:4px;font-size:9px;padding:0 3px}
 .tile .nm{display:block;padding:5px 7px 1px;font-size:12px;line-height:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -193,6 +193,7 @@ dialog .f{display:grid;grid-template-columns:52px 1fr;gap:4px 6px;align-items:ce
 "use strict";
 const $=id=>document.getElementById(id);
 const KEY="pstyle.v2",DKEY="pstyle.draft";
+const TU=t=>/^thumbs\//.test(t)?t+"?v="+(DATA.version||0):t;
 const RATIOS=[["the same aspect ratio as the photo","원본 비율"],["portrait 4:5","4:5"],["portrait 9:16","9:16"],["square 1:1","1:1"],["landscape 16:9","16:9"]];
 const cols=()=>Math.min(10,Math.max(3,parseInt(DATA.cols)||5));const per=()=>Math.max(1,parseInt(DATA.perPage)||20);
 function applyGrid(){const g=$("grid");g.style.setProperty("--cols",cols());g.style.setProperty("--rows",Math.max(1,Math.ceil(per()/cols())))}
@@ -247,7 +248,7 @@ async function copyPhoto(p){try{const bm=await createImageBitmap(p.f);const cv=d
     const blob=await new Promise(r=>cv.toBlob(r,"image/png"));await navigator.clipboard.write([new ClipboardItem({"image/png":blob})]);say("사진 복사됨")}catch(e){say("사진 복사 안 됨 · 파일을 직접 끌어 놓으세요")}}
 /* ---------- 미리보기 창: 내 사진에 보정 효과를 대략 입혀 보기 + 추천 효과 5개 ---------- */
 let pvPick=null;
-function pvChoose(it,el){pvPick=it;document.querySelectorAll(".pvc").forEach(x=>x.classList.toggle("on",x===el));$("pvsel").textContent=it.id+" "+it.name;{const big=$("pvbig");big.hidden=!it.thumb;if(it.thumb)big.style.backgroundImage=`url("${it.thumb}")`}for(const b of ["pvcopy","pvgpt","pvgem","pvstar","pv5"])$(b).disabled=false;$("pvname").value=it.name;
+function pvChoose(it,el){pvPick=it;document.querySelectorAll(".pvc").forEach(x=>x.classList.toggle("on",x===el));$("pvsel").textContent=it.id+" "+it.name;{const big=$("pvbig");big.hidden=!it.thumb;if(it.thumb)big.style.backgroundImage=`url("${TU(it.thumb)}")`}for(const b of ["pvcopy","pvgpt","pvgem","pvstar","pv5"])$(b).disabled=false;$("pvname").value=it.name;
   const box=$("pvtext"),[a,k,z]=promptParts(it);box.textContent="";box.append(document.createTextNode(a));const sp=document.createElement("span");sp.className="key";sp.textContent=k;box.append(sp,document.createTextNode(z));box.hidden=false;box.scrollTop=Math.max(0,sp.offsetTop-box.offsetTop-30)}
 function pvCard(it,draw){const b=document.createElement("button");b.className="pvc";draw(b);const n=document.createElement("span");n.textContent=it.id+" "+it.name;b.appendChild(n);b.onclick=()=>pvChoose(it,b);return b}
 async function openPreview(sel){pvPick=null;$("pvsel").textContent="";$("pvtext").hidden=true;for(const b of ["pvcopy","pvgpt","pvgem","pvstar","pv5"])$(b).disabled=true;$("pvn").textContent="";
@@ -259,8 +260,8 @@ async function openPreview(sel){pvPick=null;$("pvsel").textContent="";$("pvtext"
     if(it.filter.tint){c.globalAlpha=it.filter.tint[1];c.fillStyle=it.filter.tint[0];c.fillRect(0,0,W,H);c.globalAlpha=1}b.appendChild(cv)}));
   const isSel=sel&&sel.id;const share=x=>isSel?(x.tags||[]).filter(t=>(sel.tags||[]).includes(t)).length:0;
   let rec=DATA.items.filter(x=>x.group!=="C"&&ready(x)&&!fx.includes(x)&&x!==sel).map((x,i)=>[x,i]).sort((p,q)=>share(q[0])-share(p[0])||(S.use[q[0].id]||0)-(S.use[p[0].id]||0)||p[1]-q[1]).slice(0,isSel?4:5).map(x=>x[0]);if(isSel)rec=[sel].concat(rec);
-  const big=$("pvbig");big.hidden=!(isSel&&sel.thumb);if(isSel&&sel.thumb)big.style.backgroundImage=`url("${sel.thumb}")`;
-  for(const it of rec)r2.appendChild(pvCard(it,b=>{const d=document.createElement("div");d.className="sw";if(it.thumb)d.style.backgroundImage=`url("${it.thumb}")`;else{const [a,c2]=(it.swatch||"#eee,#ddd").split(",");d.style.background=`linear-gradient(135deg,${a},${c2})`}b.appendChild(d)}));
+  const big=$("pvbig");big.hidden=!(isSel&&sel.thumb);if(isSel&&sel.thumb)big.style.backgroundImage=`url("${TU(sel.thumb)}")`;
+  for(const it of rec)r2.appendChild(pvCard(it,b=>{const d=document.createElement("div");d.className="sw";if(it.thumb)d.style.backgroundImage=`url("${TU(it.thumb)}")`;else{const [a,c2]=(it.swatch||"#eee,#ddd").split(",");d.style.background=`linear-gradient(135deg,${a},${c2})`}b.appendChild(d)}));
   $("pvd").showModal();if(isSel){const el=r2.querySelector(".pvc");if(el)pvChoose(sel,el)}}
 $("pv").onclick=()=>openPreview();$("pvclose").onclick=()=>$("pvd").close();
 const pvTxt=()=>$("pvtext").innerText.trim();
@@ -302,7 +303,7 @@ function renderGrid(){applyGrid();const favs=(!S.admin&&!S.filter&&!S.key)?FAV.m
   for(const it of all.slice(S.page*per(),S.page*per()+per())){
     if(it.fav){const f=it.fav,src=item(f.id),t=document.createElement("div");t.className="tile fav";
       const th=document.createElement("span");th.className="th";th.title="복사하고 ChatGPT 열기";
-      if(src&&src.thumb)th.style.backgroundImage=`url("${src.thumb}")`;else if(src&&src.group==="C")th.style.backgroundImage=`url("${cThumb(src.draw)}")`;else{const [a,b]=((src&&src.swatch)||"#fff3c4,#ffe08a").split(",");th.style.background=`linear-gradient(135deg,${a},${b})`}
+      if(src&&src.thumb)th.style.backgroundImage=`url("${TU(src.thumb)}")`;else if(src&&src.group==="C")th.style.backgroundImage=`url("${cThumb(src.draw)}")`;else{const [a,b]=((src&&src.swatch)||"#fff3c4,#ffe08a").split(",");th.style.background=`linear-gradient(135deg,${a},${b})`}
       const fb=document.createElement("span");fb.className="fb";fb.textContent="★";th.appendChild(fb);
       const nm=document.createElement("span");nm.className="nm";nm.textContent=f.name;nm.title=f.name;
       const bt=document.createElement("div");bt.className="bt";const use=async w=>{const ok=await copy(f.text);if(w==="chatgpt")window.open("https://chatgpt.com/?q="+encodeURIComponent(f.text),"_blank","noopener");if(w==="gemini")window.open("https://gemini.google.com/app","_blank","noopener");say(ok?"★ "+f.name+" 복사됨":"복사 실패")};
@@ -311,7 +312,7 @@ function renderGrid(){applyGrid();const favs=(!S.admin&&!S.filter&&!S.key)?FAV.m
       t.append(th,nm,bt);box.appendChild(t);continue}
     const t=document.createElement("div");t.className="tile";t.dataset.id=it.id;
     const th=document.createElement("span");th.className="th";let ready=true;
-    if(it.thumb){th.style.backgroundImage=`url("${it.thumb}")`;if(it.group==="D"||it.id==="A24")th.style.backgroundPosition="center top"}
+    if(it.thumb){th.style.backgroundImage=`url("${TU(it.thumb)}")`;if(it.group==="D"||it.id==="A24")th.style.backgroundPosition="center top"}
     else if(it.group==="C")th.style.backgroundImage=`url("${cThumb(it.draw)}")`;
     else{const [a,b]=(it.swatch||"#eee,#ddd").split(",");th.style.background=`linear-gradient(135deg,${a},${b})`;ready=false}
     const id=document.createElement("span");id.className="id";id.textContent=it.id;th.appendChild(id);
@@ -499,7 +500,9 @@ $("tool").oninput=e=>{S.tool=e.target.value;save();drawStage()};$("tool").onchan
 $("credit").onchange=e=>{S.credit=e.target.checked;save();renderRes()};
 (async()=>{
   let d=null;try{d=JSON.parse(localStorage.getItem(DKEY)||"null");if(d)draft=true}catch(e){}
-  if(!d){try{d=await (await fetch("styles.json",{cache:"no-store"})).json()}catch(e){say("styles.json을 못 읽었어요")}}
+  let pub=null;try{pub=await (await fetch("styles.json",{cache:"no-store"})).json()}catch(e){if(!d)say("styles.json을 못 읽었어요")}
+  if(pub&&d&&(pub.version||0)>(d.version||0)){if(d.links)pub.links=d.links;d=pub;draft=false;try{localStorage.removeItem(DKEY)}catch(e){}}
+  if(!d)d=pub;
   if(d)DATA=d;S.C=S.C.filter(id=>item(id));
   syncAdmin();renderFilters();renderKeys();renderGrid();decoChanged();renderSns();if(draft)say("수정 중인 내용 있음");
 })();
