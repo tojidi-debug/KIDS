@@ -67,10 +67,12 @@ dialog{border:1px solid var(--line);border-radius:8px;background:var(--card);col
 dialog::backdrop{background:rgba(0,0,0,.35)}
 dialog .f{display:grid;grid-template-columns:52px 1fr;gap:4px 6px;align-items:center;font-size:12px}
 .tray{display:flex;gap:5px;align-items:center;padding:5px var(--pad);border-bottom:1px solid rgba(120,190,180,.2);flex-wrap:wrap;background:rgba(255,255,255,.4)}
-#pdrop{border:1px dashed var(--line);border-radius:6px;padding:4px 10px;color:var(--sub);font-size:12px;cursor:pointer;white-space:nowrap}
-#pdrop.on{border-color:var(--acc);color:var(--acc)}
+#pdrop{border:1.5px dashed #1f9e8f;border-radius:8px;padding:6px 14px;color:#0f6b60;font-size:13px;font-weight:500;cursor:pointer;white-space:nowrap;background:#e9f8f5;display:inline-flex;align-items:center;gap:6px}
+#pdrop::before{content:"";width:16px;height:16px;background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230f6b60' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3'/%3E%3Cpath d='M12 15V4'/%3E%3Cpath d='M7.5 8.5 12 4l4.5 4.5'/%3E%3C/svg%3E")}
+#pdrop:hover{background:#d9f3ee}
+#pdrop.on{border-color:var(--acc);color:var(--acc);background:#fff1f2}
 #photos{display:flex;gap:4px;flex-wrap:wrap}
-#photos figure{margin:0;position:relative;width:42px;height:42px;border:1px solid var(--line);border-radius:5px;overflow:hidden;cursor:pointer}
+#photos figure{margin:0;position:relative;width:48px;height:48px;border:1px solid var(--line);border-radius:5px;overflow:hidden;cursor:pointer}
 #photos img{width:100%;height:100%;object-fit:cover;display:block}
 #photos .x{position:absolute;right:0;top:0;padding:0 4px;font-size:10px;line-height:14px;border-radius:0 0 0 5px;background:rgba(255,255,255,.9);color:#3a312b;border:0}
 .keys{display:flex;gap:3px;padding:4px var(--pad) 0;flex-wrap:wrap}
@@ -119,7 +121,7 @@ dialog .f{display:grid;grid-template-columns:52px 1fr;gap:4px 6px;align-items:ce
   <span id="msg"></span>
 </div>
 <div class="tray">
-  <span id="pdrop" tabindex="0">사진 놓기 · 고르기 (최대 10장)</span>
+  <span id="pdrop" tabindex="0" role="button">사진 넣기 (끌어 놓기 · 눌러서 고르기, 최대 10장)</span>
   <input type="file" id="pfile" accept="image/*" multiple hidden>
   <div id="photos"></div>
   <button id="pv">미리보기</button>

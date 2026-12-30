@@ -583,7 +583,7 @@
    "id": "A36",
    "group": "A",
    "name": "요리 일러스트 + 꽃 낙서",
-   "thumb": "",
+   "thumb": "thumbs/A36.jpg",
    "swatch": "#fff3e6,#f2776b",
    "added": "2026-12-30",
    "prompt": "top-down food illustration of the dishes in the photo, appetizing gouache-like painting with glossy sauce and clear details, the pans and plates decorated with small folk-style flower and heart patterns, on a cream background scattered with cheerful hand-drawn flowers, leaves, hearts and stars in pink, orange, blue and green.",
@@ -679,7 +679,7 @@
    "id": "B3",
    "group": "B",
    "name": "노을 금빛",
-   "thumb": "",
+   "thumb": "thumbs/B3.jpg",
    "prompt": "Use golden hour light, warm rim light on edges, soft orange and pink sky.",
    "swatch": "#ffcf9a,#f59a8a",
    "tags": [
@@ -714,7 +714,7 @@
    "id": "B5",
    "group": "B",
    "name": "비 오는 날",
-   "thumb": "",
+   "thumb": "thumbs/B5.jpg",
    "prompt": "Add light rain, small clear raindrops, wet reflections, calm grey-blue tone.",
    "swatch": "#b9c7d6,#8fa3b8",
    "tags": [
@@ -728,7 +728,7 @@
    "id": "B6",
    "group": "B",
    "name": "눈 오는 날",
-   "thumb": "",
+   "thumb": "thumbs/B6.jpg",
    "prompt": "Add soft snowfall with large flakes, warm lamp light, quiet mood.",
    "swatch": "#eef3f8,#f6d9a6",
    "tags": [
@@ -742,7 +742,7 @@
    "id": "B7",
    "group": "B",
    "name": "벚꽃 날림",
-   "thumb": "",
+   "thumb": "thumbs/B7.jpg",
    "prompt": "Add a few cherry petals drifting, pale pink tone, bright spring daylight.",
    "swatch": "#ffe0e6,#fff6ef",
    "tags": [
@@ -757,7 +757,7 @@
    "id": "B8",
    "group": "B",
    "name": "반딧불이",
-   "thumb": "",
+   "thumb": "thumbs/B8.jpg",
    "prompt": "Add small warm firefly lights, dark blue-green evening, gentle back light.",
    "swatch": "#1f4a4a,#e8e38a",
    "tags": [
@@ -799,7 +799,7 @@
    "id": "B11",
    "group": "B",
    "name": "푸른 빛망울 몽환",
-   "thumb": "",
+   "thumb": "thumbs/B11.jpg",
    "prompt": "Use a soft pale blue and lavender tone with large blurry round light circles and tiny floating sparkles, dreamy and airy.",
    "swatch": "#cfe0f5,#e6dcf5",
    "tags": [
