@@ -22,7 +22,7 @@
    "id": "A1",
    "group": "A",
    "name": "파스텔 수채 동화",
-   "thumb": "",
+   "thumb": "thumbs/A1.jpg",
    "prompt": "soft pastel watercolor and colored pencil texture, clean and simple, bright daytime, cozy modern Korean picture book look, few elements, calm empty space.",
    "swatch": "#f7d9c9,#cfe6ef",
    "tags": [
@@ -36,7 +36,7 @@
    "id": "A2",
    "group": "A",
    "name": "맑은 수채 + 가는 선",
-   "thumb": "",
+   "thumb": "thumbs/A2.jpg",
    "prompt": "clear transparent watercolor with thin warm brown outlines, visible paper grain, clean edges with no bleeding, tiny sparkles on water and light.",
    "swatch": "#bfe3ee,#fdf3df",
    "tags": [
@@ -108,7 +108,7 @@
    "id": "A7",
    "group": "A",
    "name": "양모 펠트 미니어처",
-   "thumb": "",
+   "thumb": "thumbs/A7.jpg",
    "prompt": "the main subject becomes a tiny needle-felted wool figure with fuzzy fiber texture, placed in a real-looking sunlit room, shallow depth of field.",
    "swatch": "#f0d3a3,#e9e2d4",
    "tags": [
@@ -164,7 +164,7 @@
    "id": "A11",
    "group": "A",
    "name": "애니 배경화",
-   "thumb": "",
+   "thumb": "thumbs/A11.jpg",
    "prompt": "hand-painted anime background art, rich detailed scenery, crisp sunlight and leaf shadows, big white clouds, vivid but natural greens and blues.",
    "swatch": "#7fb6e6,#7cc08a",
    "tags": [
@@ -199,7 +199,7 @@
    "id": "A13",
    "group": "A",
    "name": "펜 선 + 분홍 포인트",
-   "thumb": "",
+   "thumb": "thumbs/A13.jpg",
    "prompt": "hand-drawn black ink pen line drawing with simple hatching on cream paper, only one accent color, a soft dusty pink.",
    "swatch": "#f6efe6,#f1b9c0",
    "tags": [
@@ -229,7 +229,7 @@
    "id": "A15",
    "group": "A",
    "name": "귀여운 플랫 벡터",
-   "thumb": "",
+   "thumb": "thumbs/A15.jpg",
    "prompt": "cute flat vector illustration, simple rounded shapes, thick dark outline, soft mint background blob, a few small leaf doodles.",
    "swatch": "#d6ecdf,#f3d08a",
    "tags": [
@@ -333,7 +333,7 @@
    "id": "A22",
    "group": "A",
    "name": "만화풍 (굵은 선)",
-   "thumb": "",
+   "thumb": "thumbs/A22.jpg",
    "swatch": "#ffd98a,#f08a5d",
    "prompt": "bold cartoon illustration with thick dark outlines, flat cel colors, simple glossy highlights, slightly exaggerated appetizing shapes, clean white or warm plain background.",
    "tags": [
