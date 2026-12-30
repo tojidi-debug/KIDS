@@ -24,17 +24,19 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var
 .top .sp{flex:1}
 label.ck{font-size:12px;display:inline-flex;gap:3px;align-items:center}
 #msg{font-size:12px;color:var(--acc2);min-width:70px;text-align:right}
-.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;padding:5px 8px;max-width:1080px;margin:0 auto}
+.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;padding:4px 8px;max-width:920px;margin:0 auto}
 @media (max-width:1000px){.grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
 @media (max-width:640px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .tile{border:1px solid var(--line);border-radius:6px;background:var(--card);overflow:hidden;min-width:0}
 .tile.on{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc) inset}
-.tile .th{display:block;height:clamp(40px,calc((100vh - 150px)/7 - 44px),84px);background-size:cover;background-position:center;position:relative;cursor:pointer}
+.tile .th{display:block;height:clamp(36px,calc((100vh - 150px)/7 - 40px),66px);background-size:cover;background-position:center;position:relative;cursor:pointer}
 .tile .id{position:absolute;left:3px;top:3px;background:rgba(255,255,255,.9);color:#3a312b;border-radius:4px;font-size:10px;padding:0 4px;font-weight:700}
 .tile .wip{position:absolute;right:3px;top:3px;background:rgba(58,49,43,.55);color:#fff;border-radius:4px;font-size:9px;padding:0 3px}
-.tile .nm{display:block;padding:2px 5px 0;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.tile .bt{display:flex;gap:2px;padding:2px 3px 3px}
-.tile .bt button{flex:1;padding:0;font-size:10px;line-height:15px;min-width:0;border-radius:4px}
+.tile .nm{display:block;padding:1px 4px 0;font-size:10.5px;line-height:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tile .bt{display:flex;gap:2px;padding:1px 2px 2px}
+.tile.fav{border-color:#e8c84a;background:#fffbe8}
+.tile .fb{position:absolute;right:3px;top:3px;color:#d9a400;font-size:12px;text-shadow:0 0 2px #fff,0 0 2px #fff}
+.tile .bt button{flex:1;padding:0;font-size:9.5px;line-height:14px;min-width:0;border-radius:4px}
 .tile .ic{position:absolute;right:2px;top:2px;display:flex;gap:2px}
 .tile .ic button{padding:0;width:17px;height:17px;line-height:15px;font-size:11px;border-radius:4px;background:rgba(255,255,255,.92);color:#3a312b;border:1px solid rgba(58,49,43,.25)}
 .tile .ic button.arm{background:var(--acc);color:#fff;border-color:var(--acc)}
@@ -65,8 +67,11 @@ dialog .f{display:grid;grid-template-columns:52px 1fr;gap:4px 6px;align-items:ce
 #photos figure{margin:0;position:relative;width:42px;height:42px;border:1px solid var(--line);border-radius:5px;overflow:hidden;cursor:pointer}
 #photos img{width:100%;height:100%;object-fit:cover;display:block}
 #photos .x{position:absolute;right:0;top:0;padding:0 4px;font-size:10px;line-height:14px;border-radius:0 0 0 5px;background:rgba(255,255,255,.9);color:#3a312b;border:0}
-.keys{display:flex;gap:3px;padding:4px 8px 0;flex-wrap:wrap;max-width:1080px;margin:0 auto}
-.keys button{padding:0 7px;font-size:11px;border-radius:10px}
+.keys{display:flex;gap:3px;padding:4px 8px 0;flex-wrap:wrap;max-width:920px;margin:0 auto}
+.keys{max-height:21px;overflow:hidden;position:relative;padding-right:30px}
+.keys.open{max-height:none}
+.keys button{padding:0 6px;font-size:10.5px;line-height:15px;border-radius:9px}
+.keys #kmore{position:absolute;right:8px;top:4px;background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .vars{display:flex;gap:4px;margin-top:4px}
 .vars button{padding:0;border:1px solid var(--line);border-radius:5px;overflow:hidden;width:64px;background:var(--card);font-size:10px;line-height:14px}
 .vars button[aria-pressed=true]{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc);background:var(--card);color:var(--ink)}
@@ -81,10 +86,10 @@ dialog .f{display:grid;grid-template-columns:52px 1fr;gap:4px 6px;align-items:ce
 #pvtext{font-size:10.5px;line-height:1.45;border:1px solid var(--line);border-radius:6px;background:var(--bg);padding:5px 7px;max-height:150px;overflow:auto;white-space:pre-wrap;margin-bottom:6px;outline:none}
 #pvtext:focus{border-color:var(--acc)}
 #pvtext .key{color:#1f5fd0;font-weight:700}
-#favbtn{position:fixed;right:10px;bottom:10px;width:34px;height:34px;border-radius:17px;font-size:16px;padding:0;z-index:8;background:#fff8d6;border-color:#e8c84a;color:#b8860b;box-shadow:0 1px 4px rgba(0,0,0,.15)}
-#favlist{position:fixed;right:10px;bottom:50px;width:230px;max-height:60vh;overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:4px;z-index:8;box-shadow:0 2px 10px rgba(0,0,0,.15)}
+#favbtn{position:fixed;right:8px;bottom:8px;width:26px;height:26px;border-radius:13px;font-size:13px;padding:0;z-index:8;background:#fff8d6;border-color:#e8c84a;color:#b8860b;box-shadow:0 1px 4px rgba(0,0,0,.15)}
+#favlist{position:fixed;right:8px;bottom:40px;width:200px;max-height:60vh;overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:4px;z-index:8;box-shadow:0 2px 10px rgba(0,0,0,.15)}
 #favlist .fr{display:flex;gap:2px;align-items:center;padding:1px 0}
-#favlist .fn{flex:1;text-align:left;border:0;background:none;padding:2px 4px;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#favlist .fn{flex:1;text-align:left;border:0;background:none;padding:1px 4px;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #favlist .fn:hover{background:var(--sel)}
 #favlist .fs{padding:0 4px;font-size:10px;line-height:15px}
 #favlist .none{font-size:11px;color:var(--sub);padding:4px}
@@ -193,7 +198,7 @@ function list(){const a=DATA.items.map((x,i)=>[x,i]).filter(([x])=>(!S.filter||x
   else if(S.sort==="old")a.sort((p,q)=>d(p[0]).localeCompare(d(q[0]))||p[1]-q[1]);
   else a.sort((p,q)=>(S.use[q[0].id]||0)-(S.use[p[0].id]||0)||p[1]-q[1]);
   return a.map(x=>x[0])}
-function renderKeys(){const box=$("keys");box.textContent="";const cnt={};
+function renderKeys(){const box=$("keys");box.textContent="";const mo=document.createElement("button");mo.id="kmore";mo.textContent=box.classList.contains("open")?"−":"+";mo.title="해시태그 모두 보기";mo.onclick=()=>{box.classList.toggle("open");mo.textContent=box.classList.contains("open")?"−":"+"};box.appendChild(mo);const cnt={};
   for(const x of DATA.items)if(!S.filter||x.group===S.filter)for(const t of x.tags||[])cnt[t]=(cnt[t]||0)+1;
   if(S.key&&!cnt[S.key])S.key="";
   const use={},late={};DATA.items.forEach((x,i)=>{for(const t of x.tags||[]){use[t]=(use[t]||0)+(S.use[x.id]||0);const k=(x.added||"")+String(i).padStart(5,"0");if(!late[t]||k>late[t])late[t]=k}});
@@ -228,16 +233,23 @@ $("pv").onclick=openPreview;$("pvclose").onclick=()=>$("pvd").close();
 const pvTxt=()=>$("pvtext").innerText.trim();
 /* ---------- 별표: 자주 쓰는 프롬프트를 이름 붙여 이 브라우저에 저장 ---------- */
 const FKEY="pstyle.fav";let FAV=[];try{FAV=JSON.parse(localStorage.getItem(FKEY)||"[]")}catch(e){}
-function favSave(){try{localStorage.setItem(FKEY,JSON.stringify(FAV))}catch(e){say("별표 저장 실패")}renderFav()}
+function favSave(){try{localStorage.setItem(FKEY,JSON.stringify(FAV))}catch(e){say("별표 저장 실패")}renderFav();renderGrid()}
 function favAdd(name,text,id){name=(name||"").trim()||id||"별표";FAV=FAV.filter(f=>f.name!==name);FAV.unshift({name,text,id,at:Date.now()});favSave();say("★ "+name+" 저장")}
-function renderFav(){const box=$("favlist");box.textContent="";if(!FAV.length){const d=document.createElement("div");d.className="none";d.textContent="별표 없음";box.appendChild(d);return}
+function renderFav(){const box=$("favlist");box.textContent="";if(!FAV.length){const d=document.createElement("div");d.className="none";d.textContent="별표 없음";box.appendChild(d);favFoot(box);return}
   FAV.forEach((f,i)=>{const r=document.createElement("div");r.className="fr";const use=async w=>{const ok=await copy(f.text);f.at=Date.now();FAV.splice(i,1);FAV.unshift(f);
       if(w==="chatgpt")window.open("https://chatgpt.com/?q="+encodeURIComponent(f.text),"_blank","noopener");if(w==="gemini")window.open("https://gemini.google.com/app","_blank","noopener");favSave();say(ok?"★ "+f.name+" 복사됨":"복사 실패")};
-    const n=document.createElement("button");n.className="fn";n.textContent=f.name;n.title="복사";n.onclick=()=>use("");
+    const n=document.createElement("button");n.className="fn";n.textContent=f.name;n.title="복사하고 ChatGPT 열기";n.onclick=()=>use("chatgpt");
     const g=document.createElement("button");g.className="fs";g.textContent="GPT";g.title="복사하고 ChatGPT 열기";g.onclick=()=>use("chatgpt");
     const m=document.createElement("button");m.className="fs";m.textContent="Gem";m.title="복사하고 Gemini 열기";m.onclick=()=>use("gemini");
     const x=document.createElement("button");x.className="fs";x.textContent="×";x.title="별표 지우기";x.onclick=()=>{FAV.splice(i,1);favSave()};
-    r.append(n,g,m,x);box.appendChild(r)})}
+    r.append(n,g,m,x);box.appendChild(r)});favFoot(box)}
+function favFoot(box){const r=document.createElement("div");r.className="fr";r.style.justifyContent="flex-end";
+  const ex=document.createElement("button");ex.className="fs";ex.textContent="저장";ex.title="별표를 파일로 저장";ex.disabled=!FAV.length;
+  ex.onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(FAV,null,1)],{type:"application/json"}));a.download="별표.json";document.body.appendChild(a);a.click();a.remove()};
+  const im=document.createElement("button");im.className="fs";im.textContent="열기";im.title="별표 파일 불러오기";
+  im.onclick=()=>{const f=document.createElement("input");f.type="file";f.accept=".json,application/json";f.onchange=async()=>{try{const arr=JSON.parse(await f.files[0].text());if(!Array.isArray(arr))throw 0;
+      for(const x of arr.reverse()){if(x&&typeof x.name==="string"&&typeof x.text==="string"){FAV=FAV.filter(q=>q.name!==x.name);FAV.unshift({name:x.name,text:x.text,id:typeof x.id==="string"?x.id:"",at:Date.now()})}}favSave();say("별표 불러옴")}catch(e){say("별표 파일이 아니에요")}};f.click()};
+  r.append(ex,im);box.appendChild(r)}
 $("favbtn").onclick=()=>{const b=$("favlist");b.hidden=!b.hidden;if(!b.hidden)renderFav()};
 $("pvstar").onclick=()=>pvPick&&favAdd($("pvname").value,pvTxt(),pvPick.id);
 $("pvcopy").onclick=()=>pvPick&&act(pvPick,"",pvTxt());$("pvgpt").onclick=()=>pvPick&&act(pvPick,"chatgpt",pvTxt());$("pvgem").onclick=()=>pvPick&&act(pvPick,"gemini",pvTxt());
@@ -246,9 +258,18 @@ $("pfile").onchange=e=>{addPhotos(e.target.files);e.target.value=""};
 function renderFilters(){const f=$("filters");f.textContent="";
   for(const [k,n] of [["","전체"],...Object.entries(DATA.groups)]){const b=document.createElement("button");b.textContent=k?`${k} ${n}`:n;b.setAttribute("aria-pressed",S.filter===k);
     b.onclick=()=>{S.filter=k;S.page=0;save();renderFilters();renderKeys();renderGrid()};f.appendChild(b)}}
-function renderGrid(){const all=list(),pages=Math.max(1,Math.ceil(all.length/per()));S.page=Math.min(S.page,pages-1);
+function renderGrid(){const favs=(!S.admin&&!S.filter&&!S.key)?FAV.map(f=>({fav:f})):[];const all=favs.concat(list()),pages=Math.max(1,Math.ceil(all.length/per()));S.page=Math.min(S.page,pages-1);
   const box=$("grid");box.textContent="";
   for(const it of all.slice(S.page*per(),S.page*per()+per())){
+    if(it.fav){const f=it.fav,src=item(f.id),t=document.createElement("div");t.className="tile fav";
+      const th=document.createElement("span");th.className="th";th.title="복사하고 ChatGPT 열기";
+      if(src&&src.thumb)th.style.backgroundImage=`url("${src.thumb}")`;else if(src&&src.group==="C")th.style.backgroundImage=`url("${cThumb(src.draw)}")`;else{const [a,b]=((src&&src.swatch)||"#fff3c4,#ffe08a").split(",");th.style.background=`linear-gradient(135deg,${a},${b})`}
+      const fb=document.createElement("span");fb.className="fb";fb.textContent="★";th.appendChild(fb);
+      const nm=document.createElement("span");nm.className="nm";nm.textContent=f.name;nm.title=f.name;
+      const bt=document.createElement("div");bt.className="bt";const use=async w=>{const ok=await copy(f.text);if(w==="chatgpt")window.open("https://chatgpt.com/?q="+encodeURIComponent(f.text),"_blank","noopener");if(w==="gemini")window.open("https://gemini.google.com/app","_blank","noopener");say(ok?"★ "+f.name+" 복사됨":"복사 실패")};
+      const mk=(l,fn,ti,cl)=>{const b=document.createElement("button");b.textContent=l;b.title=ti;b.onclick=fn;if(cl)b.className=cl;bt.appendChild(b)};
+      th.onclick=()=>use("chatgpt");mk("복사",()=>use(""),"프롬프트 복사");mk("GPT",()=>use("chatgpt"),"복사하고 ChatGPT 열기");mk("Gem",()=>use("gemini"),"복사하고 Gemini 열기");mk("×",()=>{FAV=FAV.filter(x=>x!==f);favSave()},"별표 지우기","st");
+      t.append(th,nm,bt);box.appendChild(t);continue}
     const t=document.createElement("div");t.className="tile";t.dataset.id=it.id;
     const th=document.createElement("span");th.className="th";let ready=true;
     if(it.thumb)th.style.backgroundImage=`url("${it.thumb}")`;
@@ -266,7 +287,7 @@ function renderGrid(){const all=list(),pages=Math.max(1,Math.ceil(all.length/per
     const bt=document.createElement("div");bt.className="bt";
     const mk=(label,fn,title)=>{const b=document.createElement("button");b.textContent=label;b.title=title;b.onclick=fn;bt.appendChild(b)};
     if(it.group==="C"){const tg=()=>{S.C=S.C.includes(it.id)?S.C.filter(x=>x!==it.id):[...S.C,it.id];save();mark();decoChanged();$("deco").open=true};th.onclick=tg;mk("꾸미기",tg,"결과 그림 위에 얹기")}
-    else{th.onclick=()=>act(it,"");th.title="프롬프트 복사";mk("복사",()=>act(it,""),"프롬프트 복사");mk("ChatGPT",()=>act(it,"chatgpt"),"복사하고 ChatGPT 열기");mk("Gemini",()=>act(it,"gemini"),"복사하고 Gemini 열기");mk("★",()=>favAdd(it.name,promptOf(it),it.id),"별표로 저장");bt.lastChild.className="st"}
+    else{th.onclick=()=>act(it,"");th.title="프롬프트 복사";mk("복사",()=>act(it,""),"프롬프트 복사");mk("GPT",()=>act(it,"chatgpt"),"복사하고 ChatGPT 열기");mk("Gem",()=>act(it,"gemini"),"복사하고 Gemini 열기");mk("★",()=>favAdd(it.name,promptOf(it),it.id),"별표로 저장");bt.lastChild.className="st"}
     t.append(th,nm,bt);box.appendChild(t)}
   const pg=$("pager");pg.textContent="";
   if(pages>1){for(let i=0;i<pages;i++){const b=document.createElement("button");b.textContent=i+1;b.setAttribute("aria-pressed",i===S.page);b.onclick=()=>{S.page=i;save();renderGrid()};pg.appendChild(b)}}
