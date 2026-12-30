@@ -25,15 +25,17 @@ button[aria-pressed=true]{background:#1f9e8f;color:#fff;border-color:#1f9e8f}
 .top .sp{flex:1}
 label.ck{font-size:12px;display:inline-flex;gap:3px;align-items:center}
 #msg{font-size:12px;color:var(--acc2);min-width:70px;text-align:right}
-.grid{display:grid;grid-template-columns:repeat(var(--cols,5),minmax(0,1fr));gap:4px;padding:4px var(--pad)}
+.grid{display:grid;grid-template-columns:repeat(var(--cols,5),minmax(0,1fr));gap:14px 12px;padding:10px var(--pad) 14px}
 @media (max-width:640px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-.tile{border:1px solid var(--line);border-radius:8px;background:rgba(255,255,255,.92);overflow:hidden;min-width:0;box-shadow:0 1px 4px rgba(80,150,140,.08)}
+.tile{border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.95);overflow:hidden;min-width:0;box-shadow:0 2px 10px rgba(80,150,140,.12);transition:transform .15s,box-shadow .15s}
+.tile:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(80,150,140,.2)}
+@media (prefers-reduced-motion:reduce){.tile{transition:none}.tile:hover{transform:none}}
 .tile.on{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc) inset}
-.tile .th{display:block;height:clamp(40px,calc((100vh - 150px)/var(--rows,5) - 40px),150px);background-size:cover;background-position:center;position:relative;cursor:pointer}
+.tile .th{display:block;height:clamp(60px,calc((100vh - 170px)/var(--rows,4) - 62px),190px);background-size:cover;background-position:center;position:relative;cursor:pointer}
 .tile .id{position:absolute;left:3px;top:3px;background:rgba(255,255,255,.9);color:#3a312b;border-radius:4px;font-size:10px;padding:0 4px;font-weight:700}
 .tile .wip{position:absolute;right:3px;top:3px;background:rgba(58,49,43,.55);color:#fff;border-radius:4px;font-size:9px;padding:0 3px}
-.tile .nm{display:block;padding:1px 4px 0;font-size:10.5px;line-height:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.tile .bt{display:flex;gap:2px;padding:1px 2px 2px}
+.tile .nm{display:block;padding:5px 7px 1px;font-size:12px;line-height:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tile .bt{display:flex;gap:4px;padding:3px 6px 6px}
 .tile.fav{border-color:#e8c84a;background:#fffbe8}
 .tile .bt button.b1{background:#2f2a26;border-color:#2f2a26;color:#fff}
 .tile .bt button.b2{background:#e3f4ec;border-color:#9fd3bb;color:#0f6b4d}
@@ -192,7 +194,7 @@ dialog .f{display:grid;grid-template-columns:52px 1fr;gap:4px 6px;align-items:ce
 const $=id=>document.getElementById(id);
 const KEY="pstyle.v2",DKEY="pstyle.draft";
 const RATIOS=[["the same aspect ratio as the photo","원본 비율"],["portrait 4:5","4:5"],["portrait 9:16","9:16"],["square 1:1","1:1"],["landscape 16:9","16:9"]];
-const cols=()=>Math.min(10,Math.max(3,parseInt(DATA.cols)||5));const per=()=>Math.max(1,parseInt(DATA.perPage)||25);
+const cols=()=>Math.min(10,Math.max(3,parseInt(DATA.cols)||5));const per=()=>Math.max(1,parseInt(DATA.perPage)||20);
 function applyGrid(){const g=$("grid");g.style.setProperty("--cols",cols());g.style.setProperty("--rows",Math.max(1,Math.ceil(per()/cols())))}
 let DATA={templates:{},groups:{},items:[]},draft=false;
 let S={filter:"",key:"",sort:"new",use:{},page:0,C:[],ratio:"portrait 4:5",strength:"보통",multi:false,face:false,tool:"ChatGPT",credit:true,last:"",admin:false,
@@ -309,7 +311,7 @@ function renderGrid(){applyGrid();const favs=(!S.admin&&!S.filter&&!S.key)?FAV.m
       t.append(th,nm,bt);box.appendChild(t);continue}
     const t=document.createElement("div");t.className="tile";t.dataset.id=it.id;
     const th=document.createElement("span");th.className="th";let ready=true;
-    if(it.thumb)th.style.backgroundImage=`url("${it.thumb}")`;
+    if(it.thumb){th.style.backgroundImage=`url("${it.thumb}")`;if(it.group==="D"||it.id==="A24")th.style.backgroundPosition="center top"}
     else if(it.group==="C")th.style.backgroundImage=`url("${cThumb(it.draw)}")`;
     else{const [a,b]=(it.swatch||"#eee,#ddd").split(",");th.style.background=`linear-gradient(135deg,${a},${b})`;ready=false}
     const id=document.createElement("span");id.className="id";id.textContent=it.id;th.appendChild(id);
@@ -359,7 +361,7 @@ $("setclose").onclick=()=>$("setd").close();
 $("k_clear").onclick=()=>{try{localStorage.removeItem(KKEY)}catch(e){}$("k_gem").value="";$("setinfo").textContent="키 지움"};
 $("setok").onclick=()=>{const L={};for(const [x,n] of LN){const v=$("l_"+x).value.trim();if(v&&!okUrl(v)){$("setinfo").textContent=n+" 주소는 https:// 로 시작";return}if(v)L[x]=v}
   try{localStorage.setItem(KKEY,JSON.stringify({gem:$("k_gem").value.trim(),model:$("k_model").value.trim()}))}catch(e){}
-  DATA.cols=Math.min(10,Math.max(3,parseInt($("colsN").value)||5));DATA.perPage=Math.min(140,Math.max(3,parseInt($("per").value)||25));DATA.links=L;S.page=0;$("setd").close();setDraft();renderSns();say("설정 적용")};
+  DATA.cols=Math.min(10,Math.max(3,parseInt($("colsN").value)||5));DATA.perPage=Math.min(140,Math.max(3,parseInt($("per").value)||20));DATA.links=L;S.page=0;$("setd").close();setDraft();renderSns();say("설정 적용")};
 $("add").onclick=()=>openEdit(null);
 $("discard").onclick=()=>{try{localStorage.removeItem(DKEY)}catch(e){}location.reload()};
 $("export").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(DATA,null,1)],{type:"application/json"}));a.download="styles.json";document.body.appendChild(a);a.click();a.remove();say("styles.json 저장")};

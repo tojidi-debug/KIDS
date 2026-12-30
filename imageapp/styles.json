@@ -1,5 +1,5 @@
 {
- "version": 7,
+ "version": 8,
  "templates": {
   "A": "First study the attached photo carefully: the main subject, its pose and expression, every object, the composition, the camera angle and the direction of the light. Then redraw the whole photo as an illustration in the style described below.\n\nKeep exactly as in the photo: the main subject and what it is doing, the number and placement of people and objects, the composition and framing, the camera angle, and where the light comes from. Do not move, remove or replace anything, and do not invent new objects that change the meaning of the scene.\n\nStyle to apply: {prompt} Make the result refined and beautiful: harmonious, tasteful colors, delicate and careful details, soft flattering light, a balanced composition and a polished, professional finish, like a page from a high-quality art book.\n\nApply this style to the entire image evenly, the background included, so that nothing looks pasted on and no part is left looking like the original photo. Colors, line quality and texture should be consistent across the whole picture. Keep shapes clean and readable, with no smearing, no melted details and no distorted hands or faces. {face}{multi}\nDo not add any text, letters, captions, logos, signatures or watermarks, and do not add people who are not in the photo.\n\nOutput: one finished, high-quality {ratio} image.",
   "B": "First study the attached photo carefully: the main subject, the composition, the colors and the direction of the light. Then make a new version of the same picture with the light and atmosphere described below.\n\nKeep exactly as in the photo: the main subject and what it is doing, the number and placement of people and objects, the composition, the framing and the camera angle. Do not move, remove or replace anything.\n\nLight and atmosphere to apply: {prompt} Make the result refined and beautiful: harmonious, tasteful colors, delicate and careful details, soft flattering light, a balanced composition and a polished, professional finish, like a page from a high-quality art book.\n\nLet the new light affect everything consistently: highlights, shadows, reflections and the overall color tone should all agree with it, so the result looks like the scene was really captured in that moment. Keep it gentle and softly illustrated rather than harshly photorealistic, with clean details and no smearing. {face}{multi}\nDo not add any text, letters, logos or watermarks, and do not add people who are not in the photo.\n\nOutput: one finished, high-quality {ratio} image.",
@@ -66,7 +66,7 @@
    "group": "A",
    "name": "종이 콜라주",
    "thumb": "thumbs/A4.jpg",
-   "prompt": "torn paper collage layers with light watercolor, simple shapes, soft shadows between the paper layers.",
+   "prompt": "cut-paper collage built from layered torn and cut colored paper shapes with visible paper edges, fibers and soft drop shadows between the layers, clearly handmade paper craft.",
    "swatch": "#e8d9c2,#b9c9c4",
    "tags": [
     "종이",
@@ -78,7 +78,7 @@
    "id": "A5",
    "group": "A",
    "name": "섬세한 선 웹툰",
-   "thumb": "",
+   "thumb": "thumbs/A5.jpg",
    "prompt": "fine line webtoon illustration, soft cel shading, warm golden light, gentle faces.",
    "swatch": "#ffe2b8,#f1b98f",
    "tags": [
@@ -96,7 +96,7 @@
    "group": "A",
    "name": "부드러운 2D 동화",
    "thumb": "thumbs/A6.jpg",
-   "prompt": "soft 2D storybook illustration, round shapes, dot eyes, flat warm colors, thick gentle outlines.",
+   "prompt": "flat 2D children's picture-book illustration in simple rounded shapes, flat solid colors, no outlines, no shading gradients, minimal details, cheerful and naive.",
    "swatch": "#ffe9a8,#bfe0b0",
    "tags": [
     "cute",
@@ -138,7 +138,7 @@
    "id": "A9",
    "group": "A",
    "name": "작은 인물 + 큰 소품",
-   "thumb": "",
+   "thumb": "thumbs/A9.jpg",
    "prompt": "make the person very small compared with the everyday objects around them, realistic background, playful scale contrast.",
    "swatch": "#e6d2b8,#f6efe3",
    "tags": [
@@ -152,7 +152,7 @@
    "group": "A",
    "name": "색연필 스케치",
    "thumb": "thumbs/A10.jpg",
-   "prompt": "colored pencil sketch, loose hatching, soft paper tone, light colors.",
+   "prompt": "colored pencil drawing on textured cream paper, clearly visible pencil hatching strokes and paper grain, soft layered pencil colors, parts of the paper left white.",
    "swatch": "#f5e6d0,#e3c7b0",
    "tags": [
     "선화",
@@ -320,7 +320,7 @@
    "id": "A21",
    "group": "A",
    "name": "레드 포인트 흑백",
-   "thumb": "",
+   "thumb": "thumbs/A21.jpg",
    "prompt": "black and white illustration where only one key object keeps a vivid red color.",
    "swatch": "#e9e9e9,#d9423a",
    "tags": [
@@ -335,7 +335,7 @@
    "name": "만화풍 (굵은 선)",
    "thumb": "thumbs/A22.jpg",
    "swatch": "#ffd98a,#f08a5d",
-   "prompt": "bold cartoon illustration with thick dark outlines, flat cel colors, simple glossy highlights, slightly exaggerated appetizing shapes, clean white or warm plain background.",
+   "prompt": "bold comic-book style with thick black outlines, flat saturated colors, halftone dot shading and strong graphic shadows, clearly a printed comic.",
    "tags": [
     "만화",
     "선명함",
@@ -350,7 +350,7 @@
    "id": "A23",
    "group": "A",
    "name": "로맨스 웹툰",
-   "thumb": "",
+   "thumb": "thumbs/A23.jpg",
    "swatch": "#ffd9e2,#f3c9a8",
    "prompt": "Korean romance webtoon illustration, delicate fine lines, soft glowing skin tones, large gentle eyes, flowing hair, warm pink and peach palette, softly blurred city background with light bokeh, a few cherry petals drifting.",
    "tags": [
@@ -367,7 +367,7 @@
    "id": "A24",
    "group": "A",
    "name": "로맨스 웹툰 2컷",
-   "thumb": "",
+   "thumb": "thumbs/A24.jpg",
    "swatch": "#ffe3ea,#d9c2e8",
    "prompt": "turn it into a vertical two-panel Korean romance webtoon page with thin white gutters: the upper panel a wider shot of the scene, the lower panel a closer emotional shot, delicate fine lines, soft glow, pink and peach palette, drifting cherry petals, with empty white narration boxes and one empty speech bubble left blank for text.",
    "tags": [
@@ -384,7 +384,7 @@
    "id": "A25",
    "group": "A",
    "name": "실물 + 작은 낙서 친구",
-   "thumb": "",
+   "thumb": "thumbs/A25.jpg",
    "swatch": "#ffffff,#ffe066",
    "prompt": "keep the real object from the photo as a real, three-dimensional photographed object with its soft natural shadow, isolated on a clean white background, and add one tiny simple hand-drawn line doodle character beside it, interacting with it playfully, colored only with one accent color taken from the object.",
    "tags": [
@@ -415,7 +415,7 @@
     "뒷모습(여)"
    ],
    "group": "A",
-   "thumb": "",
+   "thumb": "thumbs/A26.jpg",
    "added": "2026-12-30"
   },
   {
@@ -452,7 +452,7 @@
     "뒷모습(여)"
    ],
    "group": "A",
-   "thumb": "",
+   "thumb": "thumbs/A28.jpg",
    "added": "2026-12-30"
   },
   {
@@ -566,7 +566,7 @@
    "id": "A35",
    "group": "A",
    "name": "파스텔 햇살 집 (무지갯빛 반사)",
-   "thumb": "",
+   "thumb": "thumbs/A35.jpg",
    "swatch": "#ffe0c9,#c9f0d8",
    "added": "2026-12-30",
    "prompt": "dreamy pastel interior illustration, soft mint, peach and cream colors, bright sunlight pouring in through an open window with sheer curtains, glossy floor with a gentle rainbow shimmer of reflected light, fresh flowers and plants, tidy and cozy.",
@@ -601,7 +601,7 @@
    "id": "A37",
    "group": "A",
    "name": "뽀사시 정원 풍경",
-   "thumb": "",
+   "thumb": "thumbs/A37.jpg",
    "swatch": "#f9d9e2,#cfe8c9",
    "added": "2026-12-30",
    "prompt": "soft pastel cottage-garden illustration, gentle watercolor and colored pencil, flowers blooming everywhere in pink, lavender and white, hazy glowing light, a cozy table in the foreground, a small house and pale sky in the misty distance, a few butterflies, tender and dreamy.",
@@ -621,7 +621,7 @@
    "id": "A38",
    "group": "A",
    "name": "애니 뒷모습 (산책길)",
-   "thumb": "",
+   "thumb": "thumbs/A38.jpg",
    "swatch": "#7fc66a,#b9a7e8",
    "added": "2026-12-30",
    "prompt": "anime illustration of a person seen from behind walking lightly along a path, clean lines, crisp sunlight with clear cast shadows, vivid fresh greens, detailed rocks and grass, relaxed and cheerful.",
@@ -639,8 +639,8 @@
    "id": "B1",
    "group": "B",
    "name": "은은한 파스텔 빛",
-   "thumb": "",
-   "prompt": "Add a gentle pastel glow around the subject, soft haze, low contrast.",
+   "thumb": "thumbs/B1.jpg",
+   "prompt": "Bathe the scene in a strong dreamy pink and lavender pastel haze with glowing blurred light around the main subject, low contrast, milky and airy.",
    "swatch": "#fbe4ea,#e4ecfb",
    "tags": [
     "파스텔",
@@ -660,7 +660,7 @@
    "id": "B2",
    "group": "B",
    "name": "창가 아침 햇살",
-   "thumb": "",
+   "thumb": "thumbs/B2.jpg",
    "prompt": "Add warm morning sunlight from a window, soft long shadows, light dust in the air.",
    "swatch": "#fff1cf,#f4d9a8",
    "tags": [
@@ -701,7 +701,7 @@
    "id": "B4",
    "group": "B",
    "name": "또렷한 빛망울 밤",
-   "thumb": "",
+   "thumb": "thumbs/B4.jpg",
    "prompt": "Make it a night scene with clear round bokeh lights that stay sharp and separate, not smeared.",
    "swatch": "#27304f,#f2c96b",
    "tags": [
@@ -771,7 +771,7 @@
    "id": "B9",
    "group": "B",
    "name": "여름 맑은 하늘",
-   "thumb": "",
+   "thumb": "thumbs/B9.jpg",
    "prompt": "Use a clear blue sky with big white clouds, bright clean colors.",
    "swatch": "#7cc0f2,#ffffff",
    "tags": [
@@ -785,7 +785,7 @@
    "id": "B10",
    "group": "B",
    "name": "수국·꽃 가득",
-   "thumb": "",
+   "thumb": "thumbs/B10.jpg",
    "prompt": "Fill the edges of the frame with hydrangeas or seasonal flowers, bright daytime.",
    "swatch": "#b9c6f2,#e7c3ea",
    "tags": [
@@ -822,7 +822,7 @@
    "id": "B12",
    "group": "B",
    "name": "별 가루 반짝임",
-   "thumb": "",
+   "thumb": "thumbs/B12.jpg",
    "prompt": "Scatter fine golden star dust and tiny four-point sparkles through the air, deep twilight colors.",
    "swatch": "#2b3f86,#ffd98a",
    "tags": [
@@ -837,7 +837,7 @@
    "id": "B13",
    "group": "B",
    "name": "흑백 필름",
-   "thumb": "",
+   "thumb": "thumbs/B13.jpg",
    "prompt": "Convert to a soft black and white film look, gentle grain, mild contrast.",
    "swatch": "#dcdcdc,#6f6f6f",
    "tags": [
@@ -865,7 +865,7 @@
     "뒷모습"
    ],
    "group": "B",
-   "thumb": "",
+   "thumb": "thumbs/B14.jpg",
    "added": "2026-12-30",
    "filter": {
     "css": "sepia(.4) saturate(1.6) hue-rotate(-14deg) brightness(1.02)",
@@ -1030,7 +1030,7 @@
    "id": "D1",
    "group": "D",
    "name": "초록 치트시트",
-   "thumb": "",
+   "thumb": "thumbs/D1.jpg",
    "prompt": "a dense cheat-sheet in white and deep green, rounded section boxes with green header bars and small icons, tidy rows of short entries.",
    "swatch": "#e8f3ea,#2e7d4f",
    "tags": [
@@ -1042,7 +1042,7 @@
    "id": "D2",
    "group": "D",
    "name": "보라 번호 카드 격자",
-   "thumb": "",
+   "thumb": "thumbs/D2.jpg",
    "prompt": "a grid of small white cards on a pale lavender background, each with a numbered purple circle, a bold title, one line of explanation and a tiny diagram.",
    "swatch": "#ece8f7,#5b3fa6",
    "tags": [
@@ -1054,7 +1054,7 @@
    "id": "D3",
    "group": "D",
    "name": "손글씨 노트 정리",
-   "thumb": "",
+   "thumb": "thumbs/D3.jpg",
    "prompt": "a hand-written study note on a spiral notebook page, neat marker handwriting, pastel highlighter boxes, small sticky notes, simple hand-drawn charts and arrows.",
    "swatch": "#fbf6ea,#8fb3e8",
    "tags": [
@@ -1070,7 +1070,7 @@
    "id": "D4",
    "group": "D",
    "name": "조경 수채 인포그래픽",
-   "thumb": "",
+   "thumb": "thumbs/D4.jpg",
    "prompt": "a calm infographic on cream paper with muted watercolor trees and plants, sage green, dusty blue and coral section headers, thin dotted connector lines, round icons.",
    "swatch": "#f4f0e4,#a9b88f",
    "tags": [
@@ -1084,7 +1084,7 @@
    "id": "D5",
    "group": "D",
    "name": "크림 편집디자인",
-   "thumb": "",
+   "thumb": "thumbs/D5.jpg",
    "prompt": "an editorial reference sheet on warm cream, large serif headline with one red dot accent, monospace section labels in red, thin-line tables with small colored number squares, a yellow sticky note.",
    "swatch": "#f6efe2,#d9534a",
    "tags": [
@@ -1097,7 +1097,7 @@
    "id": "D6",
    "group": "D",
    "name": "블루 보고 슬라이드",
-   "thumb": "",
+   "thumb": "thumbs/D6.jpg",
    "prompt": "a clean business slide in white and blue, a one-sentence headline with key words in blue, simple charts and rounded info boxes, lots of white space.",
    "swatch": "#eef4fd,#3b73d9",
    "tags": [
@@ -1109,7 +1109,7 @@
    "id": "D7",
    "group": "D",
    "name": "유리판 대시보드",
-   "thumb": "",
+   "thumb": "thumbs/D7.jpg",
    "prompt": "floating frosted-glass panels with soft blue charts and big numbers, light grey-blue background, soft reflections, 3D depth.",
    "swatch": "#e4ebf5,#4a7fe0",
    "tags": [
@@ -1123,7 +1123,7 @@
    "id": "D8",
    "group": "D",
    "name": "펜 그림 카드뉴스",
-   "thumb": "",
+   "thumb": "thumbs/D8.jpg",
    "prompt": "a card-news page on cream paper with black ink pen drawings and a dusty pink accent, handwriting-style headline with pink highlighter, steps joined by arrows.",
    "swatch": "#f7f1e8,#eab4bb",
    "tags": [
@@ -1137,7 +1137,7 @@
    "id": "D9",
    "group": "D",
    "name": "체크리스트 카드",
-   "thumb": "",
+   "thumb": "thumbs/D9.jpg",
    "prompt": "a soft checklist card on beige with a rounded pill tag at the top, a big bold title, two numbered boxes with small line icons, a tips box with check marks and a rounded footer bar.",
    "swatch": "#f3ede3,#b7c2a5",
    "tags": [
@@ -1150,7 +1150,7 @@
    "id": "D10",
    "group": "D",
    "name": "만화 레시피 격자",
-   "thumb": "",
+   "thumb": "thumbs/D10.jpg",
    "swatch": "#ffe6a8,#e8553d",
    "prompt": "a 3 by 3 grid of rounded white cards on a warm pale yellow background, a big bold black headline at the top, each card with one cartoon food drawing in thick outlines and flat colors, a numbered bold name and one short line of ingredients below it.",
    "tags": [
@@ -1167,7 +1167,7 @@
    "id": "D11",
    "group": "D",
    "name": "손글씨 흐름도 설명판",
-   "thumb": "",
+   "thumb": "thumbs/D11.jpg",
    "swatch": "#ffffff,#bcd7f5",
    "prompt": "a whiteboard-style explainer on a clean white background, neat hand-lettered marker text, a bold hand-written title with one line in blue, numbered steps in rounded boxes joined by hand-drawn arrows, soft pastel blue, green, yellow and purple fills, small sketched icons, grouped into framed sections.",
    "tags": [
@@ -1182,7 +1182,7 @@
    "id": "D12",
    "group": "D",
    "name": "앱 화면 (밝은 유리풍)",
-   "thumb": "",
+   "thumb": "thumbs/D12.jpg",
    "swatch": "#eef4f8,#2f7fa3",
    "added": "2026-12-30",
    "prompt": "two phone app screens shown side by side as mockups on a very light grey-blue background, soft white frosted cards with large rounded corners, one big circular dial in the middle of each screen, pill-shaped tabs at the top, small rounded option buttons, a rounded bottom navigation bar with a raised center button, thin clean icons, a calm teal accent color.",
@@ -1197,7 +1197,7 @@
    "id": "D13",
    "group": "D",
    "name": "스프링 노트 메모 카드",
-   "thumb": "",
+   "thumb": "thumbs/D13.jpg",
    "swatch": "#f6efe2,#c9b8e8",
    "added": "2026-12-30",
    "prompt": "a card-news page that looks like a cream spiral notebook page with the binding rings on the left, a small tilted step tag at the top, a big bold title with a hand-drawn underline and a small star, check-mark lists on taped paper notes, one small photo-like picture clipped on with a paper clip, a rounded example box with a navy label, a tip bar at the bottom, soft beige with one gentle accent color, handwriting-style notes mixed with clean bold text.",
@@ -1266,7 +1266,7 @@
    "id": "F1",
    "group": "F",
    "name": "청명 산뜻",
-   "thumb": "",
+   "thumb": "thumbs/F1.jpg",
    "swatch": "#bfe6b0,#eaf7ff",
    "prompt": "Give it a clear, fresh, crisp look: bright soft daylight, clean vivid greens, slightly cool airy whites, lifted shadows, gentle contrast, no haze, no yellow cast.",
    "tags": [
@@ -1285,7 +1285,7 @@
    "id": "F2",
    "group": "F",
    "name": "뽀사시 꽃",
-   "thumb": "",
+   "thumb": "thumbs/F2.jpg",
    "swatch": "#bfe6f7,#ffffff",
    "added": "2026-12-30",
    "prompt": "Give it a soft, dreamy, milky look: very shallow depth of field with only one small part in focus, bright airy pale blue and white tones, glowing soft highlights, gentle haze over the foreground, lots of empty soft space.",
@@ -1321,7 +1321,7 @@
     "cute"
    ],
    "group": "F",
-   "thumb": "",
+   "thumb": "thumbs/F3.jpg",
    "added": "2026-12-30"
   }
  ],
@@ -1338,5 +1338,5 @@
   "dreamy, with softly glowing light"
  ],
  "cols": 5,
- "perPage": 25
+ "perPage": 20
 }
