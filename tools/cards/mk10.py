@@ -94,7 +94,7 @@ def card(src,out,tags,title,addr,head,rows,bubble,lab,lab_xy,arr_to,names,tool,s
         md.rounded_rectangle([x0-30,1226,x0+w+30,1290],radius=32,fill=(255,255,255,225)); md.text((x0,1238),tip,font=f,fill=INK); im=Image.alpha_composite(im,M)
     if names: table_text(im,names,y=names_y,**({'col':names_col[0],'sh':names_col[1]} if names_col else {}))
     credit(im,tool,srcs).convert('RGB').save(out,quality=93)
-def cover(src,out,region,title,sub,tool,tagcol,items):
+def cover(src,out,region,title,sub,tool,tagcol,items,place=None):
     im=base(src); L=Image.new('RGBA',(W,H),(0,0,0,0))
     f=F(28); d=ImageDraw.Draw(L); rw=d.textlength(region,font=f)+36
     L,x=pill(L,(W-rw)/2,66,region,f,tagcol); d=ImageDraw.Draw(L)
@@ -116,6 +116,16 @@ def cover(src,out,region,title,sub,tool,tagcol,items):
             md.text((x+40,y),n,font=fi,fill=INK); x+=w+gap
         y+=62
     L=Image.alpha_composite(L,M)
+    if place:
+        # big bold place name near the middle of the cover (2026-12-30, 지영 요청)
+        fp=F(104); pd=ImageDraw.Draw(L); pw=pd.textlength(place,font=fp)
+        while pw>W-220 and fp.size>60: fp=F(fp.size-4); pw=pd.textlength(place,font=fp)
+        py=max(y+34,470); px=(W-pw)/2+26; cx=px-46; cy=py+fp.size*0.60
+        P=Image.new('RGBA',(W,H),(0,0,0,0)); qd=ImageDraw.Draw(P)
+        qd.rounded_rectangle([px-104,py-6,px+pw+50,py+fp.size*1.28],radius=int(fp.size*0.64),fill=(255,251,244,150))
+        L=Image.alpha_composite(L,P); pd=ImageDraw.Draw(L)
+        pd.ellipse([cx-21,cy-30,cx+21,cy+12],fill=CORAL); pd.polygon([(cx-17,cy+2),(cx+17,cy+2),(cx,cy+34)],fill=CORAL); pd.ellipse([cx-8,cy-17,cx+8,cy-1],fill=WHITE)
+        pd.text((px,py),place,font=fp,fill=INK,stroke_width=3,stroke_fill=INK)
     im=Image.alpha_composite(im,glow(L,4,col=(255,250,242)))
     t='옆으로 넘겨 보세요'; fn2=F(34); d=ImageDraw.Draw(im); w=d.textlength(t,font=fn2); x0=W-w-150; y0=1220
     M=Image.new('RGBA',(W,H),(0,0,0,0)); md=ImageDraw.Draw(M); md.rounded_rectangle([x0-28,y0-12,x0+w+86,y0+58],radius=35,fill=(255,255,255,225)); md.text((x0,y0),t,font=fn2,fill=INK)
