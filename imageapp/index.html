@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Gowun+Dodum&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--w:1224px;--side:clamp(190px,14vw,240px);--pad:max(calc(var(--side) + 28px),calc((100% - var(--w))/2));--bg:#fffdfa;--card:#fff;--ink:#111;--sub:#8a7f76;--line:#dbe7e4;--acc:#ee7f88;--acc2:#1f9e8f;--sel:#eefaf7}
+:root{color-scheme:light;--w:1224px;--side:clamp(190px,14vw,240px);--pad:max(56px,calc((100% - var(--w))/2));--bg:#fffdfa;--card:#fff;--ink:#111;--sub:#8a7f76;--line:#dbe7e4;--acc:#ee7f88;--acc2:#1f9e8f;--sel:#eefaf7}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 body{margin:0;min-height:100vh;background:radial-gradient(60vw 50vh at 8% 0%,rgba(150,226,214,.38),transparent 70%),radial-gradient(55vw 45vh at 100% 12%,rgba(170,214,244,.30),transparent 70%),radial-gradient(60vw 50vh at 0% 100%,rgba(255,186,180,.34),transparent 70%),radial-gradient(50vw 45vh at 100% 100%,rgba(255,224,170,.26),transparent 70%),#fbfefd;background-attachment:fixed;color:var(--ink);font:13px/1.4 "Noto Sans KR",system-ui,sans-serif}
@@ -124,7 +124,7 @@ button.pvb:hover{filter:brightness(1.05)}
 .main{display:block;padding:12px var(--pad) 0}
 .main .keys{padding:0 30px 0 0}.main .keys #kmore{right:0;top:0}
 .main .grid{padding:10px 0 14px}
-#side{position:fixed;top:124px;left:calc(var(--pad) - var(--side) - 16px);width:var(--side);z-index:4;border:1px solid rgba(120,190,180,.3);border-radius:14px;background:rgba(255,255,255,.88);box-shadow:0 2px 12px rgba(80,150,140,.12);overflow:hidden}
+#side{position:fixed;top:118px;left:calc(var(--pad) - 4px);width:var(--side);z-index:9;transform-origin:left top;animation:favpop .16s ease-out;border:1px solid rgba(120,190,180,.3);border-radius:14px;background:rgba(255,255,255,.88);box-shadow:0 2px 12px rgba(80,150,140,.12);overflow:hidden}
 #side .sh{display:flex;align-items:center;gap:6px;padding:9px 12px;font-size:13px;font-weight:700;color:#0f5d54;background:linear-gradient(135deg,rgba(214,244,238,.95),rgba(255,236,230,.9));border-bottom:1px solid rgba(120,190,180,.25)}
 #side .star{color:#e0a800;font-size:14px}
 #favlist{position:static;width:auto;max-height:calc(100vh - 190px);overflow:auto;border:0;border-radius:0;box-shadow:none;background:none;padding:6px}
@@ -133,7 +133,7 @@ button.pvb:hover{filter:brightness(1.05)}
 #favlist .fn{font-size:12.5px;padding:5px 6px;border-radius:6px}
 #favlist .fs{font-size:10.5px;line-height:18px;border-radius:6px}
 #favlist .none{font-size:12px;padding:10px 8px;line-height:1.5}
-@media (max-width:900px){:root{--pad:10px}#side{position:static;width:auto;margin-bottom:10px}#favlist{max-height:140px}}
+@media (max-width:900px){:root{--pad:46px}}
 @media (prefers-reduced-motion:reduce){#pdrop{transition:none}}
 /* header controls */
 .top select{appearance:none;-webkit-appearance:none;font:inherit;font-size:12.5px;color:#0f5d54;padding:5px 26px 5px 12px;border:1px solid rgba(31,158,143,.35);border-radius:999px;cursor:pointer;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%231f9e8f' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 4.5 6 7.5 9 4.5'/%3E%3C/svg%3E") no-repeat right 9px center/11px;box-shadow:0 1px 3px rgba(31,158,143,.1);transition:border-color .15s,box-shadow .15s}
@@ -142,7 +142,16 @@ button.pvb:hover{filter:brightness(1.05)}
 .top label.ck{font-size:12.5px;padding:4px 10px 4px 8px;border:1px solid rgba(31,158,143,.3);border-radius:999px;background:#fff;cursor:pointer;gap:5px;color:#0f5d54}
 .top label.ck:has(input:checked){background:#e3f6f2;border-color:#1f9e8f}
 .top label.ck input{accent-color:#1f9e8f;margin:0}
-#msg{min-width:0}#msg:empty,#pinfo:empty{display:none}
+#msg{min-width:0}
+#favbtn{position:fixed;left:calc(var(--pad) - 46px);right:auto;top:122px;bottom:auto;width:36px;height:36px;border-radius:18px;font-size:17px;padding:0;z-index:9;border:1px solid #ecd27a;color:#d99a00;background:linear-gradient(135deg,#fffbe6,#ffefc2);box-shadow:0 3px 10px rgba(217,154,0,.25);cursor:pointer;transition:transform .15s,box-shadow .15s}
+#favbtn:hover{transform:scale(1.08);box-shadow:0 5px 14px rgba(217,154,0,.35)}
+#favbtn[aria-expanded=true]{background:linear-gradient(135deg,#ffd95e,#ffb93b);color:#fff;border-color:#f0b400}
+#favbtn:focus-visible{outline:2px solid #d99a00;outline-offset:2px}
+#side{box-shadow:0 10px 30px rgba(40,90,85,.22)}
+#favx{margin-left:auto;border:0;background:none;color:#5c8f88;font-size:13px;padding:0 2px;cursor:pointer}
+@keyframes favpop{from{opacity:0;transform:translateX(-10px) scale(.96)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){#side{animation:none}#favbtn{transition:none}#favbtn:hover{transform:none}}
+#msg:empty,#pinfo:empty{display:none}
 #admin{border-radius:999px;padding:4px 12px;font-size:12.5px;border-color:rgba(120,120,120,.3);background:#fff;color:#555}
 #adminbar button{border-radius:999px;padding:4px 11px;font-size:12px}
 @media (prefers-reduced-motion:reduce){.top select{transition:none}}
@@ -171,8 +180,8 @@ button.pvb:hover{filter:brightness(1.05)}
   <span class="sub" id="pinfo"></span>
 </div>
 <div class="main">
-  <aside id="side" aria-label="즐겨찾기">
-    <div class="sh"><span class="star">★</span>즐겨찾기</div>
+  <aside id="side" aria-label="즐겨찾기" hidden>
+    <div class="sh"><span class="star">★</span>즐겨찾기<button id="favx" aria-label="즐겨찾기 닫기">✕</button></div>
     <div id="favlist"></div>
   </aside>
   <section class="content">
@@ -203,7 +212,7 @@ button.pvb:hover{filter:brightness(1.05)}
   </div>
 </details>
 
-<button id="favbtn" hidden>★</button>
+<button id="favbtn" aria-expanded="false" aria-controls="side" title="즐겨찾기" aria-label="즐겨찾기 열기">★</button>
 <dialog id="pvd">
   <div id="pvbig"></div>
   <div class="pvh" id="pvh1">사진 보정 미리보기 (대략)</div><div class="pvrow" id="pv1"></div>
@@ -333,6 +342,10 @@ function favFoot(box){const r=document.createElement("div");r.className="fr";r.s
       for(const x of arr.reverse()){if(x&&typeof x.name==="string"&&typeof x.text==="string"){FAV=FAV.filter(q=>q.name!==x.name);FAV.unshift({name:x.name,text:x.text,id:typeof x.id==="string"?x.id:"",at:Date.now()})}}favSave();say("별표 불러옴")}catch(e){say("별표 파일이 아니에요")}};f.click()};
   r.append(ex,im);box.appendChild(r)}
 renderFav();
+const favOpen=o=>{$("side").hidden=!o;$("favbtn").setAttribute("aria-expanded",o);if(o)renderFav()};
+$("favbtn").onclick=e=>{e.stopPropagation();favOpen($("side").hidden)};$("favx").onclick=()=>favOpen(false);
+document.addEventListener("click",e=>{if(!$("side").hidden&&!e.target.closest("#side")&&!e.target.closest("#favbtn")&&!e.target.closest(".st"))favOpen(false)});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("side").hidden)favOpen(false)});
 $("pvstar").onclick=()=>pvPick&&favAdd($("pvname").value,pvTxt(),pvPick.id);
 /* 5시안: 그림 1장에 시안 5칸을 받아 보고, 번호를 골라 최종본을 요청하는 프롬프트 */
 $("pv5").onclick=async()=>{if(!pvPick)return;const v=DATA.variants||[];const key=($("pvtext").querySelector(".key")||{}).textContent||pvPick.prompt||"";
