@@ -65,7 +65,7 @@
    "id": "A4",
    "group": "A",
    "name": "종이 콜라주",
-   "thumb": "",
+   "thumb": "thumbs/A4.jpg",
    "prompt": "torn paper collage layers with light watercolor, simple shapes, soft shadows between the paper layers.",
    "swatch": "#e8d9c2,#b9c9c4",
    "tags": [
@@ -95,7 +95,7 @@
    "id": "A6",
    "group": "A",
    "name": "부드러운 2D 동화",
-   "thumb": "",
+   "thumb": "thumbs/A6.jpg",
    "prompt": "soft 2D storybook illustration, round shapes, dot eyes, flat warm colors, thick gentle outlines.",
    "swatch": "#ffe9a8,#bfe0b0",
    "tags": [
@@ -151,7 +151,7 @@
    "id": "A10",
    "group": "A",
    "name": "색연필 스케치",
-   "thumb": "",
+   "thumb": "thumbs/A10.jpg",
    "prompt": "colored pencil sketch, loose hatching, soft paper tone, light colors.",
    "swatch": "#f5e6d0,#e3c7b0",
    "tags": [
