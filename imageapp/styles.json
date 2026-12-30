@@ -51,7 +51,7 @@
    "id": "A3",
    "group": "A",
    "name": "종이 질감 옅은 수채",
-   "thumb": "",
+   "thumb": "thumbs/A3.jpg",
    "prompt": "very light watercolor wash on textured paper, lots of white space, muted colors, quiet mood.",
    "swatch": "#f3ece0,#d9d3c4",
    "tags": [
@@ -123,7 +123,7 @@
    "id": "A8",
    "group": "A",
    "name": "3D 인형풍",
-   "thumb": "",
+   "thumb": "thumbs/A8.jpg",
    "prompt": "soft 3D toy-like look, big head, round cheeks, pastel colors, soft studio light.",
    "swatch": "#ffd6de,#d7e6ff",
    "tags": [
@@ -214,7 +214,7 @@
    "id": "A14",
    "group": "A",
    "name": "조경 수채 도감",
-   "thumb": "",
+   "thumb": "thumbs/A14.jpg",
    "prompt": "muted botanical watercolor in an architectural landscape rendering style, soft sage green and beige, fine pencil outlines, pale cream background, airy and calm.",
    "swatch": "#e9ead8,#b9c6a6",
    "tags": [
@@ -262,7 +262,7 @@
    "id": "A17",
    "group": "A",
    "name": "푸른 꿈속 일러스트",
-   "thumb": "",
+   "thumb": "thumbs/A17.jpg",
    "prompt": "dreamy soft blue monochrome illustration with a warm cream highlight on the main subject, thick soft outlines, small glowing fish and bubbles floating in the air.",
    "swatch": "#a9c8f2,#fff0c9",
    "tags": [
@@ -277,7 +277,7 @@
    "id": "A18",
    "group": "A",
    "name": "별빛 그물 판타지",
-   "thumb": "",
+   "thumb": "thumbs/A18.jpg",
    "prompt": "magical fantasy illustration, deep blue dusk sky, the main subject outlined with countless tiny golden fairy lights and stars, pink-edged clouds.",
    "swatch": "#243a78,#f3b56b",
    "tags": [
@@ -306,7 +306,7 @@
    "id": "A20",
    "group": "A",
    "name": "흑백 연필 소묘",
-   "thumb": "",
+   "thumb": "thumbs/A20.jpg",
    "prompt": "soft graphite pencil sketch in grayscale, gentle shading, slightly textured paper, no color.",
    "swatch": "#ececec,#b5b5b5",
    "tags": [
