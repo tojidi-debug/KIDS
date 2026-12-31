@@ -5,6 +5,8 @@ import mk10
 from mk10 import card,cover
 _F=mk10.F; COL={'f':(232,138,120,240),'c':(126,160,120,235),'g':(190,150,200,240)}
 D=((700,420),(800,740)); A=(700,420); POS={}
+GPT=set('cj_f2_4 cj_f2_5 cj_f2_0 cj_c2_3 cj_c2_4 cj_c2_5 cj_c2_0 cj_g2_4 cj_g2_5 cj_g2_0'.split())
+TL=lambda n:'ChatGPT' if (n in GPT or n.startswith(('sc_','gs_'))) else 'Gemini'
 def run(dirn,place,keys):
     os.chdir(dirn); sys.path.insert(0,dirn)
     P=importlib.import_module('data').P
@@ -15,9 +17,9 @@ def run(dirn,place,keys):
             s=f'img/{k}_{i}.jpg'
             if not os.path.exists(s): continue
             mk10.F=(lambda z,n=n:_F((50 if len(n)>=10 else 54 if len(n)>=9 else 60) if z==74 else z)) if len(n)>=8 else _F
-            a,b=POS.get((k,i),D); card(s,f'out/{k}_{i}.jpg',tags,n,addr,'알아두기',rows,bub,lab,a,b,None,'Gemini',sr,tip=tip)
+            a,b=POS.get((k,i),D); card(s,f'out/{k}_{i}.jpg',tags,n,addr,'알아두기',rows,bub,lab,a,b,None,TL(f'{k}_{i}'),sr,tip=tip)
         mk10.F=_F; s=f'img/{k}_0.jpg'
-        if os.path.exists(s): cover(s,f'out/{k}_0.jpg',reg,title,'','Gemini',COL[k[3]],[x[0] for x in L],place=place); print(k,'cover',getattr(cover,'last',None))
+        if os.path.exists(s): cover(s,f'out/{k}_0.jpg',reg,title,'',TL(f'{k}_0'),COL[k[3]],[x[0] for x in L],place=place); print(k,'cover',getattr(cover,'last',None))
         p=Image.new('RGB',(3*540,2*675),'white')
         for j in range(6):
             x=f'out/{k}_{j}.jpg'
