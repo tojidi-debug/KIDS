@@ -12,8 +12,10 @@ S=[('d29b83db',3.8,(560,330),(512,512),(1.0,1.03),dict(glint=(675,440,820,60),su
 ('fbaa1dd9',2.7,(300,400),(512,512),(1.0,1.07),dict(snow=60,glint=(350,330,560,190)),'집으로 가는 길'),
 ('968143f0',3.3,(400,430),(520,540),(1.0,1.09),dict(snow=46),'텃밭 대파 한 단'),
 ('14b7aab2',3.4,(500,330),(512,540),(1.0,1.05),dict(dust=1),'가래떡은 어슷하게'),
+('153a8323',3.0,(430,460),(512,540),(1.0,1.07),dict(flow=(508,110,455,470,17,1),ring=(590,650,120,34),oil=(430,680,300,110)),'물에 살살 헹구고'),
 ('9cd9257f',2.8,(400,440),(530,560),(1.1,1.0),dict(steam=(400,520,250,430),oil=(385,570,210,110)),'소고기 달달 볶고'),
-('fb3b54af',3.5,(420,390),(512,545),(1.0,1.09),dict(steam=(390,430,300,420),oil=(400,610,300,170)),'달걀은 사르르'),
+('fb3b54af',3.5,(420,390),(512,545),(1.0,1.09),dict(flow=(498,245,492,455,13,0),steam=(390,430,300,420),oil=(400,610,300,170)),'달걀은 사르르'),
+('27c20460',3.1,(480,450),(560,600),(1.0,1.1),dict(steam=(420,650,230,380),flow=(505,530,488,655,9,0),oil=(410,700,200,80)),'따끈하게 담아서'),
 ('6407a577',4.6,(300,520),(512,512),(1.0,1.0),dict(steam=(430,500,140,330),dust=1),'다 같이 떡국 한 그릇'),
 ('63d097b7',2.9,(350,320),(540,512),(1.08,1.0),dict(snow=40,steam=(262,515,40,120)),'천천히, 올 한 해도'),
 ('recipe',5.2,None,None,None,dict(steam=(545,1250,330,420)),None)]
@@ -79,6 +81,16 @@ class Sc:
         R=math.sqrt(a);X,Y=P(x0+rx*R*math.cos(b*6.28),y0+ry*R*math.sin(b*6.28));w=max(0,math.sin(t*(2.2+3.5*e)+h*6.28))**9
         if w>.02:p.append((X,Y,2.3+2*h,1.8+1.4*h,.9*w))
       dots(p,(225,248,255),1.0)
+    if 'flow' in s.fx:
+      xa,ya,xb,yb,w,wt=s.fx['flow'];p=[]
+      for a,b,e,h in s.g[:46]:
+        u=(b+t*(1.5+.5*e))%1;v=.75*u*u+.25*u;X,Y=P(xa+(xb-xa)*v+(a-.5)*w,ya+(yb-ya)*v);p.append((X,Y,1.5+1.5*e,8+15*u,.50*math.sin(math.pi*u)*(.5+.5*h)))
+      dots(p,(255,252,246) if wt else (205,250,255),1.2)
+    if 'ring' in s.fx:
+      x0,y0,rx,ry=s.fx['ring'];l=np.zeros((H//2,W//2),np.float32);X,Y=P(x0,y0)
+      for q in range(3):
+        u=(t*.55+q/3)%1;cv2.ellipse(l,(int(X*8),int(Y*8)),(int((8+rx*c*u)*8),int((3+ry*c*u)*8)),0,0,360,float(.38*math.sin(math.pi*u)),2,cv2.LINE_AA,4)
+      l=cv2.resize(cv2.GaussianBlur(l,(0,0),1.3),(W,H))[...,None];f=f*(1-l)+255*l
     if 'dust' in s.fx:
       p=[((a*W+14*math.sin(t*.8+e*6))%W,(b*H-t*(8+16*h))%H,1.6+2.6*g_,1.6+2.6*g_,.34*(.5+.5*math.sin(t*1.3+e*9))) for a,b,e,h,g_ in s.du];dots(p,(205,236,255),1.6)
     if len(s.sn):
@@ -90,15 +102,15 @@ class Sc:
 def capimg(t):
   z=54;f=ImageFont.truetype(GD,z);w=int(f.getlength(t));I=Image.new('RGBA',(w+160,170));d=ImageDraw.Draw(I);d.text((80,47),t,font=f,fill=(255,253,247,255),stroke_width=1,stroke_fill=(255,253,247,255))
   a=np.array(I);sh=cv2.GaussianBlur(a[...,3],(0,0),13).astype(np.float32)/255*1.5;sh=np.clip(sh,0,.8);return a[...,3].astype(np.float32)/255,sh
-C=[capimg(s[6]) if s[6] else None for s in S];SC=[Sc(i) for i in range(len(S))]
 st=[];x=0
 for s in S:st.append(x);x+=s[1]-XF
 TT=x+XF
+if 'plan' not in sys.argv:C=[capimg(s[6]) if s[6] else None for s in S];SC=[Sc(i) for i in range(len(S))]
 lab=Image.new('L',(320,40));ImageDraw.Draw(lab).text((0,0),'AI 이미지 · Figma',font=ImageFont.truetype(GD,22),fill=255);lab=np.array(lab).astype(np.float32)/255
 def one(i,t):
   f=SC[i].frame(t)
   if C[i]:
-    al=min(1,max(0,(t-.45)/.5))*min(1,max(0,(S[i][1]-.35-t)/.4));al=smooth(al);a,sh=C[i];h,w=a.shape;X=(W-w)//2;Y={2:1660,6:1745}.get(i,1500)
+    al=min(1,max(0,(t-.45)/.5))*min(1,max(0,(S[i][1]-.35-t)/.4));al=smooth(al);a,sh=C[i];h,w=a.shape;X=(W-w)//2;Y={'968143f0':1660,'6407a577':1745,'153a8323':1690}.get(S[i][0],1500)
     r=f[Y:Y+h,X:X+w];r=r*(1-sh[...,None]*al*.8)+np.array([40,55,75],np.float32)*sh[...,None]*al*.8;f[Y:Y+h,X:X+w]=r*(1-a[...,None]*al)+np.array([247,253,255],np.float32)*a[...,None]*al
     r=f[34:74,40:360];l=lab[...,None]*.72;q=250 if r.mean()<175 else 70;f[34:74,40:360]=r*(1-l)+q*l
   return f
@@ -109,8 +121,8 @@ def at(T):
   return np.clip(f,0,255).astype(np.uint8)
 if __name__=='__main__':
   if PV:
-    sh=np.zeros((2*640,9*360//1,3),np.uint8)
-    for i in range(9):
+    sh=np.zeros((2*640,len(S)*360,3),np.uint8)
+    for i in range(len(S)):
       for j,q in enumerate((.25,.75)):
         sh[j*640:j*640+640,i*360:i*360+360]=cv2.resize(at(st[i]+S[i][1]*q),(360,640),interpolation=cv2.INTER_AREA)
     cv2.imwrite('/tmp/pv.jpg',sh);print(TT);sys.exit()
