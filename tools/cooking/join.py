@@ -10,6 +10,7 @@ V='scale=1080:1920:flags=lanczos,unsharp=5:5:0.45,fps=30,drawtext=fontfile=/usr/
 E='-c:v libx264 -crf 17 -preset veryfast -pix_fmt yuv420p -video_track_timescale 15360'.split()
 T=0;parts=[];au=[];seg=[]
 for i,p in enumerate((A,B,C)):
+  if p=='-':continue
   d=min(10.0,dur(p));k=cuts(p);seg+=[T+x for x in [0]+k];print(p,round(d,2),'컷',k);vf=V
   # 추가 인자 예: C3=0.78 -> C의 3번째 컷을 78%만 남기고 확대(종이 테두리 자르기)
   for z in sys.argv[7:]:
