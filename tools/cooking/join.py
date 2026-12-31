@@ -5,14 +5,17 @@ A,B,C,R,OUT,MOOD=sys.argv[1:7];RT=5.0
 dur=lambda p:float(sp.check_output(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0',p]))
 def cuts(p):
   o=sp.run(['ffmpeg','-i',p,'-vf',"select='gt(scene,0.25)',showinfo",'-f','null','-'],capture_output=True,text=True).stderr
-  return [float(x) for x in re.findall(r'pts_time:([\d.]+)',o)]
+  return [float(x) for x in re.findall(r'pts_time:([\d.]+)',o) if float(x)>.5]
 V='scale=1080:1920:flags=lanczos,unsharp=5:5:0.45,fps=30,drawtext=fontfile=/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc:text=AI 영상 · Gemini:x=36:y=44:fontsize=24:fontcolor=white@0.85:borderw=2:bordercolor=black@0.35,format=yuv420p'
 E='-c:v libx264 -crf 17 -preset veryfast -pix_fmt yuv420p -video_track_timescale 15360'.split()
 T=0;parts=[];au=[];seg=[]
 for i,p in enumerate((A,B,C)):
   d=min(10.0,dur(p));k=cuts(p);seg+=[T+x for x in [0]+k];print(p,round(d,2),'컷',k);vf=V
-  if i==2 and len(k)>=3:   # C: 첫 컷 종이 테두리 자르기, 셋째 컷은 백이 쪽 확대
-    vf=f"split=3[a][b][c];[b]crop=iw*0.86:ih*0.86:iw*0.07:ih*0.07,scale=iw/0.86:ih/0.86[b2];[c]crop=iw*0.66:ih*0.66:0:ih*0.30,scale=iw/0.66:ih/0.66[c2];[a][b2]overlay=enable='lt(t,{k[0]-.01})'[x];[x][c2]overlay=enable='between(t,{k[1]-.01},{k[2]-.02})',"+V
+  # 추가 인자 예: C3=0.78 -> C의 3번째 컷을 78%만 남기고 확대(종이 테두리 자르기)
+  for z in sys.argv[7:]:
+    if z[0]=='ABC'[i]:
+      n=int(z[1])-1;q,o=(z[3:].split(',')+['.5'])[:2];q=float(q);e=[0]+k+[99]
+      vf=f"split[a][b];[b]crop=iw*{q}:ih*{q}:iw*{(1-q)/2}:ih*{(1-q)*float(o)},scale=720:1280:flags=lanczos[b2];[a][b2]overlay=enable='between(t,{e[n]-.01},{e[n+1]-.02})',"+vf
   sp.run(['ffmpeg','-v','error','-y','-i',p,'-t',str(d),'-an','-filter_complex',vf,*E,f'p{i}.mp4'],check=True)
   sp.run(['ffmpeg','-v','error','-y','-i',p,'-t',str(d),'-vn','-ac','2','-ar','44100',f'p{i}.wav'],check=False);parts.append(f'p{i}.mp4');au.append((T,f'p{i}.wav'));T+=dur(f'p{i}.mp4')
 sp.run(['ffmpeg','-v','error','-y','-framerate','30','-i',R,'-vf',f'format=yuv420p,loop=-1:1,trim=duration={RT}',*E,'p3.mp4'],check=True);parts.append('p3.mp4');T+=RT
@@ -27,7 +30,7 @@ G=np.ones(M);b=[int(x*SR) for x in seg+[T-RT]];r=[np.sqrt((F[:,p:q]**2).mean())+
 for p,q,v in zip(b,b[1:],r):G[p:q]=np.clip((md/v)**.75,.25,2.0)
 h=np.hanning(int(.12*SR));G=np.convolve(np.pad(G,len(h)//2,mode='edge'),h/h.sum(),'same')[len(h)//2:len(h)//2+M];F*=G
 g=np.sqrt((F**2).mean())+1e-9;F=np.tanh(F/g*.035/.3)*.3
-sys.argv=['x','plan'];src=open('sound.py').read().split('# 장면 이름')[0].replace('import film,','import ').replace('T=film.TT','T=%f'%T)
+ARG=sys.argv;sys.argv=['x','plan'];src=open('sound.py').read().split('# 장면 이름')[0].replace('import film,','import ').replace('T=film.TT','T=%f'%T)
 ns={};exec(src,ns);exec(open('sound.py').read()[open('sound.py').read().index('# --- 음악'):].split("if __name__")[0],ns);m=ns['music'](MOOD)*.026
 tt=np.arange(M)/SR;y=(m+F)*np.clip(tt/.3,0,1)*np.clip((T-tt)/1.2,0,1);y*=.8/np.abs(y).max();sf.write('pa.wav',y.T,SR)
 sp.run(['ffmpeg','-v','error','-y','-i','pv.mp4','-i','pa.wav','-c:v','copy','-af','loudnorm=I=-17:TP=-1.5:LRA=9','-ar','44100','-c:a','aac','-b:a','192k','-shortest','-movflags','+faststart',OUT],check=True);print(OUT,round(T,2))
