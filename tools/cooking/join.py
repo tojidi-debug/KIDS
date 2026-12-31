@@ -6,11 +6,11 @@ dur=lambda p:float(sp.check_output(['ffprobe','-v','error','-show_entries','form
 def cuts(p):
   o=sp.run(['ffmpeg','-i',p,'-vf',"select='gt(scene,0.25)',showinfo",'-f','null','-'],capture_output=True,text=True).stderr
   return [float(x) for x in re.findall(r'pts_time:([\d.]+)',o)]
-V='scale=1080:1920:flags=lanczos,unsharp=5:5:0.45,fps=30,format=yuv420p'
+V='scale=1080:1920:flags=lanczos,unsharp=5:5:0.45,fps=30,drawtext=fontfile=/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc:text=AI 영상 · Gemini:x=36:y=44:fontsize=24:fontcolor=white@0.85:borderw=2:bordercolor=black@0.35,format=yuv420p'
 E='-c:v libx264 -crf 17 -preset veryfast -pix_fmt yuv420p -video_track_timescale 15360'.split()
-T=0;parts=[];au=[]
+T=0;parts=[];au=[];seg=[]
 for i,p in enumerate((A,B,C)):
-  d=min(10.0,dur(p));k=cuts(p);print(p,round(d,2),'컷',k);vf=V
+  d=min(10.0,dur(p));k=cuts(p);seg+=[T+x for x in [0]+k];print(p,round(d,2),'컷',k);vf=V
   if i==2 and len(k)>=3:   # C: 첫 컷 종이 테두리 자르기, 셋째 컷은 백이 쪽 확대
     vf=f"split=3[a][b][c];[b]crop=iw*0.86:ih*0.86:iw*0.07:ih*0.07,scale=iw/0.86:ih/0.86[b2];[c]crop=iw*0.66:ih*0.66:0:ih*0.30,scale=iw/0.66:ih/0.66[c2];[a][b2]overlay=enable='lt(t,{k[0]-.01})'[x];[x][c2]overlay=enable='between(t,{k[1]-.01},{k[2]-.02})',"+V
   sp.run(['ffmpeg','-v','error','-y','-i',p,'-t',str(d),'-an','-filter_complex',vf,*E,f'p{i}.mp4'],check=True)
@@ -22,6 +22,10 @@ for t,p in au:
   try:x,_=sf.read(p,always_2d=True)
   except Exception:continue
   x=x.T;x=x if len(x)==2 else np.vstack([x,x]);n=min(x.shape[1],M-int(t*SR));w=np.ones(n);f=int(.04*SR);w[:f]=np.linspace(0,1,f);w[-f:]=np.linspace(1,0,f);F[:,int(t*SR):int(t*SR)+n]+=x[:,:n]*w
+# 컷마다 소리 크기를 고르게(튀는 컷은 낮추고 작은 컷은 조금 올림)
+G=np.ones(M);b=[int(x*SR) for x in seg+[T-RT]];r=[np.sqrt((F[:,p:q]**2).mean())+1e-6 for p,q in zip(b,b[1:])];md=np.median(r)
+for p,q,v in zip(b,b[1:],r):G[p:q]=np.clip((md/v)**.75,.25,2.0)
+h=np.hanning(int(.12*SR));G=np.convolve(np.pad(G,len(h)//2,mode='edge'),h/h.sum(),'same')[len(h)//2:len(h)//2+M];F*=G
 g=np.sqrt((F**2).mean())+1e-9;F=np.tanh(F/g*.035/.3)*.3
 sys.argv=['x','plan'];src=open('sound.py').read().split('# 장면 이름')[0].replace('import film,','import ').replace('T=film.TT','T=%f'%T)
 ns={};exec(src,ns);exec(open('sound.py').read()[open('sound.py').read().index('# --- 음악'):].split("if __name__")[0],ns);m=ns['music'](MOOD)*.026
