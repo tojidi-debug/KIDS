@@ -1,0 +1,29 @@
+# python3 join.py A.mp4 B.mp4 C.mp4 레시피.png out.mp4 '새해아침'
+# 잘라 붙이기만 한다(페이드 없음). Gemini 소리는 살리고 음악은 작게 깐다.
+import sys,subprocess as sp,numpy as np,soundfile as sf,re,types
+A,B,C,R,OUT,MOOD=sys.argv[1:7];RT=5.0
+dur=lambda p:float(sp.check_output(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0',p]))
+def cuts(p):
+  o=sp.run(['ffmpeg','-i',p,'-vf',"select='gt(scene,0.25)',showinfo",'-f','null','-'],capture_output=True,text=True).stderr
+  return [float(x) for x in re.findall(r'pts_time:([\d.]+)',o)]
+V='scale=1080:1920:flags=lanczos,unsharp=5:5:0.45,fps=30,format=yuv420p'
+E='-c:v libx264 -crf 17 -preset veryfast -pix_fmt yuv420p -video_track_timescale 15360'.split()
+T=0;parts=[];au=[]
+for i,p in enumerate((A,B,C)):
+  d=min(10.0,dur(p));k=cuts(p);print(p,round(d,2),'컷',k);vf=V
+  if i==2 and len(k)>=3:   # C: 첫 컷 종이 테두리 자르기, 셋째 컷은 백이 쪽 확대
+    vf=f"split=3[a][b][c];[b]crop=iw*0.86:ih*0.86:iw*0.07:ih*0.07,scale=iw/0.86:ih/0.86[b2];[c]crop=iw*0.66:ih*0.66:0:ih*0.30,scale=iw/0.66:ih/0.66[c2];[a][b2]overlay=enable='lt(t,{k[0]-.01})'[x];[x][c2]overlay=enable='between(t,{k[1]-.01},{k[2]-.02})',"+V
+  sp.run(['ffmpeg','-v','error','-y','-i',p,'-t',str(d),'-an','-filter_complex',vf,*E,f'p{i}.mp4'],check=True)
+  sp.run(['ffmpeg','-v','error','-y','-i',p,'-t',str(d),'-vn','-ac','2','-ar','44100',f'p{i}.wav'],check=False);parts.append(f'p{i}.mp4');au.append((T,f'p{i}.wav'));T+=dur(f'p{i}.mp4')
+sp.run(['ffmpeg','-v','error','-y','-framerate','30','-i',R,'-vf',f'format=yuv420p,loop=-1:1,trim=duration={RT}',*E,'p3.mp4'],check=True);parts.append('p3.mp4');T+=RT
+open('l.txt','w').write(''.join(f"file '{p}'\n" for p in parts));sp.run('ffmpeg -v error -y -f concat -safe 0 -i l.txt -c copy pv.mp4'.split(),check=True)
+SR=44100;M=int(T*SR);F=np.zeros((2,M))
+for t,p in au:
+  try:x,_=sf.read(p,always_2d=True)
+  except Exception:continue
+  x=x.T;x=x if len(x)==2 else np.vstack([x,x]);n=min(x.shape[1],M-int(t*SR));w=np.ones(n);f=int(.04*SR);w[:f]=np.linspace(0,1,f);w[-f:]=np.linspace(1,0,f);F[:,int(t*SR):int(t*SR)+n]+=x[:,:n]*w
+g=np.sqrt((F**2).mean())+1e-9;F=np.tanh(F/g*.035/.3)*.3
+sys.argv=['x','plan'];src=open('sound.py').read().split('# 장면 이름')[0].replace('import film,','import ').replace('T=film.TT','T=%f'%T)
+ns={};exec(src,ns);exec(open('sound.py').read()[open('sound.py').read().index('# --- 음악'):].split("if __name__")[0],ns);m=ns['music'](MOOD)*.026
+tt=np.arange(M)/SR;y=(m+F)*np.clip(tt/.3,0,1)*np.clip((T-tt)/1.2,0,1);y*=.8/np.abs(y).max();sf.write('pa.wav',y.T,SR)
+sp.run(['ffmpeg','-v','error','-y','-i','pv.mp4','-i','pa.wav','-c:v','copy','-af','loudnorm=I=-17:TP=-1.5:LRA=9','-ar','44100','-c:a','aac','-b:a','192k','-shortest','-movflags','+faststart',OUT],check=True);print(OUT,round(T,2))
