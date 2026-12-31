@@ -12,7 +12,7 @@ def run(dirn,place,keys):
     P=importlib.import_module('data').P
     if os.path.exists('pos.py'): exec(open('pos.py').read(),{'POS':POS,'A':A})
     for k in keys:
-        reg,title,L=P[k]; sr='카카오맵 외 (2026.12)' if k[3]!='g' else '카카오맵, 서울시 자료 (2026.12)'
+        reg,title,L=P[k]; sr='카카오맵 외 (2026.12)' if k[3]!='g' else ('카카오맵, 서울시 자료 (2026.12)' if k.startswith('cj_') else '카카오맵, 한국관광공사 외 (2026.12)')
         for i,(n,tags,addr,rows,bub,lab,tip) in enumerate(L,1):
             s=f'img/{k}_{i}.jpg'
             if not os.path.exists(s): continue
