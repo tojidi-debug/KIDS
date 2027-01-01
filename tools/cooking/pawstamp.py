@@ -18,7 +18,7 @@ def overlay(W=1080,H=1920,FPS=30,light=True):
   sx,sy=W-s.width-36,H-s.height-26;cx,cy=sx+s.width/2,sy+s.height/2;pw=int(s.width*1.0);P=paw_img(pw);top=cy-P.width*.40;out=[]
   for n in range(int(LEN*FPS)):
     t=n/FPS;o=Image.new('RGBA',(W,H),(0,0,0,0))
-    if t>=DOWN:o.alpha_composite(s,(int(sx),int(sy)))
+    if t>=OFF[0]+.03:o.alpha_composite(s,(int(sx),int(sy)))
     hide=H+12;y=None;sq=1;dx=0
     if UP[0]<=t<OFF[1]:
       if t<DOWN-.1:
