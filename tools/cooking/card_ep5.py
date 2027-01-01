@@ -5,15 +5,15 @@ from sign import sign
 from PIL import Image,ImageDraw,ImageFilter,ImageEnhance,ImageFont
 W,H=1080,1920;K.W,K.H=W,H;KIND=sys.argv[1] if len(sys.argv)>1 else 'A'
 P=glob.glob('/tmp/claude-tool-results/16a7aaff*/')[0]
-B=Image.new('RGB',(756,1344));B.paste(Image.open(glob.glob(P+'*529a6dfb.png')[0]).convert('RGB'),(0,0));B.paste(Image.open(glob.glob(P+'*97ce3f4a.png')[0]).convert('RGB'),(0,672))
-B.save('ep5/recipe_bg.png');B=B.resize((W,H),Image.LANCZOS).filter(ImageFilter.UnsharpMask(2,50,2));B=ImageEnhance.Color(B).enhance(1.15)
-# 글자 자리만 연하게, 해와 빛은 밝게 살린다
-y,x=np.mgrid[0:H,0:W].astype('float32');a=np.asarray(B).astype('float32')
-v=.50*np.clip((1075-y)/110,0,1)+.24*np.clip((y-730)/90,0,1)*np.clip((1050-y)/70,0,1)+.22*np.exp(-((y-590)/95)**2)*np.clip((np.abs(x-540)-230)/120,0,1)
-r=np.hypot(x-540,y-690);v=np.clip(v,0,.8)*(1-.75*np.exp(-(r/130)**2))
-a=a*(1-v[...,None])+np.array([255,248,232])*v[...,None]
-th=np.arctan2(y-690,x-540);ray=(.5+.5*np.cos(th*14))**3*np.exp(-(r/420)**2)*np.clip((r-75)/60,0,1)*(y<700)
-a+=np.array([36,2,-34])*np.exp(-(r/330)**2)[...,None]+np.array([40,28,8])*ray[...,None]+np.array([110,100,90])*np.exp(-(r/85)**4)[...,None]
+B=Image.new('RGB',(756,1344));B.paste(Image.open(glob.glob(P+'*62a26952.png')[0]).convert('RGB'),(0,0));B.paste(Image.open(glob.glob(P+'*33679449.png')[0]).convert('RGB'),(0,672))
+B.save('ep5/recipe_bg.png')
+# 해가 글에 가리지 않게 하늘과 바다만 오른쪽 아래로 옮긴다(식탁과 그릇은 그대로)
+o=np.asarray(B).astype('float32');DX,DY=62,112;q=np.pad(o,((DY,0),(DX,0),(0,0)),mode='reflect')[:1344,:756];yy=np.arange(1344)[:,None,None];m=np.clip((yy-672)/52,0,1);m=m*m*(3-2*m)
+B=Image.fromarray((q*(1-m)+o*m).clip(0,255).astype('uint8')).resize((W,H),Image.LANCZOS).filter(ImageFilter.UnsharpMask(2,50,2));B=ImageEnhance.Color(B).enhance(1.18)
+y,x=np.mgrid[0:H,0:W].astype('float32');a=np.asarray(B).astype('float32');SX,SY=860,845
+r=np.hypot(x-SX,y-SY);v=.30*np.clip((1010-y)/150,0,1)*(1-.95*np.exp(-(r/260)**2));a=a*(1-v[...,None])+np.array([255,249,236])*v[...,None]
+th=np.arctan2(y-SY,x-SX);ray=(.5+.5*np.cos(th*16))**3*np.exp(-(r/380)**2)*np.clip((r-90)/70,0,1)*np.clip((880-y)/20,0,1)
+a+=np.array([30,8,-26])*np.exp(-(r/260)**2)[...,None]+np.array([34,24,8])*ray[...,None]
 B=Image.fromarray(a.clip(0,255).astype('uint8')).convert('RGBA');L=Image.new('RGBA',(W,H),(0,0,0,0));d=ImageDraw.Draw(L)
 hf=ImageFont.truetype('fonts/DancingScript%5Bwght%5D.ttf',76);hf.set_variation_by_axes([700]);T='Happy New Year, 2027!';w=d.textlength(T,font=hf)
 d.text((W/2,92),T,font=hf,fill=(214,104,92,255),anchor='mm');K.star(d,W/2-w/2-46,86,15);K.star(d,W/2+w/2+46,86,15)
@@ -27,8 +27,8 @@ for h,col,x0,x1 in(('만두소',A,84,500),('만둣국',C,580,996)):
   d.text((x0,302),h,font=F(30),fill=K.CORAL,stroke_width=1,stroke_fill=K.CORAL)
   for i,(n,q) in enumerate(col):
     yy=346+i*48;d.text((x0,yy),n,font=g,fill=K.INK);d.text((x1-d.textlength(q,font=g),yy),q,font=g,fill=(190,84,74,255))
-for xx in [*range(84,420,22),*range(656,996,22)]:d.line((xx,650,xx+11,650),fill=(98,76,64,120),width=2)
-for i,t in enumerate(['숙주는 데쳐 다지고, 두부와 김치는 물기를 꼭 짜요','고기와 파, 마늘, 참기름을 넣고 섞어 만두소를 만들어요','만두피에 한 큰술씩 넣고, 가장자리에 물을 발라 빚어요','육수가 끓으면 만두를 넣고 끓여요','대파와 국간장을 넣고, 지단과 김을 올려요']):
+for xx in range(84,996,22):d.line((xx,650,xx+11,650),fill=(98,76,64,120),width=2)
+for i,t in enumerate(['숙주는 데쳐 다지고, 두부와 김치는 물기를 꼭 짜요','고기와 파, 마늘, 참기름을 넣고 섞어 만두소를 만들어요','만두피에 한 큰술씩 넣고 물을 발라 빚어요','육수가 끓으면 만두를 넣고 끓여요','대파와 국간장을 넣고, 지단과 김을 올려요']):
   yy=676+i*66;d.ellipse((84,yy,126,yy+42),fill=K.CORAL);n=F(26);w=d.textlength(str(i+1),font=n);d.text((105-w/2,yy+4),str(i+1),font=n,fill=K.WHITE);d.text((146,yy),t,font=F(36),fill=K.INK,stroke_width=4,stroke_fill=(255,249,236,215))
 O=Image.alpha_composite(B,L)
 if KIND!='N':
