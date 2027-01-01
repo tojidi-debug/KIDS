@@ -1,8 +1,8 @@
 {
- "version": 8,
+ "version": 9,
  "templates": {
-  "A": "First study the attached photo carefully: the main subject, its pose and expression, every object, the composition, the camera angle and the direction of the light. Then redraw the whole photo as an illustration in the style described below.\n\nKeep exactly as in the photo: the main subject and what it is doing, the number and placement of people and objects, the composition and framing, the camera angle, and where the light comes from. Do not move, remove or replace anything, and do not invent new objects that change the meaning of the scene.\n\nStyle to apply: {prompt} Make the result refined and beautiful: harmonious, tasteful colors, delicate and careful details, soft flattering light, a balanced composition and a polished, professional finish, like a page from a high-quality art book.\n\nApply this style to the entire image evenly, the background included, so that nothing looks pasted on and no part is left looking like the original photo. Colors, line quality and texture should be consistent across the whole picture. Keep shapes clean and readable, with no smearing, no melted details and no distorted hands or faces. {face}{multi}\nDo not add any text, letters, captions, logos, signatures or watermarks, and do not add people who are not in the photo.\n\nOutput: one finished, high-quality {ratio} image.",
-  "B": "First study the attached photo carefully: the main subject, the composition, the colors and the direction of the light. Then make a new version of the same picture with the light and atmosphere described below.\n\nKeep exactly as in the photo: the main subject and what it is doing, the number and placement of people and objects, the composition, the framing and the camera angle. Do not move, remove or replace anything.\n\nLight and atmosphere to apply: {prompt} Make the result refined and beautiful: harmonious, tasteful colors, delicate and careful details, soft flattering light, a balanced composition and a polished, professional finish, like a page from a high-quality art book.\n\nLet the new light affect everything consistently: highlights, shadows, reflections and the overall color tone should all agree with it, so the result looks like the scene was really captured in that moment. Keep it gentle and softly illustrated rather than harshly photorealistic, with clean details and no smearing. {face}{multi}\nDo not add any text, letters, logos or watermarks, and do not add people who are not in the photo.\n\nOutput: one finished, high-quality {ratio} image.",
+  "A": "First study the attached photo carefully: the main subject, its pose and expression, every object, the composition, the camera angle and the direction of the light. Then redraw the whole photo as an illustration in the style described below.\n\nKeep exactly as in the photo: the main subject and what it is doing, the number and placement of people and objects, the composition and framing, the camera angle, and where the light comes from. Do not move, remove or replace anything, and do not invent new objects that change the meaning of the scene.\n\nStyle to apply: {prompt} Make the result refined and beautiful: harmonious rich clear colors, clean confident edges, carefully drawn details and readable surface textures (hair strands, fabric, wood grain, leaves, glossy food) wherever the style allows, soft flattering light, the main subject in clear sharp focus, and a polished finish like a frame from a finely made hand-drawn animation film or a high-quality art book.\n\nApply this style to the entire image evenly, the background included, so that nothing looks pasted on and no part is left looking like the original photo. Colors, line quality and texture should be consistent across the whole picture. Keep shapes clean and readable, with no smearing, no melted details and no distorted hands or faces. {face}{multi}\nDo not add any text, letters, captions, logos, signatures or watermarks, and do not add people who are not in the photo.\n\nOutput: one finished, high-quality {ratio} image.",
+  "B": "First study the attached photo carefully: the main subject, the composition, the colors and the direction of the light. Then make a new version of the same picture with the light and atmosphere described below.\n\nKeep exactly as in the photo: the main subject and what it is doing, the number and placement of people and objects, the composition, the framing and the camera angle. Do not move, remove or replace anything.\n\nLight and atmosphere to apply: {prompt} Make the result refined and beautiful: harmonious rich clear colors, clean confident edges, carefully drawn details and readable surface textures (hair strands, fabric, wood grain, leaves, glossy food) wherever the style allows, soft flattering light, the main subject in clear sharp focus, and a polished finish like a frame from a finely made hand-drawn animation film or a high-quality art book.\n\nLet the new light affect everything consistently: highlights, shadows, reflections and the overall color tone should all agree with it, so the result looks like the scene was really captured in that moment. Keep it gentle and softly illustrated rather than harshly photorealistic, with clean details and no smearing. {face}{multi}\nDo not add any text, letters, logos or watermarks, and do not add people who are not in the photo.\n\nOutput: one finished, high-quality {ratio} image.",
   "F": "First study the attached photo carefully. This is a photo retouch, not a redraw: the result must still be the same real photo.\n\nKeep exactly as in the photo: every subject, object, shape, texture and detail, the composition and the framing. Do not turn it into an illustration, do not repaint faces or objects, and do not add or remove people.\n\nLook to apply: {prompt} Keep it elegant and tasteful, like a careful professional retouch.\n\nChange only color, light, contrast and softness (and only the small overlays the look itself asks for). The result should look like a carefully edited version of the original shot, natural and clean, with no artificial glow around edges and no smearing. {multi}\nDo not add any text, letters, logos or watermarks.\n\nOutput: one finished, high-quality {ratio} image.",
   "D": "Create one finished {ratio} infographic card image.\n\nLayout and look: {prompt}\n\nRules for the text: write the Korean text exactly as given under Content, character for character, with no spelling changes, no missing lines and no extra text of your own. Use a clean, well-spaced Korean typeface, keep every line fully readable, and keep comfortable margins so nothing touches the edges. Give the title the strongest emphasis, group related items together, and keep the amount of decoration modest so the content stays easy to scan. Use the same colors, line weights and icon style throughout.\nDo not add logos, brand marks, signatures or watermarks.\n\nContent:\n(여기에 카드에 넣을 내용을 적으세요: 제목, 항목, 한 줄 설명)",
   "E": "{prompt}"
@@ -23,7 +23,7 @@
    "group": "A",
    "name": "파스텔 수채 동화",
    "thumb": "thumbs/A1.jpg",
-   "prompt": "soft pastel watercolor and colored pencil texture, clean and simple, bright daytime, cozy modern Korean picture book look, few elements, calm empty space.",
+   "prompt": "soft pastel watercolor and colored pencil picture-book look with thin clean warm-brown outlines, bright fresh daytime light, clear gentle colors, neat well-defined shapes, few elements and calm empty space.",
    "swatch": "#f7d9c9,#cfe6ef",
    "tags": [
     "파스텔",
@@ -37,7 +37,7 @@
    "group": "A",
    "name": "맑은 수채 + 가는 선",
    "thumb": "thumbs/A2.jpg",
-   "prompt": "clear transparent watercolor with thin warm brown outlines, visible paper grain, clean edges with no bleeding, tiny sparkles on water and light.",
+   "prompt": "clear transparent watercolor with thin crisp warm-brown outlines, fine visible paper grain, clean color edges with no bleeding, rich but clear colors, fine hair and fabric details, tiny sparkles on water and light.",
    "swatch": "#bfe3ee,#fdf3df",
    "tags": [
     "수채화",
@@ -52,7 +52,7 @@
    "group": "A",
    "name": "종이 질감 옅은 수채",
    "thumb": "thumbs/A3.jpg",
-   "prompt": "very light watercolor wash on textured paper, lots of white space, muted colors, quiet mood.",
+   "prompt": "light watercolor wash on textured paper with delicate clean pencil-thin lines, lots of white space, soft muted colors, the main subject drawn clearly and sharply, quiet mood.",
    "swatch": "#f3ece0,#d9d3c4",
    "tags": [
     "수채화",
@@ -79,7 +79,7 @@
    "group": "A",
    "name": "섬세한 선 웹툰",
    "thumb": "thumbs/A5.jpg",
-   "prompt": "fine line webtoon illustration, soft cel shading, warm golden light, gentle faces.",
+   "prompt": "fine line webtoon illustration with crisp thin brown lines, soft cel shading, individual hair strands, detailed clothing folds and knit texture, warm golden light, gentle natural faces.",
    "swatch": "#ffe2b8,#f1b98f",
    "tags": [
     "선화",
@@ -96,7 +96,7 @@
    "group": "A",
    "name": "부드러운 2D 동화",
    "thumb": "thumbs/A6.jpg",
-   "prompt": "flat 2D children's picture-book illustration in simple rounded shapes, flat solid colors, no outlines, no shading gradients, minimal details, cheerful and naive.",
+   "prompt": "warm hand-drawn 2D storybook animation look with simple rounded shapes, thin clean soft-brown outlines, clear warm colors, light simple shading, lovely small details and a cheerful feeling.",
    "swatch": "#ffe9a8,#bfe0b0",
    "tags": [
     "cute",
@@ -165,7 +165,7 @@
    "group": "A",
    "name": "애니 배경화",
    "thumb": "thumbs/A11.jpg",
-   "prompt": "hand-painted anime background art, rich detailed scenery, crisp sunlight and leaf shadows, big white clouds, vivid but natural greens and blues.",
+   "prompt": "hand-painted animation background art with rich detailed scenery, crisp sunlight and leaf shadows, clean edges, big white clouds, vivid but natural greens and blues, sharp wood, roof and stone textures.",
    "swatch": "#7fb6e6,#7cc08a",
    "tags": [
     "풍경",
@@ -183,7 +183,7 @@
    "group": "A",
    "name": "벚꽃 노을 풍경화",
    "thumb": "thumbs/A12.jpg",
-   "prompt": "painterly anime landscape with a wide open view, soft pink and peach sunset sky, glowing backlight, gentle lens flare, lush grass in the foreground.",
+   "prompt": "painterly animation landscape with a wide open view, soft pink and peach sunset sky, glowing backlight, clearly drawn grass and blossoms in the foreground, clean sharp main subject.",
    "swatch": "#ffc6c9,#ffe3b0",
    "tags": [
     "풍경",
@@ -401,7 +401,7 @@
    "id": "A26",
    "name": "청명 애니",
    "swatch": "#8fd16f,#cfeeff",
-   "prompt": "clean bright anime illustration with a fresh, clear feeling, crisp fine lines, vivid fresh greens and clear blues, soft natural daylight, detailed grass and leaves, calm and airy.",
+   "prompt": "clean bright hand-drawn animation illustration with a fresh, clear feeling, crisp fine brown lines, rich clear color contrast, fine hair strands, vivid fresh greens and clear blues, soft natural daylight, detailed grass and leaves, calm and airy.",
    "tags": [
     "청명애니",
     "청명산뜻",
@@ -569,7 +569,7 @@
    "thumb": "thumbs/A35.jpg",
    "swatch": "#ffe0c9,#c9f0d8",
    "added": "2026-12-30",
-   "prompt": "dreamy pastel interior illustration, soft mint, peach and cream colors, bright sunlight pouring in through an open window with sheer curtains, glossy floor with a gentle rainbow shimmer of reflected light, fresh flowers and plants, tidy and cozy.",
+   "prompt": "dreamy pastel interior illustration with clean thin outlines, soft mint, peach and cream colors, bright sunlight pouring in through an open window with sheer curtains, glossy floor with a gentle rainbow shimmer, clearly drawn fresh flowers, plants and wood grain, tidy and cozy.",
    "tags": [
     "집",
     "따스함",
@@ -586,7 +586,7 @@
    "thumb": "thumbs/A36.jpg",
    "swatch": "#fff3e6,#f2776b",
    "added": "2026-12-30",
-   "prompt": "top-down food illustration of the dishes in the photo, appetizing gouache-like painting with glossy sauce and clear details, the pans and plates decorated with small folk-style flower and heart patterns, on a cream background scattered with cheerful hand-drawn flowers, leaves, hearts and stars in pink, orange, blue and green.",
+   "prompt": "top-down food illustration of the dishes in the photo with thin clean brown lines, very appetizing rich colors, glossy sauce highlights, clear ingredient textures and light steam, the pans and plates decorated with small folk-style flower and heart patterns, on a cream background scattered with cheerful hand-drawn flowers, leaves, hearts and stars in pink, orange, blue and green.",
    "tags": [
     "요리",
     "레시피",
@@ -604,7 +604,7 @@
    "thumb": "thumbs/A37.jpg",
    "swatch": "#f9d9e2,#cfe8c9",
    "added": "2026-12-30",
-   "prompt": "soft pastel cottage-garden illustration, gentle watercolor and colored pencil, flowers blooming everywhere in pink, lavender and white, hazy glowing light, a cozy table in the foreground, a small house and pale sky in the misty distance, a few butterflies, tender and dreamy.",
+   "prompt": "soft pastel cottage-garden illustration in gentle watercolor and colored pencil with clean thin outlines, clearly drawn flowers blooming everywhere in pink, lavender and white, glowing light, a cozy sharp-focused table in the foreground, a small house and pale sky in the misty distance, a few butterflies, tender and dreamy.",
    "tags": [
     "풍경",
     "애니",
@@ -624,7 +624,7 @@
    "thumb": "thumbs/A38.jpg",
    "swatch": "#7fc66a,#b9a7e8",
    "added": "2026-12-30",
-   "prompt": "anime illustration of a person seen from behind walking lightly along a path, clean lines, crisp sunlight with clear cast shadows, vivid fresh greens, detailed rocks and grass, relaxed and cheerful.",
+   "prompt": "hand-drawn animation illustration of a person seen from behind walking lightly along a path, crisp clean brown lines, fine hair strands, crisp sunlight with clear cast shadows, vivid fresh greens, detailed rocks and grass, relaxed and cheerful.",
    "tags": [
     "뒷모습",
     "뒷모습(여)",
@@ -661,7 +661,7 @@
    "group": "B",
    "name": "창가 아침 햇살",
    "thumb": "thumbs/B2.jpg",
-   "prompt": "Add warm morning sunlight from a window, soft long shadows, light dust in the air.",
+   "prompt": "Add warm morning sunlight from a window, soft long shadows, clear bright highlights on wood, fabric and food, light dust in the air, with every detail staying crisp.",
    "swatch": "#fff1cf,#f4d9a8",
    "tags": [
     "따스함"
@@ -680,7 +680,7 @@
    "group": "B",
    "name": "노을 금빛",
    "thumb": "thumbs/B3.jpg",
-   "prompt": "Use golden hour light, warm rim light on edges, soft orange and pink sky.",
+   "prompt": "Use golden hour light, warm rim light on hair and edges, soft orange and pink sky, rich clear colors and crisp details.",
    "swatch": "#ffcf9a,#f59a8a",
    "tags": [
     "따스함",
@@ -729,7 +729,7 @@
    "group": "B",
    "name": "눈 오는 날",
    "thumb": "thumbs/B6.jpg",
-   "prompt": "Add soft snowfall with large flakes, warm lamp light, quiet mood.",
+   "prompt": "Add soft snowfall with large clean flakes, fresh white snow with pale blue shadows, warm lamp light and glowing windows, quiet cozy mood, the main subject crisp and clear.",
    "swatch": "#eef3f8,#f6d9a6",
    "tags": [
     "따스함",
@@ -772,7 +772,7 @@
    "group": "B",
    "name": "여름 맑은 하늘",
    "thumb": "thumbs/B9.jpg",
-   "prompt": "Use a clear blue sky with big white clouds, bright clean colors.",
+   "prompt": "Use a wide clear bright blue sky with clean white clouds, fresh strong daylight, bright clean colors and crisp distant scenery.",
    "swatch": "#7cc0f2,#ffffff",
    "tags": [
     "블루",
@@ -854,7 +854,7 @@
    "id": "B14",
    "name": "석양",
    "swatch": "#ff9a5c,#c76aa0",
-   "prompt": "Make it a vivid sunset scene: the sun low on the horizon, glowing orange, pink and purple sky with soft layered clouds, warm golden reflection on water or ground, the subject softly back-lit with a warm rim of light.",
+   "prompt": "Make it a brilliant low-sun scene over the horizon: the sun large and dazzling, glowing gold, orange and pink sky with soft layered clouds, a shining golden light path on water or ground, the subject softly back-lit with a warm rim of light and still clearly drawn.",
    "tags": [
     "석양",
     "따스함",
