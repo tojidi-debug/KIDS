@@ -26,7 +26,7 @@ def crack(k):
   return y+bg*np.sin(2*np.pi*r.uniform(*bd)*t)*np.exp(-t/.016)
 # 무엇이 주로 타는지 20~45초마다 천천히 바뀐다. 전체 크기는 위아래 2dB 안에서만 흔들린다
 W={k:slow(.15,1,T//28)**1.5 for k in KIND};W['마른잎']=W['마른잎']**2*.6
-V=10**(slow(-2,2,T//16)/20);names=list(KIND);LOG=[]
+V=10**(slow(-1.5,1.5,T//16)/20);names=list(KIND);LOG=[]
 t=0
 while t<T:
   i=min(N-1,int(t*SR));w=np.array([W[k][i] for k in names]);k=names[r.choice(4,p=w/w.sum())];_,_,_,g,cn,gap,rest,_,_=KIND[k]
@@ -35,8 +35,8 @@ while t<T:
     env=.65+.35*np.sin(np.pi*(j+.5)/m)                                  # 몰려 날 때 살짝 커졌다 작아짐
     add(crack(k),s,min(g*2.1,g*r.lognormal(0,.38))*env*V[i],np.clip(p+r.normal(0,.07),.15,.85));s+=gap*r.gamma(1.8,.55)
   if r.random()<.10:add(crack('참나무'),s+r.uniform(.1,.5),r.uniform(.07,.10)*V[i],p)   # 어쩌다 툭
-  t=s+rest*r.gamma(2.2,.5)
-for _ in range(int(T*5)):add(crack(names[r.integers(0,3)]),r.uniform(0,T),r.lognormal(-4.9,.4),r.uniform(.25,.75))   # 아주 작은 잔불
+  t=s+rest*.5*r.gamma(3,.33)
+for _ in range(int(T*14)):add(crack(names[r.integers(0,3)]),r.uniform(0,T),r.lognormal(-4.6,.45),r.uniform(.25,.75))   # 아주 작은 잔불
 # 귀뚜라미: 조용하지만 또렷하게, 가끔. 시각을 cricket.json에 적어 백이 귀 쫑긋과 맞춘다
 CR=[];t=14;far=0
 while t<T-12:
