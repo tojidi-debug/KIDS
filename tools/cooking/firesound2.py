@@ -44,14 +44,16 @@ while t<T-12:
   d=r.uniform(4,7);i=int(t*SR);n=int(d*SR);e=np.sin(np.pi*np.linspace(0,1,n))**2*r.uniform(.0028,.0045)
   for c in(0,1):O[c,i:i+n]+=w[c][i:i+n]*e
   t+=d+r.uniform(75,130)
-# 귀뚜라미: 아주 작게, 가끔
-t=9
-while t<T-6:
-  f=r.uniform(4100,4400);p=r.choice([.2,.8]);g=r.uniform(.0035,.006)
-  for j in range(r.integers(3,7)):
-    for q in range(3):
-      n=int(.022*SR);x=np.arange(n)/SR;add(np.sin(2*np.pi*f*x)*np.sin(np.pi*np.linspace(0,1,n))**2,t+j*.62+q*.034,g,p)
-  t+=r.uniform(16,34)
+# 귀뚜라미: 조용하지만 또렷하게, 가끔. 시각을 cricket.json에 적어 백이 귀 쫑긋과 맞춘다
+CR=[];t=14;far=0
+while t<T-12:
+  f=r.uniform(3900,4300);p=r.uniform(.66,.80);g=r.uniform(.020,.026)*(1 if far%3 else 1.15);m=int(r.integers(4,8));CR.append([round(t,2),round(t+m*.58,2)]);far+=1
+  for j in range(m):
+    e=.7+.3*np.sin(np.pi*(j+.5)/m)
+    for q in range(4):
+      n=int(.026*SR);x=np.arange(n)/SR;add((np.sin(2*np.pi*f*x)+.18*np.sin(4*np.pi*f*x))*np.sin(np.pi*np.linspace(0,1,n))**1.5,t+j*.58+q*.036,g*e,p)
+  t+=r.uniform(20,38)
+import json;json.dump(CR,open('cricket.json','w'));print('귀뚜라미',len(CR),'번',CR[:5])
 from collections import Counter;print(Counter(k for _,k in LOG))
 rms=np.sqrt((O**2).mean());O*=10**(-28/20)/rms;pk=.36;O=np.where(np.abs(O)>pk*.6,np.sign(O)*(pk*.6+pk*.4*np.tanh((np.abs(O)-pk*.6)/(pk*.4))),O)
 sf.write(sys.argv[2],O.T.astype(np.float32),SR,subtype='PCM_16');print(T,'초 최고',round(20*np.log10(np.abs(O).max()),1),'dB, 이음매 차이',np.abs(O[:,0]-O[:,-1]).max().round(4))
