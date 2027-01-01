@@ -8,6 +8,16 @@ def cuts(p):
   return [float(x) for x in re.findall(r'pts_time:([\d.]+)',o) if float(x)>.5]
 V='scale=1080:1920:flags=lanczos,unsharp=5:5:0.45,fps=30,drawtext=fontfile=/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc:text=AI 영상 · Gemini:x=36:y=44:fontsize=24:fontcolor=white@0.85:borderw=2:bordercolor=black@0.35,format=yuv420p'
 E='-c:v libx264 -crf 17 -preset veryfast -pix_fmt yuv420p -video_track_timescale 15360'.split()
+# 추가 인자 예: keepA=1,2,4 -> A에서 1,2,4번째 장면만 쓴다(한 편 20~30초 맞추기)
+def keep(p,name,ids):
+  e=[0]+cuts(p)+[min(10.0,dur(p))];f=''.join(f"[0:v]trim={e[i-1]:.4f}:{e[i]:.4f},setpts=PTS-STARTPTS[v{k}];[0:a]atrim={e[i-1]:.4f}:{e[i]:.4f},asetpts=PTS-STARTPTS,afade=t=in:d=0.03[a{k}];" for k,i in enumerate(ids))
+  f+=''.join(f'[v{k}][a{k}]' for k in range(len(ids)))+f'concat=n={len(ids)}:v=1:a=1[v][a]';o=f'keep{name}.mp4';sp.run(['ffmpeg','-v','error','-y','-i',p,'-filter_complex',f,'-map','[v]','-map','[a]','-c:v','libx264','-crf','14','-preset','veryfast','-c:a','aac','-b:a','256k',o],check=True);return o
+for z in [z for z in sys.argv[7:] if z.startswith('keep')]:
+  n=z[4];ids=[int(x) for x in z[6:].split(',')]
+  if n=='A':A=keep(A,n,ids)
+  if n=='B':B=keep(B,n,ids)
+  if n=='C':C=keep(C,n,ids)
+sys.argv=[z for z in sys.argv if not z.startswith('keep')]
 T=0;parts=[];au=[];seg=[]
 for i,p in enumerate((A,B,C)):
   if p=='-':continue
