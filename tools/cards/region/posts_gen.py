@@ -6,13 +6,14 @@ from mk10 import card,cover
 _F=mk10.F; COL={'f':(232,138,120,240),'c':(126,160,120,235),'g':(190,150,200,240)}
 D=((700,420),(800,740)); A=(700,420); POS={}
 GPT=set('cj_f2_4 cj_f2_5 cj_f2_0 cj_c2_3 cj_c2_4 cj_c2_5 cj_c2_0 cj_g2_4 cj_g2_5 cj_g2_0'.split())
-TL=lambda n:'ChatGPT' if (n in GPT or n.startswith(('sc_','gs_'))) else 'Gemini'
+TL=lambda n:'ChatGPT' if (n in GPT or n.startswith(('sc_','gs_','mg_','sd_'))) else 'Gemini'
 def run(dirn,place,keys):
     os.chdir(dirn); sys.path.insert(0,dirn)
     P=importlib.import_module('data').P
     if os.path.exists('pos.py'): exec(open('pos.py').read(),{'POS':POS,'A':A})
     for k in keys:
         reg,title,L=P[k]; sr='카카오맵 외 (2026.12)' if k[3]!='g' else ('카카오맵, 서울시 자료 (2026.12)' if k.startswith('cj_') else '카카오맵, 한국관광공사 외 (2026.12)')
+        if k.startswith(('mg_','sd_')): sr='카카오맵 외 (2027.01)'
         for i,(n,tags,addr,rows,bub,lab,tip) in enumerate(L,1):
             s=f'img/{k}_{i}.jpg'
             if not os.path.exists(s): continue
