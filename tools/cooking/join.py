@@ -53,4 +53,4 @@ ns={};exec(src,ns);exec(open('sound.py').read()[open('sound.py').read().index('#
 tt=np.arange(M)/SR;P=np.zeros(M)
 q=PS.press_sound(SR);i=int(PT*SR);n=min(len(q),M-i);P[i:i+n]=q[:n]*.1
 y=(m+F+P)*np.clip(tt/.3,0,1)*np.clip((T-tt)/1.2,0,1);y*=.8/np.abs(y).max();sf.write('pa.wav',y.T,SR)
-sp.run(['ffmpeg','-v','error','-y','-i','pv.mp4','-i','pa.wav','-c:v','copy','-af','loudnorm=I=-17:TP=-1.5:LRA=9','-ar','44100','-c:a','aac','-b:a','192k','-shortest','-movflags','+faststart',OUT],check=True);print(OUT,round(T,2))
+sp.run(['ffmpeg','-v','error','-y','-i','pv.mp4','-i','pa.wav','-c:v','copy','-af','loudnorm=I=-17:TP=-2:LRA=9,aresample=176400,alimiter=limit=0.76:level=disabled:attack=2:release=60,aresample=44100','-ar','44100','-c:a','aac','-b:a','192k','-shortest','-movflags','+faststart',OUT],check=True);print(OUT,round(T,2))

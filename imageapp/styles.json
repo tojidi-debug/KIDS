@@ -1,5 +1,5 @@
 {
- "version": 10,
+ "version": 11,
  "templates": {
   "A": "First study the attached photo carefully: the main subject, its pose and expression, every object, the composition, the camera angle and the direction of the light. Then redraw the whole photo as an illustration in the style described below.\n\nKeep exactly as in the photo: the main subject and what it is doing, the number and placement of people and objects, the composition and framing, the camera angle, and where the light comes from. Do not move, remove or replace anything, and do not invent new objects that change the meaning of the scene.\n\nStyle to apply: {prompt} Make the result refined and beautiful: harmonious rich clear colors, clean confident edges, carefully drawn details and readable surface textures (hair strands, fabric, wood grain, leaves, glossy food) only as far as the style allows, so that the special medium of this style stays clearly recognizable, soft flattering light, the main subject in clear sharp focus, and a polished finish like a frame from a finely made hand-drawn animation film or a high-quality art book.\n\nApply this style to the entire image evenly, the background included, so that nothing looks pasted on and no part is left looking like the original photo. Colors, line quality and texture should be consistent across the whole picture. Keep shapes clean and readable, with no smearing, no melted details and no distorted hands or faces. {face}{multi}\nDo not add any text, letters, captions, logos, signatures or watermarks, and do not add people who are not in the photo.\n\nOutput: one finished, high-quality {ratio} image.",
   "B": "First study the attached photo carefully: the main subject, the composition, the colors and the direction of the light. Then make a new version of the same picture with the light and atmosphere described below.\n\nKeep exactly as in the photo: the main subject and what it is doing, the number and placement of people and objects, the composition, the framing and the camera angle. Do not move, remove or replace anything.\n\nLight and atmosphere to apply: {prompt} Make the result refined and beautiful: harmonious rich clear colors, clean confident edges, carefully drawn details and readable surface textures (hair strands, fabric, wood grain, leaves, glossy food) only as far as the style allows, so that the special medium of this style stays clearly recognizable, soft flattering light, the main subject in clear sharp focus, and a polished finish like a frame from a finely made hand-drawn animation film or a high-quality art book.\n\nLet the new light affect everything consistently: highlights, shadows, reflections and the overall color tone should all agree with it, so the result looks like the scene was really captured in that moment. Keep it gentle and softly illustrated rather than harshly photorealistic, with clean details and no smearing. {face}{multi}\nDo not add any text, letters, logos or watermarks, and do not add people who are not in the photo.\n\nOutput: one finished, high-quality {ratio} image.",
@@ -1323,6 +1323,286 @@
    "group": "F",
    "thumb": "thumbs/F3.jpg",
    "added": "2026-12-30"
+  },
+  {
+   "id": "A39",
+   "group": "A",
+   "name": "빈티지 유화 정원",
+   "thumb": "",
+   "prompt": "soft impressionist oil painting with visible gentle brushwork, faded pastel roses, cream and dusty pink with quiet sage green, antique afternoon light, the main subject painted with clear edges.",
+   "tags": [
+    "유화",
+    "핑크",
+    "꽃",
+    "따스함",
+    "고양이"
+   ],
+   "swatch": "#f0d9d3,#c9d3bf",
+   "added": "2027-01-01"
+  },
+  {
+   "id": "A40",
+   "group": "A",
+   "name": "눈 덮인 시골집",
+   "thumb": "",
+   "prompt": "cozy snowy countryside illustration, thick clean snow on roofs and pine trees, pale violet and peach winter sky, thin smoke from a chimney, small warm window light, crisp brown outlines and calm open space.",
+   "tags": [
+    "겨울",
+    "눈",
+    "집",
+    "따스함",
+    "풍경"
+   ],
+   "swatch": "#cfd6ef,#f6cdb8",
+   "added": "2027-01-01"
+  },
+  {
+   "id": "A41",
+   "group": "A",
+   "name": "눈 내린 밤 골목",
+   "thumb": "",
+   "prompt": "quiet snowy night street illustration, deep blue sky, a few warm lamps reflected on a small stream, snow resting on roofs and branches, sharply drawn details, restful mood.",
+   "tags": [
+    "겨울",
+    "눈",
+    "밤",
+    "풍경",
+    "따스함"
+   ],
+   "swatch": "#2f3f78,#f2c27a",
+   "added": "2027-01-01"
+  },
+  {
+   "id": "A42",
+   "group": "A",
+   "name": "안개 들판 감성 일러스트",
+   "thumb": "",
+   "prompt": "muted matte illustration in soft grey green and mauve, light morning mist over a wide field, simple clothing folds drawn with fine lines, lots of quiet space around the subject.",
+   "tags": [
+    "감성",
+    "풍경",
+    "차분함",
+    "뒷모습(여)"
+   ],
+   "swatch": "#b9c2bb,#a88f98",
+   "added": "2027-01-01"
+  },
+  {
+   "id": "A43",
+   "group": "A",
+   "name": "나무 그늘 여름 바다",
+   "thumb": "",
+   "prompt": "lush summer illustration seen from under a big tree, dappled sunlight on grass, sparkling turquoise sea in the distance, fresh saturated greens, clean bright details.",
+   "tags": [
+    "여름",
+    "초록",
+    "풍경",
+    "청명애니",
+    "하늘"
+   ],
+   "swatch": "#5fae6b,#7fd0dc",
+   "added": "2027-01-01"
+  },
+  {
+   "id": "A44",
+   "group": "A",
+   "name": "겹종이 입체",
+   "thumb": "",
+   "prompt": "layered cut paper scene made of many stacked sheets, clean cut edges, small soft shadows between the layers, limited palette of coral, peach and leaf green.",
+   "tags": [
+    "종이",
+    "귀여움",
+    "초록",
+    "핑크"
+   ],
+   "swatch": "#f26e55,#b1d794",
+   "added": "2027-01-01"
+  },
+  {
+   "id": "A45",
+   "group": "A",
+   "name": "마른 붓 먹그림",
+   "thumb": "",
+   "prompt": "dry brush ink painting on warm white paper, rough broken black strokes, confident simple shapes, large empty space, one small muted red accent.",
+   "tags": [
+    "흑백",
+    "먹",
+    "차분함"
+   ],
+   "swatch": "#efe9dd,#2b2b2b",
+   "added": "2027-01-01"
+  },
+  {
+   "id": "A46",
+   "group": "A",
+   "name": "목판화",
+   "thumb": "",
+   "prompt": "woodblock print with carved line texture, flat layered colors, strong simple outlines, slightly uneven ink, indigo, rust and cream palette.",
+   "tags": [
+    "판화",
+    "풍경",
+    "빈티지"
+   ],
+   "swatch": "#33517a,#d9825b",
+   "added": "2027-01-01"
+  },
+  {
+   "id": "A47",
+   "group": "A",
+   "name": "리소그래프 인쇄",
+   "thumb": "",
+   "prompt": "risograph print look with two or three spot colors, fine grain dots, slight color misregistration, flat friendly shapes on off-white paper.",
+   "tags": [
+    "판화",
+    "귀여움",
+    "빈티지"
+   ],
+   "swatch": "#ff6f61,#3d7ea6",
+   "added": "2027-01-01"
+  },
+  {
+   "id": "A48",
+   "group": "A",
+   "name": "청사진 (푸른 인화)",
+   "thumb": "",
+   "prompt": "cyanotype print, deep prussian blue background with soft white shapes, delicate botanical detail, handmade paper edge.",
+   "tags": [
+    "blue",
+    "꽃",
+    "빈티지"
+   ],
+   "swatch": "#1d4f8c,#eef3f7",
+   "added": "2027-01-01"
+  },
+  {
+   "id": "A49",
+   "group": "A",
+   "name": "스테인드글라스",
+   "thumb": "",
+   "prompt": "stained glass illustration with clear dark leading lines, glowing jewel colors, sunlight passing through and casting colored light on nearby surfaces.",
+   "tags": [
+    "반짝임",
+    "선명함",
+    "꽃"
+   ],
+   "swatch": "#d9a520,#3b7fb5",
+   "added": "2027-01-01"
+  },
+  {
+   "id": "A50",
+   "group": "A",
+   "name": "김 오르는 음식 클로즈업",
+   "thumb": "",
+   "prompt": "warm hand-drawn food illustration, close view, glossy sauce and clearly separate ingredients, soft natural steam rising, wooden table and side window light, appetizing warm browns and fresh greens.",
+   "tags": [
+    "요리",
+    "레시피",
+    "따스함"
+   ],
+   "swatch": "#c98a4b,#8fae5a",
+   "added": "2027-01-01"
+  },
+  {
+   "id": "B15",
+   "group": "B",
+   "name": "큰 눈송이 겨울",
+   "thumb": "",
+   "prompt": "Make it a calm snowy day: large, clearly shaped snowflakes at different distances, a little snow resting on hair, shoulders and branches, cool blue-white light with a small warm accent, every flake sharp and separate.",
+   "tags": [
+    "눈",
+    "겨울",
+    "감성",
+    "blue"
+   ],
+   "swatch": "#cfe0f2,#f5e3d0",
+   "added": "2027-01-01"
+  },
+  {
+   "id": "B16",
+   "group": "B",
+   "name": "달빛 도시 야경",
+   "thumb": "",
+   "prompt": "Make it a clear night with a bright full moon, layered clouds, and many small warm city lights reflected on water, deep blue tones, every light crisp and separate.",
+   "tags": [
+    "밤",
+    "도시",
+    "반짝임",
+    "blue"
+   ],
+   "swatch": "#1e2f5e,#ffd58a",
+   "added": "2027-01-01"
+  },
+  {
+   "id": "B17",
+   "group": "B",
+   "name": "보랏빛 노을",
+   "thumb": "",
+   "prompt": "Make it dusk with violet, magenta and orange clouds, warm lights just switched on in windows, and a soft colored reflection on shiny surfaces.",
+   "tags": [
+    "석양",
+    "핑크",
+    "감성",
+    "하늘"
+   ],
+   "swatch": "#8b5fb0,#ff9e7a",
+   "added": "2027-01-01"
+  },
+  {
+   "id": "B18",
+   "group": "B",
+   "name": "단풍 역광",
+   "thumb": "",
+   "prompt": "Make it a bright autumn day with sunlight shining through red and orange maple leaves, glowing leaf edges, clear blue sky behind and light shadows on the subject.",
+   "tags": [
+    "가을",
+    "red",
+    "따스함"
+   ],
+   "swatch": "#d9482b,#f2a23c",
+   "added": "2027-01-01"
+  },
+  {
+   "id": "B19",
+   "group": "B",
+   "name": "은빛 서리 아침",
+   "thumb": "",
+   "prompt": "Make it a frosty winter morning: fine white frost on branches and grass, deep blue background, low pale sunlight and tiny crisp sparkles.",
+   "tags": [
+    "겨울",
+    "반짝임",
+    "blue"
+   ],
+   "swatch": "#4a6fa5,#eaf1f8",
+   "added": "2027-01-01"
+  },
+  {
+   "id": "B20",
+   "group": "B",
+   "name": "숲속 빛줄기",
+   "thumb": "",
+   "prompt": "Make it a deep green forest with clear beams of sunlight coming through the leaves, bright patches on water and ground, fresh and peaceful.",
+   "tags": [
+    "초록",
+    "풍경",
+    "따스함",
+    "반짝임"
+   ],
+   "swatch": "#2f6b46,#d8e8a0",
+   "added": "2027-01-01"
+  },
+  {
+   "id": "B21",
+   "group": "B",
+   "name": "아늑한 램프빛",
+   "thumb": "",
+   "prompt": "Make it a cozy indoor evening: warm low color temperature from one or two visible lamps, light fading gently with distance, soft bounce light on nearby walls, a thin warm rim light on the subject, cool dusk outside the window.",
+   "tags": [
+    "따스함",
+    "집",
+    "밤"
+   ],
+   "swatch": "#d98b3a,#3b4a6b",
+   "added": "2027-01-01"
   }
  ],
  "strength": {
