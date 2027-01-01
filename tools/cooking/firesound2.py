@@ -12,8 +12,8 @@ def slow(lo,hi,n):                      # 천천히 변하는 크기(정수 주�
 # 불이 타는 낮은 소리
 fl=slow(.55,1,T//3)
 for c in(0,1):
-  O[c]+=noise(lambda f:np.exp(-((np.log2(np.maximum(f,1)/130))/1.1)**2))*fl*.011
-  O[c]+=noise(lambda f:np.exp(-((np.log2(np.maximum(f,1)/900))/1.3)**2))*fl*.0045
+  O[c]+=noise(lambda f:np.exp(-((np.log2(np.maximum(f,1)/95))/.55)**2))*fl*.0035
+  O[c]+=noise(lambda f:np.exp(-((np.log2(np.maximum(f,1)/300))/.7)**2))*fl*.00075
 sos=lambda a,b:butter(2,[a,b],'band',fs=SR,output='sos')
 # 타는 것 4가지: (이름, 낮은 쪽, 높은 쪽, 길이초, 크기, 몰려 나는 수, 사이 간격초, 쉬는 시간초, 몸통 울림Hz, 울림 세기)
 KIND={'소나무':((1500,2600),(6000,9500),(.008,.020),.040,(3,10),.060,.60,(420,700),.12),   # 송진: 맑고 잦은 타닥
@@ -37,13 +37,6 @@ while t<T:
   if r.random()<.10:add(crack('참나무'),s+r.uniform(.1,.5),r.uniform(.07,.10)*V[i],p)   # 어쩌다 툭
   t=s+rest*r.gamma(2.2,.5)
 for _ in range(int(T*5)):add(crack(names[r.integers(0,3)]),r.uniform(0,T),r.lognormal(-4.9,.4),r.uniform(.25,.75))   # 아주 작은 잔불
-# 바람: 어쩌다 한 번
-w=[noise(lambda f:np.exp(-((np.log2(np.maximum(f,1)/320))/.9)**2)) for _ in(0,1)];k=0
-t=42
-while t<T-12:
-  d=r.uniform(4,7);i=int(t*SR);n=int(d*SR);e=np.sin(np.pi*np.linspace(0,1,n))**2*r.uniform(.0028,.0045)
-  for c in(0,1):O[c,i:i+n]+=w[c][i:i+n]*e
-  t+=d+r.uniform(75,130)
 # 귀뚜라미: 조용하지만 또렷하게, 가끔. 시각을 cricket.json에 적어 백이 귀 쫑긋과 맞춘다
 CR=[];t=14;far=0
 while t<T-12:
@@ -55,5 +48,5 @@ while t<T-12:
   t+=r.uniform(20,38)
 import json;json.dump(CR,open('cricket.json','w'));print('귀뚜라미',len(CR),'번',CR[:5])
 from collections import Counter;print(Counter(k for _,k in LOG))
-rms=np.sqrt((O**2).mean());O*=10**(-28/20)/rms;pk=.36;O=np.where(np.abs(O)>pk*.6,np.sign(O)*(pk*.6+pk*.4*np.tanh((np.abs(O)-pk*.6)/(pk*.4))),O)
+O*=3.6;pk=.36;O=np.where(np.abs(O)>pk*.6,np.sign(O)*(pk*.6+pk*.4*np.tanh((np.abs(O)-pk*.6)/(pk*.4))),O)
 sf.write(sys.argv[2],O.T.astype(np.float32),SR,subtype='PCM_16');print(T,'초 최고',round(20*np.log10(np.abs(O).max()),1),'dB, 이음매 차이',np.abs(O[:,0]-O[:,-1]).max().round(4))
