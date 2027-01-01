@@ -17,15 +17,20 @@ for x,y,a in S:
 # 눈: 아주 적게, 천천히. T초에 정수 번 내려와 이어진다
 FL=[(r.uniform(0,W),r.uniform(0,H),int(r.integers(2,4)),r.uniform(1.4,2.8),r.uniform(6,16),r.uniform(0,6.28),r.uniform(.35,.7),int(r.integers(2,5))) for _ in range(26)]
 ff=P.Popen(['ffmpeg','-y','-v','error','-f','rawvideo','-pix_fmt','bgr24','-s',f'{W}x{H}','-r',str(FPS),'-i','-','-i',snd,'-t',f'{T:.4f}','-vf','scale=out_color_matrix=bt709:out_range=tv,format=yuv420p','-c:v','libx264','-crf','17','-preset','medium','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-c:a','aac','-b:a','192k','-movflags','+faststart',out],stdin=P.PIPE)
-n=0
-for f,a,b in clips:
+n=0;X=6                                      # 이음매 6장(0.25초)은 다음 영상의 바로 앞 장면과 섞어 툭 바뀌지 않게
+def grab(f,i):
+  v=cv2.VideoCapture(f);v.set(1,i);return v.read()[1]
+for ci,(f,a,b) in enumerate(clips):
+  nf,na,_=clips[(ci+1)%len(clips)];ns=round(float(na)*FPS);cnt=round((float(b)-float(a))*FPS);PR=[grab(nf,ns-X+j) for j in range(X)] if ns>=X else None;q=-1
   v=cv2.VideoCapture(f);fps=v.get(5);want=[float(a)+i/FPS for i in range(round((float(b)-float(a))*FPS))];i=-1;fr=None
   for t in want:
     while i<round(t*fps):
       ok,g=v.read()
       if not ok:break
       fr=g;i+=1
-    o=cv2.resize(fr,(W,H),interpolation=cv2.INTER_LANCZOS4).astype(np.float32);b0=cv2.GaussianBlur(o,(0,0),1.4);o=np.clip(o+.45*(o-b0),0,255)
+    q+=1;u=fr
+    if PR and q>=cnt-X:w=(q-(cnt-X)+1)/(X+1);u=cv2.addWeighted(fr,1-w,PR[q-(cnt-X)],w,0)
+    o=cv2.resize(u,(W,H),interpolation=cv2.INTER_LANCZOS4).astype(np.float32);b0=cv2.GaussianBlur(o,(0,0),1.4);o=np.clip(o+.45*(o-b0),0,255)
     p=n/N;sk=cl.astype(np.float32).copy()
     for x0,y0,x1,y1,g,k,ph in star:
       e=.5+.5*np.sin(2*np.pi*k*p+ph);sk[y0:y1,x0:x1]+=g*(.12+.95*e**2)
