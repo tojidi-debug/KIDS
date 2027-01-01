@@ -31,8 +31,8 @@ for xx in [*range(84,420,22),*range(656,996,22)]:d.line((xx,650,xx+11,650),fill=
 for i,t in enumerate(['숙주는 데쳐 다지고, 두부와 김치는 물기를 꼭 짜요','고기와 파, 마늘, 참기름을 넣고 섞어 만두소를 만들어요','만두피에 한 큰술씩 넣고, 가장자리에 물을 발라 빚어요','육수가 끓으면 만두를 넣고 끓여요','대파와 국간장을 넣고, 지단과 김을 올려요']):
   yy=676+i*66;d.ellipse((84,yy,126,yy+42),fill=K.CORAL);n=F(26);w=d.textlength(str(i+1),font=n);d.text((105-w/2,yy+4),str(i+1),font=n,fill=K.WHITE);d.text((146,yy),t,font=F(36),fill=K.INK,stroke_width=4,stroke_fill=(255,249,236,215))
 O=Image.alpha_composite(B,L)
-S=sign(KIND,1.0 if KIND!='B' else .92,light=True)
-G=Image.new('RGBA',(W,H),(0,0,0,0));X=W-S.width-36;Y=H-S.height-(26 if KIND!='B' else 20)
-G.alpha_composite(S,(X,Y));O=Image.alpha_composite(O,G);d=ImageDraw.Draw(O)
+if KIND!='N':
+  S=sign(KIND,1.0 if KIND!='B' else .92,light=True);G=Image.new('RGBA',(W,H),(0,0,0,0));G.alpha_composite(S,(W-S.width-36,H-S.height-(26 if KIND!='B' else 20)));O=Image.alpha_composite(O,G)
+d=ImageDraw.Draw(O)
 d.text((40,1892),'참고 레시피: 만개의레시피 4447988, 7068197   AI 이미지 · Gemini',font=F(15),fill=(80,52,34,210),anchor='lm')
 O.convert('RGB').save(f'만둣국 레시피 한 장 {KIND}.png');O.convert('RGB').resize((540,960)).save(f'clips/r5{KIND}.jpg')

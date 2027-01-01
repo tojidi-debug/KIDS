@@ -19,7 +19,7 @@ for i,p in enumerate((A,B,C)):
       vf=f"split[a][b];[b]crop=iw*{q}:ih*{q}:iw*{(1-q)/2}:ih*{(1-q)*float(o)},scale=720:1280:flags=lanczos[b2];[a][b2]overlay=enable='between(t,{e[n]-.01},{e[n+1]-.02})',"+vf
   sp.run(['ffmpeg','-v','error','-y','-i',p,'-t',str(d),'-an','-filter_complex',vf,*E,f'p{i}.mp4'],check=True)
   sp.run(['ffmpeg','-v','error','-y','-i',p,'-t',str(d),'-vn','-ac','2','-ar','44100',f'p{i}.wav'],check=False);parts.append(f'p{i}.mp4');au.append((T,f'p{i}.wav'));T+=dur(f'p{i}.mp4')
-sp.run(['ffmpeg','-v','error','-y','-framerate','30','-i',R,'-vf',f'format=yuv420p,loop=-1:1,trim=duration={RT}',*E,'p3.mp4'],check=True);parts.append('p3.mp4');T+=RT
+(sp.run(['cp',R,'p3.mp4'],check=True) if R.endswith('.mp4') else sp.run(['ffmpeg','-v','error','-y','-framerate','30','-i',R,'-vf',f'format=yuv420p,loop=-1:1,trim=duration={RT}',*E,'p3.mp4'],check=True));parts.append('p3.mp4');T+=RT
 open('l.txt','w').write(''.join(f"file '{p}'\n" for p in parts));sp.run('ffmpeg -v error -y -f concat -safe 0 -i l.txt -c copy pv.mp4'.split(),check=True)
 SR=44100;M=int(T*SR);F=np.zeros((2,M))
 for t,p in au:
@@ -33,5 +33,8 @@ h=np.hanning(int(.12*SR));G=np.convolve(np.pad(G,len(h)//2,mode='edge'),h/h.sum(
 g=np.sqrt((F**2).mean())+1e-9;F=np.tanh(F/g*.035/.3)*.3
 ARG=sys.argv;sys.argv=['x','plan'];src=open('sound.py').read().split('# 장면 이름')[0].replace('import film,','import ').replace('T=film.TT','T=%f'%T)
 ns={};exec(src,ns);exec(open('sound.py').read()[open('sound.py').read().index('# --- 음악'):].split("if __name__")[0],ns);m=ns['music'](MOOD)*.026
-tt=np.arange(M)/SR;y=(m+F)*np.clip(tt/.3,0,1)*np.clip((T-tt)/1.2,0,1);y*=.8/np.abs(y).max();sf.write('pa.wav',y.T,SR)
+tt=np.arange(M)/SR;P=np.zeros(M)
+if R.endswith('.mp4'):
+  import stamp;q=stamp.pops(SR);i=int((T-RT)*SR);n=min(len(q),M-i);P[i:i+n]=q[:n]*.09
+y=(m+F+P)*np.clip(tt/.3,0,1)*np.clip((T-tt)/1.2,0,1);y*=.8/np.abs(y).max();sf.write('pa.wav',y.T,SR)
 sp.run(['ffmpeg','-v','error','-y','-i','pv.mp4','-i','pa.wav','-c:v','copy','-af','loudnorm=I=-17:TP=-1.5:LRA=9','-ar','44100','-c:a','aac','-b:a','192k','-shortest','-movflags','+faststart',OUT],check=True);print(OUT,round(T,2))

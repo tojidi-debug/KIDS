@@ -18,5 +18,5 @@ for col,x0,x1 in((A,84,500),(C,580,996)):
 for xx in range(84,996,22):d.line((xx,566,xx+11,566),fill=(98,76,64,110),width=2)
 for i,t in enumerate(['시금치를 다듬어 씻고 물기를 빼요','육수에 된장을 풀어요 (된장 짠맛에 맞춰 조절)','국물이 팔팔 끓으면 시금치를 모두 넣어요','다진 마늘, 고춧가루, 고추장을 넣어요','대파, 청양고추를 넣고 한소끔 끓여요']):
   y=598+i*68;d.ellipse((84,y,126,y+42),fill=K.CORAL);n=F(26);w=d.textlength(str(i+1),font=n);d.text((105-w/2,y+4),str(i+1),font=n,fill=K.WHITE);d.text((148,y),t,font=F(37),fill=K.INK)
-O=Image.alpha_composite(B,L);d=ImageDraw.Draw(O);d.text((W/2,1890),'참고 레시피: 만개의레시피 시금치 된장국 끓이는 법 (6909657)   AI 이미지 · Gemini',font=F(15),fill=(90,60,40,190),anchor='mm')
+O=Image.alpha_composite(B,L);d=ImageDraw.Draw(O);d.text((40,1892),'참고 레시피: 만개의레시피 시금치 된장국 끓이는 법 (6909657)   AI 이미지 · Gemini',font=F(15),fill=(90,60,40,190),anchor='lm')
 O.convert('RGB').save('시금치된장국 레시피 한 장.png');O.convert('RGB').resize((540,960)).save('clips/r4.jpg')
