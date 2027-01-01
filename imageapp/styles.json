@@ -1,8 +1,8 @@
 {
- "version": 9,
+ "version": 10,
  "templates": {
-  "A": "First study the attached photo carefully: the main subject, its pose and expression, every object, the composition, the camera angle and the direction of the light. Then redraw the whole photo as an illustration in the style described below.\n\nKeep exactly as in the photo: the main subject and what it is doing, the number and placement of people and objects, the composition and framing, the camera angle, and where the light comes from. Do not move, remove or replace anything, and do not invent new objects that change the meaning of the scene.\n\nStyle to apply: {prompt} Make the result refined and beautiful: harmonious rich clear colors, clean confident edges, carefully drawn details and readable surface textures (hair strands, fabric, wood grain, leaves, glossy food) wherever the style allows, soft flattering light, the main subject in clear sharp focus, and a polished finish like a frame from a finely made hand-drawn animation film or a high-quality art book.\n\nApply this style to the entire image evenly, the background included, so that nothing looks pasted on and no part is left looking like the original photo. Colors, line quality and texture should be consistent across the whole picture. Keep shapes clean and readable, with no smearing, no melted details and no distorted hands or faces. {face}{multi}\nDo not add any text, letters, captions, logos, signatures or watermarks, and do not add people who are not in the photo.\n\nOutput: one finished, high-quality {ratio} image.",
-  "B": "First study the attached photo carefully: the main subject, the composition, the colors and the direction of the light. Then make a new version of the same picture with the light and atmosphere described below.\n\nKeep exactly as in the photo: the main subject and what it is doing, the number and placement of people and objects, the composition, the framing and the camera angle. Do not move, remove or replace anything.\n\nLight and atmosphere to apply: {prompt} Make the result refined and beautiful: harmonious rich clear colors, clean confident edges, carefully drawn details and readable surface textures (hair strands, fabric, wood grain, leaves, glossy food) wherever the style allows, soft flattering light, the main subject in clear sharp focus, and a polished finish like a frame from a finely made hand-drawn animation film or a high-quality art book.\n\nLet the new light affect everything consistently: highlights, shadows, reflections and the overall color tone should all agree with it, so the result looks like the scene was really captured in that moment. Keep it gentle and softly illustrated rather than harshly photorealistic, with clean details and no smearing. {face}{multi}\nDo not add any text, letters, logos or watermarks, and do not add people who are not in the photo.\n\nOutput: one finished, high-quality {ratio} image.",
+  "A": "First study the attached photo carefully: the main subject, its pose and expression, every object, the composition, the camera angle and the direction of the light. Then redraw the whole photo as an illustration in the style described below.\n\nKeep exactly as in the photo: the main subject and what it is doing, the number and placement of people and objects, the composition and framing, the camera angle, and where the light comes from. Do not move, remove or replace anything, and do not invent new objects that change the meaning of the scene.\n\nStyle to apply: {prompt} Make the result refined and beautiful: harmonious rich clear colors, clean confident edges, carefully drawn details and readable surface textures (hair strands, fabric, wood grain, leaves, glossy food) only as far as the style allows, so that the special medium of this style stays clearly recognizable, soft flattering light, the main subject in clear sharp focus, and a polished finish like a frame from a finely made hand-drawn animation film or a high-quality art book.\n\nApply this style to the entire image evenly, the background included, so that nothing looks pasted on and no part is left looking like the original photo. Colors, line quality and texture should be consistent across the whole picture. Keep shapes clean and readable, with no smearing, no melted details and no distorted hands or faces. {face}{multi}\nDo not add any text, letters, captions, logos, signatures or watermarks, and do not add people who are not in the photo.\n\nOutput: one finished, high-quality {ratio} image.",
+  "B": "First study the attached photo carefully: the main subject, the composition, the colors and the direction of the light. Then make a new version of the same picture with the light and atmosphere described below.\n\nKeep exactly as in the photo: the main subject and what it is doing, the number and placement of people and objects, the composition, the framing and the camera angle. Do not move, remove or replace anything.\n\nLight and atmosphere to apply: {prompt} Make the result refined and beautiful: harmonious rich clear colors, clean confident edges, carefully drawn details and readable surface textures (hair strands, fabric, wood grain, leaves, glossy food) only as far as the style allows, so that the special medium of this style stays clearly recognizable, soft flattering light, the main subject in clear sharp focus, and a polished finish like a frame from a finely made hand-drawn animation film or a high-quality art book.\n\nLet the new light affect everything consistently: highlights, shadows, reflections and the overall color tone should all agree with it, so the result looks like the scene was really captured in that moment. Keep it gentle and softly illustrated rather than harshly photorealistic, with clean details and no smearing. {face}{multi}\nDo not add any text, letters, logos or watermarks, and do not add people who are not in the photo.\n\nOutput: one finished, high-quality {ratio} image.",
   "F": "First study the attached photo carefully. This is a photo retouch, not a redraw: the result must still be the same real photo.\n\nKeep exactly as in the photo: every subject, object, shape, texture and detail, the composition and the framing. Do not turn it into an illustration, do not repaint faces or objects, and do not add or remove people.\n\nLook to apply: {prompt} Keep it elegant and tasteful, like a careful professional retouch.\n\nChange only color, light, contrast and softness (and only the small overlays the look itself asks for). The result should look like a carefully edited version of the original shot, natural and clean, with no artificial glow around edges and no smearing. {multi}\nDo not add any text, letters, logos or watermarks.\n\nOutput: one finished, high-quality {ratio} image.",
   "D": "Create one finished {ratio} infographic card image.\n\nLayout and look: {prompt}\n\nRules for the text: write the Korean text exactly as given under Content, character for character, with no spelling changes, no missing lines and no extra text of your own. Use a clean, well-spaced Korean typeface, keep every line fully readable, and keep comfortable margins so nothing touches the edges. Give the title the strongest emphasis, group related items together, and keep the amount of decoration modest so the content stays easy to scan. Use the same colors, line weights and icon style throughout.\nDo not add logos, brand marks, signatures or watermarks.\n\nContent:\n(여기에 카드에 넣을 내용을 적으세요: 제목, 항목, 한 줄 설명)",
   "E": "{prompt}"
@@ -23,7 +23,7 @@
    "group": "A",
    "name": "파스텔 수채 동화",
    "thumb": "thumbs/A1.jpg",
-   "prompt": "soft pastel watercolor and colored pencil picture-book look with thin clean warm-brown outlines, bright fresh daytime light, clear gentle colors, neat well-defined shapes, few elements and calm empty space.",
+   "prompt": "very pale pastel watercolor with clearly visible colored-pencil strokes on white paper, light mint, peach and cream tones, large areas left almost white, thin soft-brown pencil outlines, bright airy daylight, cozy Korean picture-book look.",
    "swatch": "#f7d9c9,#cfe6ef",
    "tags": [
     "파스텔",
@@ -37,7 +37,7 @@
    "group": "A",
    "name": "맑은 수채 + 가는 선",
    "thumb": "thumbs/A2.jpg",
-   "prompt": "clear transparent watercolor with thin crisp warm-brown outlines, fine visible paper grain, clean color edges with no bleeding, rich but clear colors, fine hair and fabric details, tiny sparkles on water and light.",
+   "prompt": "transparent watercolor painting on clearly visible cold-press paper grain, layered washes with crisp dried paint edges, fine dark-brown ink outlines, paper white left for the highlights, fresh luminous colors with no bleeding, tiny sparkles on water and glass.",
    "swatch": "#bfe3ee,#fdf3df",
    "tags": [
     "수채화",
@@ -79,7 +79,7 @@
    "group": "A",
    "name": "섬세한 선 웹툰",
    "thumb": "thumbs/A5.jpg",
-   "prompt": "fine line webtoon illustration with crisp thin brown lines, soft cel shading, individual hair strands, detailed clothing folds and knit texture, warm golden light, gentle natural faces.",
+   "prompt": "Korean webtoon panel with thin crisp dark lines, flat cel shading in two clear steps, smooth plain backgrounds, strong warm golden light, individual hair strands and sharp clothing folds, gentle natural faces.",
    "swatch": "#ffe2b8,#f1b98f",
    "tags": [
     "선화",
@@ -96,7 +96,7 @@
    "group": "A",
    "name": "부드러운 2D 동화",
    "thumb": "thumbs/A6.jpg",
-   "prompt": "warm hand-drawn 2D storybook animation look with simple rounded shapes, thin clean soft-brown outlines, clear warm colors, light simple shading, lovely small details and a cheerful feeling.",
+   "prompt": "simple 2D storybook animation look: big rounded simplified shapes, flat warm colors with almost no shading, thick soft-brown outlines of even width, very few details, cute and cheerful.",
    "swatch": "#ffe9a8,#bfe0b0",
    "tags": [
     "cute",
@@ -401,7 +401,7 @@
    "id": "A26",
    "name": "청명 애니",
    "swatch": "#8fd16f,#cfeeff",
-   "prompt": "clean bright hand-drawn animation illustration with a fresh, clear feeling, crisp fine brown lines, rich clear color contrast, fine hair strands, vivid fresh greens and clear blues, soft natural daylight, detailed grass and leaves, calm and airy.",
+   "prompt": "clean bright hand-drawn animation film frame, hair-thin brown lines, rich clear color contrast, deep clear blue sky, vivid fresh greens, sharp cast shadows in strong midday daylight, finely detailed grass, leaves and hair strands.",
    "tags": [
     "청명애니",
     "청명산뜻",
