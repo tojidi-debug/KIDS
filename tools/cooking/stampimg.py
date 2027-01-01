@@ -1,14 +1,11 @@
-# 그림 오른쪽 아래에 소담이네 발도장(A)을 작게 찍는다. 바탕 밝기에 따라 크림색/갈색 글씨
-import sys,numpy as np
+# 소담이네 도장은 언제나 한 가지(지영, 1/1): 분홍 발자국 + 크림색 글씨 + 얇은 갈색 테두리. 바탕에 따라 바꾸지 않는다.
+import sys
 from PIL import Image,ImageFilter
 from sign import sign
+def mark(k=1.0):
+  s=sign('A',k,light=True);p=int(8*k);c=Image.new('RGBA',(s.width+2*p,s.height+2*p),(0,0,0,0));c.alpha_composite(s,(p,p));al=c.split()[3]
+  e=al.filter(ImageFilter.MaxFilter(max(3,int(4.6*k))|1)).filter(ImageFilter.GaussianBlur(.7*k));h=Image.new('RGBA',c.size,(104,70,54,0));h.putalpha(e.point(lambda v:int(v*.85)));h.alpha_composite(c);return h
 def put(src,out,mode=None):
-  im=Image.open(src).convert('RGBA');W,H=im.size;k=W/1080;mx,my=int(36*k),int(26*k)
-  g=sign('A',k,light=False);box=(W-g.width-mx,H-g.height-my,W-mx,H-my);a=np.asarray(im.convert('L').crop(box)).astype(float)
-  light=(a.mean()<150) if mode is None else mode=='light';g=sign('A',k,light=light)
-  # 무늬가 많은 곳에서도 읽히게 글씨 가장자리에만 얇은 테두리
-  al=g.split()[3];s=max(3,int(5*k))|1;e=al.filter(ImageFilter.MaxFilter(s)).filter(ImageFilter.GaussianBlur(1.1*k))
-  c=(70,46,34) if light else (255,250,242);h=Image.new('RGBA',g.size,c+(0,));h.putalpha(e.point(lambda v:int(v*(.45 if light else .8))))
-  p=Image.new('RGBA',im.size,(0,0,0,0));p.alpha_composite(h,box[:2]);p.alpha_composite(g,box[:2]);Image.alpha_composite(im,p).convert('RGB').save(out);return light,round(a.mean()),round(a.std())
+  im=Image.open(src).convert('RGBA');W,H=im.size;k=W/1080;g=mark(k);im.alpha_composite(g,(W-g.width-int(30*k),H-g.height-int(22*k)));im.convert('RGB').save(out);return out
 if __name__=='__main__':
-  for s in ['연날리기 첫 그림','연 만들기 그림','소담이와 뽀글머리 엄마','떡국 레시피 한 장','수제비 레시피 한 장','군고구마 레시피 한 장','시금치된장국 레시피 한 장']:print(s,put(s+'.png','도장/'+s+'.png'))
+  for s in sys.argv[1:]:print(put(s+'.png','도장/'+s+'.png'))

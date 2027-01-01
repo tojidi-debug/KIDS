@@ -13,9 +13,9 @@ def paw_img(w):
   im=Image.fromarray(np.dstack([c,al*255]).astype('uint8'));im=im.crop((225,205,660,892));return im.resize((w,int(im.height*w/im.width)),Image.LANCZOS)
 def smooth(u):u=np.clip(u,0,1);return u*u*(3-2*u)
 def overlay(W=1080,H=1920,FPS=30,light=True):
-  s=sign('A',W/1080,light=light);al=s.split()[3]
-  h=Image.new('RGBA',s.size,((70,46,34) if light else (255,250,242))+(0,));h.putalpha(al.filter(ImageFilter.MaxFilter(5)).filter(ImageFilter.GaussianBlur(1.2)).point(lambda v:int(v*(.5 if light else .8))));h.alpha_composite(s);s=h
-  sx,sy=W-s.width-36,H-s.height-26;cx,cy=sx+s.width/2,sy+s.height/2;pw=int(s.width*1.0);P=paw_img(pw);top=cy-P.width*.40;out=[]
+  from stampimg import mark
+  s=mark(W/1080)
+  sx,sy=W-s.width-30,H-s.height-22;cx,cy=sx+s.width/2,sy+s.height/2;pw=int(s.width*1.0);P=paw_img(pw);top=cy-P.width*.40;out=[]
   for n in range(int(LEN*FPS)):
     t=n/FPS;o=Image.new('RGBA',(W,H),(0,0,0,0))
     if t>=OFF[0]+.03:o.alpha_composite(s,(int(sx),int(sy)))
