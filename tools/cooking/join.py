@@ -48,8 +48,7 @@ G=np.ones(M);b=[int(x*SR) for x in seg+[T-RT]];r=[np.sqrt((F[:,p:q]**2).mean())+
 for p,q,v in zip(b,b[1:],r):G[p:q]=np.clip((md/v)**.75,.25,2.0)
 h=np.hanning(int(.12*SR));G=np.convolve(np.pad(G,len(h)//2,mode='edge'),h/h.sum(),'same')[len(h)//2:len(h)//2+M];F*=G
 g=np.sqrt((F**2).mean())+1e-9;F=np.tanh(F/g*.035/.3)*.3
-ARG=sys.argv;sys.argv=['x','plan'];src=open('sound.py').read().split('# 장면 이름')[0].replace('import film,','import ').replace('T=film.TT','T=%f'%T)
-ns={};exec(src,ns);exec(open('sound.py').read()[open('sound.py').read().index('# --- 음악'):].split("if __name__")[0],ns);m=ns['music'](MOOD)*.026
+import music2;hh=music2.hp(F[:, :max(1,M-int(RT*SR))].mean(0),500);LV=max(.012,np.sqrt((hh**2).mean())*.9);m=music2.music(MOOD if MOOD in music2.S else '겨울아침',T)*LV;print('음악/효과음 500Hz 위 차이 dB',round(20*np.log10(LV/(hh.std()+1e-9)),1))
 tt=np.arange(M)/SR;P=np.zeros(M)
 q=PS.press_sound(SR);i=int(PT*SR);n=min(len(q),M-i);P[i:i+n]=q[:n]*.1
 y=(m+F+P)*np.clip(tt/.3,0,1)*np.clip((T-tt)/1.2,0,1);y*=.8/np.abs(y).max();sf.write('pa.wav',y.T,SR)
