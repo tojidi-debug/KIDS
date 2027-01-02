@@ -4,13 +4,13 @@ import numpy as np,cv2,mk10 as K
 from mk5 import F
 from stampimg import mark
 from PIL import Image,ImageDraw,ImageFilter,ImageEnhance
-def make(food,out,title,pills,heads,cols,steps,warn,src,cut=(470,900),tool='Gemini',dx=190,rh=49,n=3,sh=51,sf=35):
+def make(food,out,title,pills,heads,cols,steps,warn,src,cut=(470,900),tool='Gemini',dx=190,rh=49,n=3,sh=51,sf=35,vx=None):
   y1=222+n*rh+9;y2=y1+18
   W,H=1080,1350;K.W,K.H=W,H
   B=ImageEnhance.Color(Image.open(food).convert('RGB').resize((W,1920),Image.LANCZOS).filter(ImageFilter.UnsharpMask(2,50,2))).enhance(1.08)
   y=np.arange(H,dtype=np.float32);a,b=cut;m=np.where(y<a,y*b/a,b+(y-a));m=cv2.GaussianBlur(m.reshape(-1,1),(1,81),0).ravel()
   B=Image.fromarray(cv2.remap(np.array(B),np.tile(np.arange(W,dtype=np.float32),(H,1)),np.tile(m[:,None],(1,W)).astype(np.float32),cv2.INTER_CUBIC,borderMode=cv2.BORDER_REPLICATE)).convert('RGBA')
-  a=np.interp(np.arange(H),[330,470,790,860],[0,205,205,0]);V=np.zeros((H,W,4),np.uint8);V[...,:3]=(252,244,228);V[...,3]=a[:,None];B=Image.alpha_composite(B,Image.fromarray(V))
+  a=np.interp(np.arange(H),[330,470,790,860],[0,205,205,0]);V=np.zeros((H,W,4),np.uint8);V[...,:3]=(252,244,228);V[...,3]=a[:,None]*(np.interp(np.arange(W),vx,[1,0])[None] if vx else 1);B=Image.alpha_composite(B,Image.fromarray(V))
   L=Image.new('RGBA',(W,H),(0,0,0,0));d=ImageDraw.Draw(L);R=(190,84,74,255)
   f=F(80);d.text((70,46),title,font=f,fill=K.INK,stroke_width=2,stroke_fill=K.INK);tw=d.textlength(title,font=f);K.wavy(d,72,72+tw,154,w=5,a=5,f=.6);px=72+tw+30
   for t,c in pills:L,px=K.pill(L,px,86,t,F(27),c);px+=12
