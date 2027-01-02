@@ -18,7 +18,7 @@ S.update({'숲길산책':(80,67,[I7,vi7,IV7,V,I7,iii,IV7,V],[(0,0,7),(0,1,9),(0,
 '따뜻한식탁':(88,62,[I,IV7,I,V,vi7,IV7,ii,V],[(0,0,4),(0,1,7),(0,2,12),(1,0,9),(1,2,12),(2,0,7),(2,1,4),(2,2,7),(3,0,2),(3,2,7),(4,0,12),(4,1,11),(4,2,9),(5,0,9),(5,2,5),(6,0,5),(6,1,9),(6,2,12),(7,0,11),(7,2,7)])})
 PAD=('숲길산책','카페오후','따뜻한식탁')
 def pad(f,d):t=np.arange(int(d*SR))/SR;return sum(np.sin(2*np.pi*f*k*t+.6*np.sin(2*np.pi*.17*t))/k**2 for k in(1,2,3))*np.clip(t/1.1,0,1)*np.clip((d-t)/1.1,0,1)
-def music(name,T):                          # 500Hz 위 크기를 1로 맞춘 스테레오
+def music(name,T,soft=False):                          # 500Hz 위 크기를 1로 맞춘 스테레오
   bpm,key,ch,mel=S[name];b=60/bpm;r=np.random.default_rng(5);M=int(T*SR);o=np.zeros((2,M+6*SR))
   def ad(y,t,g,p):
     i=int(max(0,t)*SR);n=min(len(y),o.shape[1]-i)
@@ -30,14 +30,16 @@ def music(name,T):                          # 500Hz 위 크기를 1로 맞춘 �
       for k,x in enumerate(c):ad(pad(hz(key+x),4*b+1.1),t0-.2,.05,.3+.2*k)
     for j,(x,u) in enumerate(((0,0),(1,0),(2,0),(0,12),(2,0),(1,0),(2,0))):
       t=t0+(j+1)*b/2+r.normal()*.006
-      if t<end:ad(guitar(hz(key+c[x]+u),2.2*b,r),t,.22+.03*(j%2),.35+.05*x)
+      if t<end and not(soft and j%2==0):ad(guitar(hz(key+c[x]+u),2.2*b,r),t,.16 if soft else .22+.03*(j%2),.35+.05*x)
     for m,q,n in mel:
       if m==bar%8 and t0+q*b<end:ad(box(hz(key+12+n),2.4),t0+q*b+r.normal()*.006,.30,.58)
     bar+=1
   for j,x in enumerate((0,4,7,12)):ad(guitar(hz(key+x),3,r),end+.07*j,.24,.4+.06*j)
   ad(box(hz(key+24),3),end+.3,.25,.6);o=o[:,:M]
   ir=r.normal(size=int(1.2*SR))*np.exp(-np.arange(int(1.2*SR))/SR/.3);ir=hp(ir,400);ir/=np.sqrt((ir**2).sum());o=np.stack([x+.20*fftconvolve(x,ir)[:M] for x in o])
-  o=np.stack([hp(x,110) for x in o]);return o/np.sqrt((hp(o.mean(0),500)**2).mean())
+  o=np.stack([hp(x,110) for x in o])
+  if soft:o=np.stack([sosfiltfilt(butter(2,2600,fs=SR,output='sos'),x) for x in o])*np.clip(np.arange(M)/SR/1.5,0,1)*np.clip((T-np.arange(M)/SR)/2.5,0,1)   # 작고 부드럽게
+  return o/np.sqrt((hp(o.mean(0),500)**2).mean())
 if __name__=='__main__':
   import soundfile as sf,subprocess as sp
   out=[]
