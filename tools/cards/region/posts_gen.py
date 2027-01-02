@@ -6,7 +6,7 @@ from mk10 import card,cover
 _F=mk10.F; COL={'f':(232,138,120,240),'c':(126,160,120,235),'g':(190,150,200,240)}
 D=((700,420),(800,740)); A=(700,420); POS={}
 GPT=set('cj_f2_4 cj_f2_5 cj_f2_0 cj_c2_3 cj_c2_4 cj_c2_5 cj_c2_0 cj_g2_4 cj_g2_5 cj_g2_0'.split())
-TL=lambda n:'ChatGPT' if (n in GPT or n.startswith(('sc_','gs_','mg_','sd_'))) else 'Gemini'
+TL=lambda n:'Gemini' if n.startswith(('mg_g2','sd_')) else 'ChatGPT' if (n in GPT or n.startswith(('sc_','gs_','mg_'))) else 'Gemini'
 def run(dirn,place,keys):
     os.chdir(dirn); sys.path.insert(0,dirn)
     P=importlib.import_module('data').P
