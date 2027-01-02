@@ -31,22 +31,23 @@ def fit(d,t,z,w):
     f=F(z)
     while d.textlength(t,font=f)>w and z>18: z-=1; f=F(z)
     return f
-def allpage(place,kind,L):   # 마지막 장: 10곳의 이름, 특징, 주소, 알아두기를 한꺼번에
+def allpage(place,kind,L,best=(),star2=None):   # 마지막 장: 10곳의 이름, 특징, 주소, 알아두기를 한꺼번에
     im=Image.new('RGB',(W,H),'white'); d=ImageDraw.Draw(im); t,n=T[kind]; c=(196,112,104)
-    s=f'{place} {t} {n}'; f=fit(d,s,58,900); w=d.textlength(s,font=f); d.text(((W-w)/2,196),s,font=f,fill=INK,stroke_width=1,stroke_fill=INK); wavy(d,(W-w)/2,(W+w)/2,280,w=4,a=4)
-    y0=312; rh=131 if len(L)>6 else 175
+    s=f'{place} {t} {n}'; f=fit(d,s,58,900); w=d.textlength(s,font=f); d.text(((W-w)/2,112),s,font=f,fill=INK,stroke_width=1,stroke_fill=INK); wavy(d,(W-w)/2,(W+w)/2,196,w=4,a=4)
+    y0=236 if len(L)>6 else 300; rh=150 if len(L)>6 else 185
     for i,(nm,tags,addr,rows,bub,lab,tip) in enumerate(L):
         y=y0+i*rh
         if i: 
-            for x in range(70,1010,16): d.line([(x,y-8),(x+7,y-8)],fill=(214,202,194),width=2)
+            for x in range(70,1010,16): d.line([(x,y-(rh-106)//2-1),(x+7,y-(rh-106)//2-1)],fill=(214,202,194),width=2)
         d.ellipse([66,y+4,108,y+46],fill=CORAL); k=str(i+1); g=F(25); d.text((87-d.textlength(k,font=g)/2,y+9),k,font=g,fill=WHITE)
         f=fit(d,nm,37,470); d.text((124,y),nm,font=f,fill=INK,stroke_width=1,stroke_fill=INK); x=124+d.textlength(nm,font=f)+20
+        if i+1 in best: star2(im,x+12,y+22,17); x+=42
         m=', '.join(tags[:3]); d.text((x,y+7),m,font=fit(d,m,27,1012-x),fill=c)
         rows=list(rows); ad=addr
         if d.textlength(' / '.join(rows),font=F(24))>888: ad+=' / '+rows.pop(0)   # 길면 첫 줄을 주소 옆으로
         d.text((124,y+47),ad,font=fit(d,ad,25,880),fill=(120,104,94))
         r=' / '.join(rows); d.text((124,y+80),r,font=fit(d,r,25,888),fill=INK)
-    e='영업시간과 쉬는 날은 가기 전에 한 번 더 확인하세요'; f=F(25); d.text(((W-d.textlength(e,font=f))/2,y0+len(L)*rh+6),e,font=f,fill=c)
+    e='영업시간과 쉬는 날은 가기 전에 한 번 더 확인하세요'; f=F(25); d.text(((W-d.textlength(e,font=f))/2,y0+len(L)*rh+2),e,font=f,fill=c)
     return im
 def main(dirn,place,pre,mood=''):
     mood=mood or MOOD[pre[-1]]
