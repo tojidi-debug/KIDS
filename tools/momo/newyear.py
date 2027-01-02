@@ -4,7 +4,7 @@ import sys,subprocess as sp,numpy as np,soundfile as sf
 sys.path.insert(0,'/home/claude/recipe'); import music2 as M
 from PIL import Image,ImageDraw,ImageFont
 A,B,C,OUT=sys.argv[1:5]; SR=44100; hz=M.hz
-SEG=[(B,0,4.0),(A,2.2,4.0),(A,4.07,7.0),(B,4.07,7.5),(B,7.57,10.0),(C,0,3.0),(C,3.07,6.0),(C,6.07,10.0)]
+SEG=[(B,0,3.9),(A,2.2,3.97),(A,4.03,6.97),(B,4.0,7.47),(B,7.53,9.97),(C,0,2.97),(C,3.03,5.93),(C,5.99,9.97)]
 st=np.cumsum([0]+[round((b-a)*30)/30 for _,a,b in SEG]); T=float(st[-1]); JUMP=st[2]+1.43
 CAP=[('새해 첫 해가 떴어요',.9,st[1]-.1),('결심했어!',JUMP,st[3]-.05),('첫째 날',st[3]+.2,st[4]-.1),('둘째 날',st[4]+.2,st[4]+1.25),('음, 다 했다',st[4]+1.35,st[5]-.05),('내일 하지 뭐...',st[5]+.9,st[6]-.1),('어라?',st[6]+1.3,st[7]-.05),('잉...',st[7]+2.0,T)]
 def cap(t,f,big=0):
@@ -48,4 +48,4 @@ def slide(a,b,d): t=np.arange(int(d*SR))/SR; f=a*(b/a)**(t/d); return np.sin(2*n
 ad(e,slide(520,880,.16),st[4]+1.3,.16); ad(e,slide(330,150,.34),st[6]+1.25,.30); ad(e,slide(620,430,.55),st[7]+2.05,.10)   # 톡, 뽀잉, 잉
 m=m[:,:N];e=e[:,:N]; m=np.stack([M.hp(x,110) for x in m]); m=m/np.sqrt((m**2).mean())*.030; e=e*.10
 y=(g+m+e)*np.clip(np.arange(N)/SR/.4,0,1)*np.clip((T-np.arange(N)/SR)/.9,0,1); sf.write('/tmp/mo2.wav',(y/np.abs(y).max()*.8).T,SR)
-sp.run(['ffmpeg','-v','error','-y','-i','/tmp/mo.mov','-i','/tmp/mo2.wav','-map','0:v','-map','1:a','-c:v','copy','-af','loudnorm=I=-18:TP=-2:LRA=9','-ar','44100','-c:a','aac','-b:a','192k','-movflags','+faststart',OUT],check=True); print(OUT,round(T,2),'결심',round(float(JUMP),2),[round(float(x),2) for x in st])
+sp.run(['ffmpeg','-v','error','-y','-i','/tmp/mo.mov','-i','/tmp/mo2.wav','-map','0:v','-map','1:a','-c:v','copy','-af','acompressor=threshold=0.09:ratio=3.5:attack=4:release=140:makeup=1.6,loudnorm=I=-18:TP=-2:LRA=7,alimiter=limit=0.75:level=disabled','-ar','44100','-c:a','aac','-b:a','192k','-movflags','+faststart',OUT],check=True); print(OUT,round(T,2),'결심',round(float(JUMP),2),[round(float(x),2) for x in st])
