@@ -45,7 +45,7 @@ def load():
     for k in {x[:-2] for x in cur}:
         D.setdefault(k,[cur[f'{k}_{i}'] for i in range(1,6) if f'{k}_{i}' in cur])
     return D
-TOP=250; INT=2.52; FD=.48; LAST=8.0   # 춘천 영상 모양(지영 1/2 "이 춘천 스타일이 좋아"): 그림은 그대로, 위아래는 카드 색으로 잇고, 한 장 2.52초, 0.48초 겹쳐 바뀜. 기존 표지 2장 + 카드 10장 + 총정리
+TOP=250; INT=2.27; FD=.48; LAST=8.0   # 춘천 영상 모양(지영 1/2 "이 춘천 스타일이 좋아"): 그림은 그대로, 위아래는 카드 색으로 잇고, 한 장 2.27초(지영 1/3: 10% 빠르게, 예전 2.52), 0.48초 겹쳐 바뀜. 기존 표지 2장 + 카드 10장 + 총정리
 def clean(im):   # 서대문, 일산: 지영이 고른 Claude 보정(하얀 바탕, 또렷한 선, 맑은 색)
     from scipy.ndimage import gaussian_filter as gf
     a=np.asarray(im.convert('RGB').resize((1080,1350))).astype(np.float32); b=np.clip(a/med(a[:30]),0,1); w=np.clip((np.arange(1350)-570)/70,0,1)[:,None,None]

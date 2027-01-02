@@ -7,7 +7,7 @@ import numpy as np
 from PIL import Image,ImageDraw
 import mk10; from mk10 import F,INK,CORAL,WHITE,wavy,star,heart
 import posts_gen as G
-W,H=1080,1920; FPS=30; TOP=230; HOLD=3.6; COVER=3.0; SL=1.0; LAST=8.0
+W,H=1080,1920; FPS=30; TOP=230; HOLD=3.24; COVER=2.7; SL=0.9; LAST=8.0
 T={'f':('추천 맛집','10곳'),'c':('추천 카페','10곳'),'g':('가볼 만한 곳','10곳')}
 MOOD={'g':'숲길산책','c':'카페오후','f':'따뜻한식탁'}   # 장소에 어울리는 잔잔한 곡
 def frame(card):   # 4:5 카드를 세로 화면에. 위아래는 카드 배경과 같은 색으로 이어 붙인다
