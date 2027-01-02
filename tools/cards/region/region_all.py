@@ -31,10 +31,14 @@ def load():
     for k in {x[:-2] for x in cur}:
         D.setdefault(k,[cur[f'{k}_{i}'] for i in range(1,6) if f'{k}_{i}' in cur])
     return D
-def white(im):   # 아이보리, 살구빛 바탕이면 하얗게. 파란 하늘과 저녁 하늘은 그대로
-    a=np.asarray(im.convert('RGB')).astype(np.float32); s=np.median(a[520:620].reshape(-1,3),0); t0=np.median(a[:30].reshape(-1,3),0)
-    if not(t0.min()>195 and t0[0]-t0[2]>3): return im.convert('RGB')
-    s=t0; b=np.clip(a/s*255,0,255); l=b.min(2,keepdims=True); t=np.clip((l-226)/22,0,1); return Image.fromarray((b*(1-t)+255*t).astype(np.uint8))
+def white(im):   # Claude 보정: 아이보리, 살구빛 바탕은 하얗게. 그림 부분(아래쪽)은 선을 또렷하게, 색을 맑게. 파란 하늘과 저녁 하늘은 색을 그대로 둔다
+    from scipy.ndimage import gaussian_filter as gf
+    a=np.asarray(im.convert('RGB')).astype(np.float32); t0=np.median(a[:30].reshape(-1,3),0); iv=t0.min()>195 and t0[0]-t0[2]>3
+    b=np.clip(a/t0,0,1) if iv else a/255; h=a.shape[0]; w=np.clip((np.arange(h)-570)/70,0,1)[:,None,None]
+    c=np.clip((b-.03)/.97,0,1)**(1.06 if iv else 1.02); g=c.mean(2,keepdims=True); c=np.clip(g+(c-g)*(1.22 if iv else 1.08),0,1)
+    b=c; y=c.mean(2); c=np.clip(c+((y-gf(y,1.2))*(.9 if iv else .6)+(y-gf(y,14))*(.22 if iv else .12))[...,None],0,1); b=b*(1-w)+c*w
+    if iv: l=b.min(2,keepdims=True); t=np.clip((l-.885)/.075,0,1); t=t*t*(3-2*t); b=b*(1-t)+t
+    return Image.fromarray((b*255).astype(np.uint8))
 def paste(im,p,x,y,w,h,r=34):
     p=p.resize((w,h),Image.LANCZOS); m=Image.new('L',(w*2,h*2),0); ImageDraw.Draw(m).rounded_rectangle([0,0,w*2-1,h*2-1],r*2,fill=255); im.paste(p,(x,y),m.resize((w,h),Image.LANCZOS)); ImageDraw.Draw(im).rounded_rectangle([x,y,x+w-1,y+h-1],r,outline=(236,228,222),width=2)
 def page(place,kind,i,n,card):
