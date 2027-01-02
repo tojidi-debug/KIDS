@@ -1,7 +1,7 @@
 import math
 from PIL import Image, ImageDraw, ImageFont
 from mk5 import W,H,F,N,base,glow,heart
-INK=(98,76,64,255); LINE=(98,76,64,200); CORAL=(236,134,130,255); WHITE=(255,255,255,255); CREAM=(255,251,244,215)
+INK=(98,76,64,255); LINE=(98,76,64,200); CORAL=(236,134,130,255); WHITE=(255,255,255,255); CREAM=(255,255,255,225)
 def pill(L,x,y,text,font,fill):
     M=Image.new('RGBA',(W,H),(0,0,0,0)); d=ImageDraw.Draw(M); w=d.textlength(text,font=font)
     d.rounded_rectangle([x,y,x+w+36,y+font.size+18],radius=(font.size+18)//2,fill=fill); d.text((x+18,y+6),text,font=font,fill=WHITE)
@@ -88,7 +88,7 @@ def card(src,out,tags,title,addr,head,rows,bubble,lab,lab_xy,arr_to,names,tool,s
         d.text((ex,ey),et,font=F(28),fill=INK); ew=d.textlength(et,font=F(28)); wavy(d,ex,ex+ew,ey+44,w=3,a=3,f=0.8)
         if eto: arrow(d,(ex+ew*0.5,ey+60),eto,bend=14)
         else: star(d,ex-26,ey+18,10,ticks=False)
-    im=Image.alpha_composite(im,glow(L,3,col=(255,250,242)))
+    im=Image.alpha_composite(im,glow(L,3,col=(255,255,255)))
     if tip:
         M=Image.new('RGBA',(W,H),(0,0,0,0)); md=ImageDraw.Draw(M); f=F(28); w=md.textlength(tip,font=f); x0=(W-w)/2
         md.rounded_rectangle([x0-30,1226,x0+w+30,1290],radius=32,fill=(255,255,255,225)); md.text((x0,1238),tip,font=f,fill=INK); im=Image.alpha_composite(im,M)
@@ -110,7 +110,7 @@ def cover(src,out,region,title,sub,tool,tagcol,items,place=None,place_size=92,pl
         wid[-1]+=w+(gap if rows[-1] else 0); rows[-1].append((k+1,n,w))
     M=Image.new('RGBA',(W,H),(0,0,0,0)); md=ImageDraw.Draw(M); y=346 if sub else 300
     for r,row in enumerate(rows):
-        x=(W-wid[r])/2; md.rounded_rectangle([x-26,y-8,x+wid[r]+26,y+46],radius=27,fill=(255,251,244,205))
+        x=(W-wid[r])/2; md.rounded_rectangle([x-26,y-8,x+wid[r]+26,y+46],radius=27,fill=(255,255,255,210))
         for num,n,w in row:
             md.ellipse([x,y+3,x+32,y+35],fill=CORAL); nw=md.textlength(str(num),font=fn); md.text((x+16-nw/2,y+5),str(num),font=fn,fill=WHITE)
             md.text((x+40,y),n,font=fi,fill=INK); x+=w+gap
@@ -137,7 +137,7 @@ def cover(src,out,region,title,sub,tool,tagcol,items,place=None,place_size=92,pl
         pd.ellipse([cx-21,cy-30,cx+21,cy+12],fill=CORAL); pd.polygon([(cx-17,cy+2),(cx+17,cy+2),(cx,cy+34)],fill=CORAL); pd.ellipse([cx-8,cy-17,cx+8,cy-1],fill=WHITE)
         pd.text((px,py),place,font=fp,fill=place_col,stroke_width=place_sw,stroke_fill=place_col)
         cover.last=(py,alpha,round(busy,1))
-    im=Image.alpha_composite(im,glow(L,4,col=(255,250,242)))
+    im=Image.alpha_composite(im,glow(L,4,col=(255,255,255)))
     t='옆으로 넘겨 보세요'; fn2=F(34); d=ImageDraw.Draw(im); w=d.textlength(t,font=fn2); x0=W-w-150; y0=1220
     M=Image.new('RGBA',(W,H),(0,0,0,0)); md=ImageDraw.Draw(M); md.rounded_rectangle([x0-28,y0-12,x0+w+86,y0+58],radius=35,fill=(255,255,255,225)); md.text((x0,y0),t,font=fn2,fill=INK)
     arrow(md,(x0+w+14,y0+24),(x0+w+62,y0+24),bend=0,col=CORAL,w=4); im=Image.alpha_composite(im,M)
