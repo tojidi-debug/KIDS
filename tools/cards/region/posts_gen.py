@@ -11,7 +11,10 @@ def run(dirn,place,keys):
     os.chdir(dirn); sys.path.insert(0,dirn)
     P=importlib.import_module('data').P
     if os.path.exists('pos.py'): exec(open('pos.py').read(),{'POS':POS,'A':A})
+    sys.path.insert(0,R+'/region'); import samecheck
     for k in keys:
+        r=samecheck.problems(dirn,k)
+        if r and not os.environ.get('SAME_OK'): print(k,'멈춤: 장소 그림이 서로 같아 보임. 다시 그릴 것',r); continue
         reg,title,L=P[k]; sr='카카오맵 외 (2026.12)' if k[3]!='g' else ('카카오맵, 서울시 자료 (2026.12)' if k.startswith('cj_') else '카카오맵, 한국관광공사 외 (2026.12)')
         if k.startswith(('mg_','sd_','is_','pc_','gw_')): sr='카카오맵 외 (2027.01)'
         for i,(n,tags,addr,rows,bub,lab,tip) in enumerate(L,1):
